@@ -3,27 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pricewalk</title>
-<style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#191919;--soft:#666;--rule:#e4e4e4;--line:#257de0}
-@media (prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--soft:#9c9c9c;--rule:#333;--line:#338ced}}
-*{box-sizing:border-box}
-body{margin:0 auto;max-width:860px;padding:28px 18px 60px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-h1{font-size:1.05rem;font-weight:600;margin:0}
-h1::first-letter{text-transform:uppercase}
-h2{font-size:1.05rem;margin:44px 0 6px}
-.big{font-size:3.4rem;font-weight:650;line-height:1.1;letter-spacing:-.02em;margin:10px 0 2px}
-.soft{color:var(--soft)} p{margin:0 0 8px;max-width:62ch}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
-.pick select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;min-height:44px}
-#plot{position:relative;touch-action:pan-y} svg{display:block;width:100%;height:auto;overflow:visible}
-svg text{fill:var(--soft);font-size:12px;font-variant-numeric:tabular-nums}
-#tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:5px 9px;font-size:.85rem;white-space:nowrap}
-.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%}
-th,td{text-align:right;padding:9px 0 9px 14px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}
-th{font-weight:500;color:var(--soft);font-size:.88rem} th:first-child,td:first-child{text-align:left;padding-left:0;white-space:normal}
-@media (max-width:480px){table{font-size:.88rem} th{font-size:.8rem} th,td{padding-left:9px}}
-a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--soft)}
-</style>
+<link rel="stylesheet" href="style.css">
+<nav><a href="index.html" aria-current="page">Index</a><a href="compare.html">Compare</a></nav>
 <h1 id="title">Price index</h1>
 <div id="app"><p class="soft">Loading prices.</p></div>
 <script>
@@ -45,6 +26,7 @@ function change(pts, days) { // against the last point at least that long ago
     const markets = await get('markets.json');
     const want = new URLSearchParams(location.search).get('m');
     const m = markets.includes(want) ? want : markets[0];
+    document.querySelector('nav a:last-child').search = '?m=' + encodeURIComponent(m);
     show(await get(m + '/index.json'), markets, m);
   } catch (e) { app.replaceChildren(el('p', {}, 'The prices could not be loaded. Reload the page, or check the latest run in the repo.')); console.error(e) }
 })();

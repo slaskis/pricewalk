@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare prices</title>
+<link rel="stylesheet" href="style.css">
+<nav><a href="index.html">Index</a><a href="compare.html" aria-current="page">Compare</a></nav>
+<h1>Compare shops and variants</h1>
+<div class="pick" id="pick"></div>
+<p class="soft" id="count">Loading prices.</p>
+<div id="list"></div>
+<script>
+const $ = s => document.querySelector(s);
+const el = (t, props = {}, ...kids) => { const e = Object.assign(document.createElement(t), props); e.append(...kids); return e };
+const money = (v, c) => v.toLocaleString('en', { style: 'currency', currency: c });
+const nice = d => new Date(d + 'T00:00Z').toLocaleDateString('en', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+(async () => {
+  const get = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw Error(u + ' ' + r.status); return r.json() };
+  try {
+    const markets = await get('markets.json'), want = new URLSearchParams(location.search).get('m');
+    const m = markets.includes(want) ? want : markets[0];
+    $('nav a').search = '?m=' + encodeURIComponent(m);
+    show(await get(m + '/compare.json'));
+  } catch (e) { $('#count').textContent = 'The prices could not be loaded. Reload the page, or check the latest run in the repo.'; console.error(e) }
+})();
+function show(data) {
+  const items = data.items || [], shops = data.shops || [], rates = data.fx.rates || {};
+  const curs = [...new Set(shops.map(s => s.currency))];
+  const state = { q: '', cat: '', cur: curs[0], multi: items.some(i => i.shops > 1), n: 40 };
+  const conv = (v, c) => c == state.cur ? v : rates[c] && rates[state.cur] ? v / rates[c] * rates[state.cur] : null;
+  const val = o => conv(o.p, shops[o.s].currency);
+  const select = (label, opts, key) => { const s = el('select', { ariaLabel: label, onchange: () => { state[key] = s.value; state.n = 40; draw() } }); for (const [v, t] of opts) s.append(el('option', { value: v, selected: v == state[key] }, t)); return s };
+  const box = el('input', { type: 'checkbox', checked: state.multi, onchange: () => { state.multi = box.checked; state.n = 40; draw() } });
+  $('#pick').append(
+    el('input', { type: 'search', placeholder: 'Product, brand or size', ariaLabel: 'Search products', oninput: e => { state.q = e.target.value; state.n = 40; draw() } }),
+    select('Category', [['', 'All categories'], ...[...new Set(items.map(i => i.cat))].filter(c => c != 'unsorted').sort().map(c => [c, c])], 'cat'),
+    ...(curs.length > 1 && curs.every(c => rates[c]) ? [select('Show prices in', curs.map(c => [c, 'In ' + c]), 'cur')] : []),
+    el('label', {}, box, 'Sold in 2+ shops'));
+  for (const i of items) i.text = [i.name, i.brand, ...i.rows.map(r => r.l)].join(' ').toLowerCase();
+  function draw() {
+    const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = items.filter(i => (!state.multi || i.shops > 1) && (!state.cat || i.cat == state.cat) && words.every(w => i.text.includes(w)));
+    $('#count').textContent = !items.length ? 'Still gathering products.' : hits.length ? `${hits.length} products. Prices before tax and shipping.` + (curs.length > 1 && data.fx.date ? ` Converted at the ECB rate of ${nice(data.fx.date)}.` : '')
+      : state.multi ? 'Nothing found in two or more shops. Untick the box to see every product.' : 'Nothing found. Try fewer words.';
+    $('#list').replaceChildren(...hits.slice(0, state.n).map(row), ...(hits.length > state.n ? [el('button', { onclick: () => { state.n += 40; draw() } }, 'Show more')] : []));
+  }
+  function row(i) {
+    const all = i.rows.flatMap(r => r.o), vs = all.map(val).filter(v => v != null), lo = Math.min(...vs), hi = Math.max(...vs);
+    const n = new Set(all.map(o => o.s)).size;
+    const d = el('details', {}, el('summary', {}, el('span', {}, i.name, el('small', { className: 'soft' }, `${n} ${n == 1 ? 'shop' : 'shops'}, ${i.rows.length} ${i.rows.length == 1 ? 'variant' : 'variants'}`)),
+      el('span', {}, vs.length ? money(lo, state.cur) + (hi > lo ? ' to ' + money(hi, state.cur) : '') : '')));
+    d.ontoggle = () => { if (d.open && d.children.length == 1) d.append(table(i)) };
+    return d;
+  }
+  function table(i) {
+    const cols = [...new Set(i.rows.flatMap(r => r.o.map(o => o.s)))];
+    return el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Variant'), ...cols.map(s => el('th', {}, shops[s].host.replace(/^www\./, ''))))),
+      el('tbody', {}, ...i.rows.map(r => {
+        const inStock = r.o.filter(o => !o.o && val(o) != null), low = inStock.length > 1 ? Math.min(...inStock.map(val)) : null;
+        return el('tr', {}, el('td', {}, r.l || 'Standard'), ...cols.map(s => {
+          const o = r.o.filter(o => o.s == s).sort((a, b) => a.p - b.p)[0];
+          if (!o) return el('td', { className: 'soft' }, 'n/a');
+          const c = shops[s].currency, v = val(o), best = !o.o && v != null && v == low, notes = [];
+          if (best) notes.push('lowest');
+          if (o.o) notes.push('out of stock');
+          if (c != state.cur && v != null) notes.push(money(o.p, c));
+          if (r.q > 1 && v != null) notes.push(`${(v / r.q).toLocaleString('en', { style: 'currency', currency: state.cur, maximumFractionDigits: 3 })} per ${({ pc: 'piece', yd: 'yard', m: 'metre' })[r.n]}`);
+          if (o.w) notes.push(`${o.p > o.w ? 'up' : 'down'} from ${money(o.w, c)}, ${nice(o.d)}`);
+          return el('td', { className: best ? 'low' : o.o ? 'out' : '' }, el('a', { href: 'https://' + shops[s].host + o.u, rel: 'nofollow noopener' }, v != null ? money(v, state.cur) : money(o.p, c)), ...notes.map(t => el('small', {}, t)));
+        }));
+      }))));
+  }
+  draw();
+}
+</script>
+</html>

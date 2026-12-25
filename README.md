@@ -16,15 +16,17 @@ To see what the extractor makes of a page: `go run . -check https://shop.example
 ## How it works
 
 1. **Find shops.** Five seeds are in the config. Once a week, until there are `target_shops`, a model searches the web for more. A shop that turns out to have no readable products is dropped.
-2. **Wander.** In each shop the crawler follows random links, favouring ones that mention a category, and keeps up to 8 products per category.
-3. **Read prices.** JSON-LD first, then meta tags. If a shop has neither, or a redesign breaks things, a small model writes one regular expression, which must work on at least two pages before it is kept. After that it costs nothing.
+2. **Wander.** In each shop the crawler follows random links, favouring ones that mention a category, and keeps up to 8 products per category. Links that look like products another shop sells jump the queue and get extra room, since a purely random walk gives shops almost nothing in common.
+3. **Read prices.** Every variant on a page is recorded, not just one. Sources in order: JSON-LD, microdata, Shopify's own variant list, meta tags. If a shop has none, or a redesign breaks things, a small model writes one regular expression, which must work on at least two pages before it is kept.
 4. **Look back.** The same extractor reads old copies of the same pages from Common Crawl, up to 36 snapshots. This is spread over several runs.
-5. **Index.** See below.
+5. **Match.** The same variant in different shops is joined by barcode, then by brand and part number. For pages that look alike but share no codes, a model is asked once, and its answer is stored in `matches.json`. It can't join two variants whose barcodes differ.
+6. **Publish.** An index page and a comparison page.
 
 ## The index
 
-A chained Jevons index with fixed category weights. Each product is only compared with its own earlier price, in its own currency, so nothing has to be matched across shops or converted.
+A chained Jevons index with fixed category weights. Each product is only compared with its own earlier price, in its own currency, so the index needs no matching or currency conversion. The comparison page does use both; its rates come from the European Central Bank.
 
+- All variants of a product share one vote.
 - A product not seen today keeps its last price, for 45 days (400 for the sparse Common Crawl data).
 - Pack sizes in names ("10 pk", "150 yds") turn prices into unit prices, so a shrinking pack counts as a rise.
 - A price that more than triples or falls below a third must be seen twice before it counts.
@@ -41,6 +43,8 @@ What it can't tell you:
 
 ## Being a good guest
 
+Shops that price by visitor location are asked for their home country, since GitHub's machines are in the US.
+
 It follows robots.txt, names itself and links to the repo, and waits at least 10 seconds between pages. A shop that turns it away is left alone for the day, and for good after three days in a row. To drop a shop, set its `status` to `refused` in `data/<market>/shops.json`. Check the terms of the shops you follow.
 
 ## Add a market
@@ -52,5 +56,6 @@ Copy `config/fishing-na.json` to, say, `config/coffee-eu.json`, and change the t
     config/<market>.json          what to follow
     data/<market>/shops.json      shops and any learned rules
     data/<market>/products.jsonl  the panel
-    data/<market>/prices/         one line per price, one file per month
-    site/index.html               the web page
+    data/<market>/prices/         one line per price change (or 30 quiet days), one file per month
+    data/<market>/matches.json    variants a model judged equal, by page pair; edit to correct it
+    site/                         the web pages

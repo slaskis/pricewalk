@@ -1,10 +1,12 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"log"
 	"math/rand/v2"
+	"slices"
 	"strings"
 	"sync"
 )
@@ -13,15 +15,22 @@ type App struct {
 	cfg   *Config
 	st    *Store
 	f     *Fetcher
-	llm   *LLM // nil without an API key; everything still runs
+	llm   *LLM // nil without credentials; everything still runs
 	today string
 	rng   func(host string) *rand.Rand
-	mu    sync.Mutex // guards st
+	mu    sync.Mutex // guards st and lex
+	lex   *Lexicon
 }
 
 type sample struct{ path, body, foundOn string }
 
 func (a *App) crawl(ctx context.Context) {
+	a.lex = newLexicon()
+	for _, p := range a.st.Products {
+		if p.Retired == "" {
+			a.lex.add(p)
+		}
+	}
 	var wg sync.WaitGroup
 	for _, s := range a.st.Shops {
 		if s.Status == "active" {
@@ -29,6 +38,17 @@ func (a *App) crawl(ctx context.Context) {
 		}
 	}
 	wg.Wait()
+}
+
+// page loads a page as a local shopper would see it. Shopify shops guess the
+// country from the visitor's address, and GitHub's machines are in the US.
+func (a *App) page(ctx context.Context, s *Shop, path string) (string, string, error) {
+	body, final, err := a.f.page(ctx, s, path)
+	if m := shopCtry.FindStringSubmatch(body); err == nil && m != nil && m[1] != s.Country && s.Query == "" {
+		s.Query = "country=" + s.Country
+		body, final, err = a.f.page(ctx, s, path)
+	}
+	return body, final, err
 }
 
 func (a *App) crawlShop(ctx context.Context, s *Shop) {
@@ -53,26 +73,31 @@ func (a *App) crawlShop(ctx context.Context, s *Shop) {
 		return true
 	}
 
-	// 1. Revisit the products we already follow.
-	rng := a.rng(s.Host)
-	rng.Shuffle(len(panel), func(i, j int) { panel[i], panel[j] = panel[j], panel[i] })
+	// 1. Revisit the products we already follow, longest unseen first.
+	slices.SortStableFunc(panel, func(x, y *Product) int { return cmp.Compare(x.Seen, y.Seen) })
 	seen, broken := 0, []sample{}
 	for _, p := range panel {
-		body, _, err := a.f.page(ctx, s, p.Path)
+		if p.Seen == a.today {
+			continue
+		}
+		body, _, err := a.page(ctx, s, p.Path)
 		if ctx.Err() != nil || refused(err) {
-			return
+			break
 		}
 		switch {
 		case errors.Is(err, errGone), errors.Is(err, errRobots):
 			a.miss(p)
 		case err != nil: // network trouble says nothing about the product
 			log.Printf("%s%s: %v", s.Host, p.Path, err)
-		case a.record(p, extract(body, p.Path, s.Rule), a.today, ""):
+		case a.record(p, extract(body, p.Path, s.Rule), a.today, "") > 0:
 			seen++
 		default:
 			a.miss(p)
 			broken = append(broken, sample{path: p.Path, body: body})
 		}
+	}
+	if s.Status != "active" || s.Refusals > 0 && seen == 0 && len(panel) > 0 {
+		return
 	}
 	// 2. If a redesign broke extraction, have a model write a new rule once.
 	if len(broken) >= 3 && len(broken) > len(panel)/2 && a.learn(ctx, s, broken) {
@@ -80,36 +105,51 @@ func (a *App) crawlShop(ctx context.Context, s *Shop) {
 			a.consider(s, b)
 		}
 	}
-	// 3. Wander for new products until every category is full.
-	added, loaded, samples, err := a.explore(ctx, s, panel)
-	if refused(err) {
+	// 3. Wander for new products.
+	w := a.explore(ctx, s, panel)
+	if refused(w.err) {
 		return
 	}
-	if err != nil {
-		log.Printf("%s: %v", s.Host, err)
+	if w.err != nil {
+		log.Printf("%s: %v", s.Host, w.err)
+		if w.loaded+seen == 0 && len(panel) == 0 && ctx.Err() == nil {
+			refused(errRefused) // a dead address goes the same way as a closed door
+		}
 	}
-	if added == 0 && len(panel) == 0 && len(samples) >= 3 && a.learn(ctx, s, samples) {
-		for _, b := range samples {
+	if w.added == 0 && len(panel) == 0 && len(w.samples) >= 3 && a.learn(ctx, s, w.samples) {
+		for _, b := range w.samples {
 			if a.consider(s, b) {
-				added++
+				w.added++
 			}
 		}
 	}
-	if ctx.Err() != nil {
-		return
-	}
-	if loaded+seen == 0 {
+	log.Printf("%s: %d of %d products read, %d pages walked, %d products added (%d known elsewhere)",
+		s.Host, seen, len(panel), w.loaded, w.added, w.matched)
+	if w.loaded+seen == 0 {
 		return // learned nothing about the shop today
 	}
 	s.Refusals = 0
-	if added == 0 && len(panel) == 0 {
+	if w.added > 0 || len(panel) > 0 {
+		s.DryRuns = 0
+		return
+	}
+	// Many small shops keep a brochure on www and the store on a subdomain.
+	best := ""
+	for h, n := range w.stores {
+		if n >= 3 && n > w.stores[best] {
+			best = h
+		}
+	}
+	if best != "" {
+		log.Printf("%s: the store seems to be at %s", s.Host, best)
+		s.Host = best
+		return
+	}
+	if ctx.Err() == nil {
 		if s.DryRuns++; s.DryRuns >= 3 {
 			s.Status = "rejected"
 		}
-	} else {
-		s.DryRuns = 0
 	}
-	log.Printf("%s: %d of %d prices read, %d products added", s.Host, seen, len(panel), added)
 }
 
 func (a *App) miss(p *Product) {
@@ -120,69 +160,111 @@ func (a *App) miss(p *Product) {
 	}
 }
 
-// record stores a price if the page still sells the same thing in the same currency.
-func (a *App) record(p *Product, pg *Page, date, src string) bool {
-	if pg == nil {
-		return false
+// find pairs an offer with a variant we know, by the best identifier both have.
+func (p *Product) find(o Offer, only bool) *Variant {
+	if only && len(p.Variants) == 1 {
+		return &p.Variants[0]
 	}
-	o := pg.offer(p.Variant)
-	if o == nil || (o.Currency != "" && o.Currency != p.Currency) {
-		return false
-	}
-	q, u := packSize(pg.Name)
-	a.mu.Lock()
-	defer a.mu.Unlock()
-	a.st.observe(Obs{Date: date, ID: p.ID(), Price: o.Price, Currency: p.Currency, Qty: q, Unit: u, Out: o.Out, Src: src})
-	if src == "" {
-		p.Misses = 0
-	}
-	return true
-}
-
-// consider adds a page to the panel if it is a product we have room for.
-func (a *App) consider(s *Shop, b sample) bool {
-	pg := extract(b.body, b.path, s.Rule)
-	if pg == nil {
-		return false
-	}
-	var o *Offer
-	for i := range pg.Offers { // prefer something in stock
-		if o == nil || o.Out && !pg.Offers[i].Out {
-			o = &pg.Offers[i]
+	for _, get := range []func(Variant) string{
+		func(v Variant) string { return v.Key },
+		func(v Variant) string { return v.SKU },
+		func(v Variant) string { return v.GTIN },
+		func(v Variant) string { return v.MPN },
+		func(v Variant) string { return strings.ToLower(v.Label) },
+	} {
+		want := get(o.Variant)
+		if want == "" {
+			continue
+		}
+		for i := range p.Variants {
+			if get(p.Variants[i]) == want {
+				return &p.Variants[i]
+			}
 		}
 	}
-	if o.Currency != "" && o.Currency != s.Currency {
+	return nil
+}
+
+// record stores the price of every variant on the page, and returns how many.
+// Live pages may add variants; old snapshots only fill in known ones.
+func (a *App) record(p *Product, pg *Page, date, src string) int {
+	if pg == nil {
+		return 0
+	}
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	n := 0
+	here := map[string]bool{}
+	for _, o := range pg.Offers {
+		if o.Currency != "" && o.Currency != p.Currency {
+			continue
+		}
+		v := p.find(o, len(pg.Offers) == 1)
+		if v == nil {
+			if src != "" {
+				continue
+			}
+			p.Variants = append(p.Variants, o.Variant)
+			v = &p.Variants[len(p.Variants)-1]
+		}
+		if here[v.Key] {
+			continue
+		}
+		here[v.Key] = true
+		if src == "" { // pages gain identifiers over time
+			v.Label, v.SKU = cmp.Or(o.Label, v.Label), cmp.Or(o.SKU, v.SKU)
+			v.GTIN, v.MPN = cmp.Or(o.GTIN, v.GTIN), cmp.Or(o.MPN, v.MPN)
+		}
+		q, u := packSize(pg.Name, o.Label)
+		a.st.observe(Obs{Date: date, ID: p.VID(*v), Price: o.Price, Currency: p.Currency, Qty: q, Unit: u, Out: o.Out, Src: src})
+		n++
+	}
+	if src == "" && n > 0 {
+		p.Misses, p.Seen = 0, a.today
+		for i := range p.Variants {
+			p.Variants[i].Gone = !here[p.Variants[i].Key]
+		}
+	}
+	return n
+}
+
+// consider adds a page to the panel if it is a product we have room for. A
+// product that another shop also seems to sell gets extra room.
+func (a *App) consider(s *Shop, b sample) bool {
+	pg := extract(b.body, b.path, s.Rule)
+	if pg == nil || pg.Offers[0].Currency != "" && pg.Offers[0].Currency != s.Currency {
 		return false
 	}
-	p := &Product{Host: s.Host, Path: b.path, Variant: o.Variant, Name: pg.Name, Brand: pg.Brand, GTIN: pg.GTIN,
-		Category: a.cfg.classify(pg.Name, b.foundOn), Country: s.Country, Currency: s.Currency, Added: a.today}
+	p := &Product{Host: s.Host, Path: b.path, Name: pg.Name, Brand: pg.Brand, Country: s.Country, Currency: s.Currency,
+		Category: a.cfg.classify(pg.Name, b.foundOn), Added: a.today}
 	a.mu.Lock()
 	n := 0
+	var old *Product
 	for _, x := range a.st.Products {
-		if x.ID() == p.ID() && x.Retired == "" || x.Host == p.Host && x.Path == p.Path && x.Category == excluded {
-			a.mu.Unlock()
-			return false
+		if x.ID() == p.ID() {
+			old = x
 		}
 		if x.Host == s.Host && x.Category == p.Category && x.Retired == "" {
 			n++
 		}
 	}
-	if n >= a.cfg.PerShopCategory {
+	room := a.cfg.PerShopCategory
+	if a.lex.score(s.Host, p.Brand+" "+p.Name) >= similar {
+		room *= 3
+	}
+	if n >= room || old != nil && (old.Retired == "" || old.Category == excluded) {
 		a.mu.Unlock()
 		return false
 	}
-	revived := false
-	for _, x := range a.st.Products {
-		if x.ID() == p.ID() {
-			x.Retired, x.Misses, revived = "", 0, true
-			p = x
-		}
-	}
-	if !revived {
+	if old != nil {
+		p = old
+		p.Retired, p.Misses = "", 0
+	} else {
 		a.st.Products = append(a.st.Products, p)
 	}
+	a.lex.add(p)
 	a.mu.Unlock()
-	return a.record(p, pg, a.today, "")
+	return a.record(p, pg, a.today, "") > 0
 }
 
 func (a *App) full(host string) bool {
@@ -202,65 +284,96 @@ func (a *App) full(host string) bool {
 	return true
 }
 
-// explore is a random walk over the shop's own links. It mostly follows links
-// that mention a category, and sometimes anything at all.
-func (a *App) explore(ctx context.Context, s *Shop, panel []*Product) (added, loaded int, samples []sample, err error) {
+type walk struct {
+	added, matched, loaded int
+	samples                []sample
+	stores                 map[string]int
+	err                    error
+}
+
+// explore is a loaded-dice walk over the shop's own links. Each step draws a
+// handful at random and takes the most promising: links that look like products
+// other shops sell, then ones found deep in the shop, then category names.
+func (a *App) explore(ctx context.Context, s *Shop, panel []*Product) (w walk) {
+	w.stores = map[string]int{}
+	budget := a.cfg.ExplorePages
 	if a.full(s.Host) {
-		return 0, 0, nil, nil
+		budget /= 4 // still worth looking for overlap with other shops
 	}
 	rng := a.rng(s.Host + "/explore")
-	type link struct{ path, from string }
-	hot, cold := []link{{"/", ""}}, []link{}
+	type link struct {
+		path, from string
+		depth      int
+		score      float64
+		match      bool
+	}
+	pool := []link{{path: "/"}}
 	seen := map[string]bool{"/": true}
 	for _, p := range panel {
 		seen[p.Path] = true
 	}
-	for n := 0; n < a.cfg.ExplorePages && len(hot)+len(cold) > 0; n++ {
-		q := &hot
-		if len(hot) == 0 || len(cold) > 0 && rng.IntN(5) == 0 {
-			q = &cold
+	for w.loaded < budget && len(pool) > 0 {
+		i := -1
+		if rng.IntN(3) > 0 { // two in three steps go to a known product, if any
+			for j := range pool {
+				if pool[j].match && (i < 0 || pool[j].score > pool[i].score) {
+					i = j
+				}
+			}
 		}
-		i := rng.IntN(len(*q))
-		l := (*q)[i]
-		(*q)[i] = (*q)[len(*q)-1]
-		*q = (*q)[:len(*q)-1]
+		if i < 0 {
+			i = rng.IntN(len(pool))
+			for range 7 {
+				if j := rng.IntN(len(pool)); pool[j].score > pool[i].score {
+					i = j
+				}
+			}
+		}
+		l := pool[i]
+		pool[i] = pool[len(pool)-1]
+		pool = pool[:len(pool)-1]
 
-		body, path, err := a.f.page(ctx, s, l.path)
-		if errors.Is(err, errRobots) {
-			n-- // no page was loaded; the queue still shrinks
-			continue
-		}
-		if ctx.Err() != nil || errors.Is(err, errRefused) {
-			return added, loaded, samples, err
+		body, path, err := a.page(ctx, s, l.path)
+		if ctx.Err() != nil || errors.Is(err, errRefused) || err != nil && l.path == "/" {
+			w.err = err
+			return w
 		}
 		if err != nil {
-			if l.path == "/" { // the shop is down, or we are offline
-				return added, loaded, samples, err
-			}
 			continue
 		}
-		loaded++
+		w.loaded++
 		seen[path] = true
 		b := sample{path, body, l.from}
 		if a.consider(s, b) {
-			added++
-			if a.full(s.Host) {
-				break
+			w.added++
+			if l.match {
+				w.matched++
 			}
-		} else if path != "/" && strings.Contains(body, "$") && len(samples) < 12 && extract(body, path, s.Rule) == nil {
-			samples = append(samples, b)
+		} else if path != "/" && strings.Contains(body, "$") && len(w.samples) < 12 && extract(body, path, s.Rule) == nil {
+			w.samples = append(w.samples, b)
 		}
+		storefronts(body, s.Host, w.stores)
 		for _, to := range links(body, s.Host, path) {
 			if seen[to] {
 				continue
 			}
 			seen[to] = true
-			if a.cfg.classify("", to) != unsorted || strings.Contains(to, "/products/") {
-				hot = append(hot, link{to, path})
-			} else {
-				cold = append(cold, link{to, path})
+			x := link{path: to, from: path, depth: l.depth + 1}
+			x.score = float64(min(x.depth, 3))
+			if strings.Contains(to, "/products/") {
+				x.score += 2
 			}
+			if a.cfg.classify("", to) != unsorted {
+				x.score++
+			}
+			a.mu.Lock()
+			m := a.lex.score(s.Host, to)
+			a.mu.Unlock()
+			if m >= similar {
+				x.match, x.score = true, x.score+5*m
+			}
+			pool = append(pool, x)
 		}
 	}
-	return added, loaded, samples, nil
+	return w
 }

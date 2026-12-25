@@ -6,7 +6,7 @@ on:
     inputs:
       crawl:
         description: Time limit for visiting shops
-        default: 40m
+        default: 70m
       history:
         description: Time limit for reading Common Crawl
         default: 25m
@@ -16,7 +16,7 @@ concurrency: walk
 jobs:
   walk:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     env:
       SUBSCRIPTION: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
     permissions:
@@ -35,7 +35,7 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          CRAWL: ${{ inputs.crawl || '40m' }}
+          CRAWL: ${{ inputs.crawl || '70m' }}
           HISTORY: ${{ inputs.history || '25m' }}
         run: |
           go build -o pricewalk .

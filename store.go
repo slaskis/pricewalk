@@ -49,26 +49,39 @@ type Shop struct {
 	Added    string `json:"added,omitempty"`
 	Refusals int    `json:"refusals,omitempty"` // consecutive runs turned away
 	DryRuns  int    `json:"dry_runs,omitempty"` // runs without finding any product
+	Query    string `json:"query,omitempty"`    // added to every URL, such as country=CA
 	Rule     *Rule  `json:"rule,omitempty"`
 	Learned  string `json:"learned,omitempty"` // last time a model was asked for a rule
 }
 
-type Product struct {
-	Host     string `json:"host"`
-	Path     string `json:"path"`
-	Variant  string `json:"variant"` // which offer on the page we follow
-	Name     string `json:"name"`
-	Brand    string `json:"brand,omitempty"`
-	GTIN     string `json:"gtin,omitempty"`
-	Category string `json:"category"`
-	Country  string `json:"country"`
-	Currency string `json:"currency"`
-	Added    string `json:"added"`
-	Misses   int    `json:"misses,omitempty"`
-	Retired  string `json:"retired,omitempty"`
+// Variant is one buyable version of a product: a size, colour or pack.
+type Variant struct {
+	Key   string `json:"k"`
+	Label string `json:"l,omitempty"`
+	SKU   string `json:"sku,omitempty"`
+	MPN   string `json:"mpn,omitempty"`
+	GTIN  string `json:"gtin,omitempty"`
+	Gone  bool   `json:"gone,omitempty"` // not on the page at the last visit
 }
 
-func (p *Product) ID() string { return p.Host + p.Path + "#" + p.Variant }
+// Product is one page in one shop.
+type Product struct {
+	Host     string    `json:"host"`
+	Path     string    `json:"path"`
+	Name     string    `json:"name"`
+	Brand    string    `json:"brand,omitempty"`
+	Category string    `json:"category"`
+	Country  string    `json:"country"`
+	Currency string    `json:"currency"`
+	Added    string    `json:"added"`
+	Seen     string    `json:"seen"`
+	Misses   int       `json:"misses,omitempty"`
+	Retired  string    `json:"retired,omitempty"`
+	Variants []Variant `json:"variants"`
+}
+
+func (p *Product) ID() string           { return p.Host + p.Path }
+func (p *Product) VID(v Variant) string { return p.Host + p.Path + "#" + v.Key }
 
 type Obs struct {
 	Date     string  `json:"d"`
@@ -87,7 +100,10 @@ type Store struct {
 	Products []*Product
 	Backfill map[string]bool // "crawl host" pairs already finished
 	Meta     map[string]string
+	Matches  map[string][][2]string // "page|page" to variant pairs a model found equal
+	FX       FX
 	obsKeys  map[string]bool
+	last     map[string][2]Obs // the two newest live prices by variant
 	newObs   []Obs
 }
 
@@ -194,7 +210,8 @@ func readLines[T any](path string) ([]T, error) {
 }
 
 func openStore(dir string, cfg *Config, today string) (*Store, error) {
-	s := &Store{Dir: dir, Backfill: map[string]bool{}, Meta: map[string]string{}, obsKeys: map[string]bool{}}
+	s := &Store{Dir: dir, Backfill: map[string]bool{}, Meta: map[string]string{}, obsKeys: map[string]bool{},
+		Matches: map[string][][2]string{}, last: map[string][2]Obs{}}
 	if err := readJSON(dir+"/shops.json", &s.Shops); err != nil {
 		return nil, err
 	}
@@ -202,6 +219,12 @@ func openStore(dir string, cfg *Config, today string) (*Store, error) {
 		return nil, err
 	}
 	if err := readJSON(dir+"/meta.json", &s.Meta); err != nil {
+		return nil, err
+	}
+	if err := readJSON(dir+"/matches.json", &s.Matches); err != nil {
+		return nil, err
+	}
+	if err := readJSON(dir+"/fx.json", &s.FX); err != nil {
 		return nil, err
 	}
 	var err error
@@ -216,7 +239,7 @@ func openStore(dir string, cfg *Config, today string) (*Store, error) {
 		return nil, err
 	}
 	for _, o := range obs {
-		s.obsKeys[o.Date+o.ID] = true
+		s.note(o)
 	}
 	return s, nil
 }
@@ -235,12 +258,30 @@ func (s *Store) addShop(cfg *Config, host, country, today string) bool {
 	return true
 }
 
-// observe records at most one price per product and day.
-func (s *Store) observe(o Obs) {
-	if k := o.Date + o.ID; !s.obsKeys[k] {
-		s.obsKeys[k] = true
-		s.newObs = append(s.newObs, o)
+func (s *Store) note(o Obs) {
+	s.obsKeys[o.Date+o.ID] = true
+	if o.Src == "" {
+		s.last[o.ID] = [2]Obs{s.last[o.ID][1], o}
 	}
+}
+
+// observe stores a live price only when something changed, plus a sign of life
+// every 30 days. A suspicious jump is stored twice, since the index wants it
+// confirmed. Without this, every variant every day would swamp the repo.
+func (s *Store) observe(o Obs) {
+	if s.obsKeys[o.Date+o.ID] {
+		return
+	}
+	if prev, l := s.last[o.ID][0], s.last[o.ID][1]; o.Src == "" && l.ID != "" {
+		same := o
+		same.Date = l.Date
+		unconfirmed := prev.ID != "" && isJump(unitPrice(l)/unitPrice(prev))
+		if same == l && !unconfirmed && daysSince(l.Date, o.Date) < 30 {
+			return
+		}
+	}
+	s.note(o)
+	s.newObs = append(s.newObs, o)
 }
 
 func (s *Store) observations() ([]Obs, error) {
@@ -293,5 +334,7 @@ func (s *Store) save() error {
 	return errors.Join(
 		writeJSON(s.Dir+"/shops.json", s.Shops),
 		writeJSON(s.Dir+"/backfill.json", s.Backfill),
+		writeJSON(s.Dir+"/matches.json", s.Matches),
+		writeJSON(s.Dir+"/fx.json", s.FX),
 		writeJSON(s.Dir+"/meta.json", s.Meta))
 }

@@ -2,6 +2,7 @@ package main
 
 import (
 	"math"
+	"slices"
 	"sort"
 )
 
@@ -59,6 +60,8 @@ func unitPrice(o Obs) float64 {
 	return o.Price
 }
 
+func isJump(r float64) bool { return r > jump || r < 1/jump }
+
 func near(a, b float64) bool { return a/b < 1.1 && b/a < 1.1 }
 
 func (t *tracker) alive(date string) bool {
@@ -76,7 +79,7 @@ func (t *tracker) step(o Obs) (float64, bool) {
 		return 0, false
 	}
 	r := unitPrice(o) / unitPrice(t.last)
-	if r > jump || r < 1/jump {
+	if isJump(r) {
 		if t.pending == nil || !near(unitPrice(*t.pending), unitPrice(o)) {
 			t.pending = &o // could be a parse error: hold it
 			return 0, true
@@ -89,10 +92,14 @@ func (t *tracker) step(o Obs) (float64, bool) {
 // buildIndex computes a chained Jevons index. Every step compares each product
 // with itself, products not seen that day carry their last price, and the
 // geometric mean of the ratios moves the index.
-func buildIndex(cfg *Config, products []*Product, obs []Obs) ([]Series, []Mover) {
+// Variants of one product share a single vote, so 64 line weights on one page
+// don't outweigh a reel.
+func buildIndex(cfg *Config, products []*Product, obs []Obs, today string) ([]Series, []Mover) {
 	byID := map[string]*Product{}
 	for _, p := range products {
-		byID[p.ID()] = p
+		for _, v := range p.Variants {
+			byID[p.VID(v)] = p
+		}
 	}
 	weights := map[string]float64{}
 	for _, c := range cfg.Categories {
@@ -162,13 +169,19 @@ func buildIndex(cfg *Config, products []*Product, obs []Obs) ([]Series, []Mover)
 					}
 				}
 				sort.Strings(ids)
-				m := 0.0
+				sums, counts := map[*Product]float64{}, map[*Product]float64{}
+				var ps []*Product
 				for _, id := range ids {
-					m += moved[id] // zero when carried forward
+					p := byID[id]
+					if counts[p] == 0 {
+						ps = append(ps, p)
+					}
+					sums[p] += moved[id] // zero when carried forward
+					counts[p]++
 				}
-				n := len(ids)
-				if n > 0 {
-					m /= float64(n)
+				m, n := 0.0, len(ps)
+				for _, p := range ps {
+					m += sums[p] / counts[p] / float64(n)
 				}
 				for _, id := range fresh {
 					if byID[id].Category == c.Name {
@@ -176,12 +189,13 @@ func buildIndex(cfg *Config, products []*Product, obs []Obs) ([]Series, []Mover)
 					}
 				}
 				started := len(k.out.Points) > 0
-				size := 0
+				alive := map[*Product]bool{}
 				for id := range k.members {
 					if track[id].alive(date) {
-						size++
+						alive[byID[id]] = true
 					}
 				}
+				size := len(alive)
 				if started && n > 0 {
 					k.level += m
 					sum += weights[c.Name] * m
@@ -199,12 +213,20 @@ func buildIndex(cfg *Config, products []*Product, obs []Obs) ([]Series, []Mover)
 				head.Points = append(head.Points, Point{date, round(100 * math.Exp(headLevel)), total})
 			}
 		}
+		// Prices are stored when they change, so quiet days end flat.
+		settle := func(s *Series) {
+			if n := len(s.Points); n > 0 && s.Points[n-1].Date < today {
+				s.Points = append(s.Points, Point{today, s.Points[n-1].Value, s.Points[n-1].N})
+			}
+		}
+		settle(&head)
 		series = append(series, head)
 		for _, c := range cfg.Categories {
+			settle(cats[c.Name].out)
 			series = append(series, *cats[c.Name].out)
 		}
-		if region == "ALL" && len(obs) > 0 {
-			movers = findMovers(byID, hist, obs[len(obs)-1].Date)
+		if region == "ALL" {
+			movers = findMovers(byID, hist, today)
 		}
 	}
 	return series, movers
@@ -214,7 +236,7 @@ func buildIndex(cfg *Config, products []*Product, obs []Obs) ([]Series, []Mover)
 func findMovers(byID map[string]*Product, hist map[string][]Obs, end string) []Mover {
 	var out []Mover
 	for id, h := range hist {
-		if len(h) < 2 || daysSince(h[len(h)-1].Date, end) > 7 {
+		if len(h) < 2 || byID[id].Retired != "" {
 			continue
 		}
 		to := h[len(h)-1]
@@ -230,13 +252,25 @@ func findMovers(byID map[string]*Product, hist map[string][]Obs, end string) []M
 			continue
 		}
 		p := byID[id]
-		out = append(out, Mover{p.Name, "https://" + p.Host + p.Path, p.Host, p.Category, p.Country, p.Currency, from.Price, to.Price, pct})
+		name := p.Name
+		for _, v := range p.Variants {
+			if p.VID(v) == id && v.Label != "" {
+				name += ", " + v.Label
+			}
+		}
+		out = append(out, Mover{name, "https://" + p.Host + p.Path, p.Host, p.Category, p.Country, p.Currency, from.Price, to.Price, pct})
 	}
 	sort.Slice(out, func(i, j int) bool {
 		if a, b := math.Abs(out[i].Pct), math.Abs(out[j].Pct); a != b {
 			return a > b
 		}
-		return out[i].URL < out[j].URL
+		return out[i].URL+out[i].Name < out[j].URL+out[j].Name
+	})
+	once := map[string]bool{} // one line per product
+	out = slices.DeleteFunc(out, func(m Mover) bool {
+		dup := once[m.URL]
+		once[m.URL] = true
+		return dup
 	})
 	return out[:min(len(out), 15)]
 }

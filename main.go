@@ -21,7 +21,7 @@ func main() {
 	cfgPath := flag.String("config", "config/fishing-na.json", "market to run")
 	data := flag.String("data", "data", "where the markets' data lives")
 	site := flag.String("site", "_site", "where to write the web page")
-	crawl := flag.Duration("crawl", 40*time.Minute, "time limit for visiting shops, 0 to skip")
+	crawl := flag.Duration("crawl", 70*time.Minute, "time limit for visiting shops, 0 to skip")
 	hist := flag.Duration("history", 25*time.Minute, "time limit for reading Common Crawl, 0 to skip")
 	check := flag.String("check", "", "fetch one product URL, print what is extracted, and exit")
 	flag.Parse()
@@ -61,6 +61,10 @@ func run(cfgPath, data, site, check string, crawl, hist time.Duration) error {
 		stop()
 		ctx, stop = context.WithTimeout(context.Background(), 5*time.Minute)
 		a.sortProducts(ctx)
+		stop()
+		ctx, stop = context.WithTimeout(context.Background(), 10*time.Minute)
+		a.matchProducts(ctx)
+		a.fx(ctx)
 		stop()
 		if err := st.save(); err != nil {
 			return err
@@ -118,12 +122,18 @@ func publish(cfg *Config, st *Store, dir, today string) error {
 		}
 	}
 	out.Shops = len(hosts)
-	out.Series, out.Movers = buildIndex(cfg, st.Products, obs)
+	out.Series, out.Movers = buildIndex(cfg, st.Products, obs, today)
 	b, err := json.Marshal(out)
 	if err != nil {
 		return err
 	}
-	return writeFile(filepath.Join(dir, "index.json"), b)
+	if err := writeFile(filepath.Join(dir, "index.json"), b); err != nil {
+		return err
+	}
+	if b, err = json.Marshal(buildCompare(cfg, st, obs, today)); err != nil {
+		return err
+	}
+	return writeFile(filepath.Join(dir, "compare.json"), b)
 }
 
 func checkURL(f *Fetcher, raw string) error {

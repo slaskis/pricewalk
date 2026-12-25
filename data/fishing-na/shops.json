@@ -11,8 +11,7 @@
   "country": "US",
   "currency": "USD",
   "status": "active",
-  "added": "2026-12-25",
-  "learned": "2026-12-25"
+  "added": "2026-12-25"
  },
  {
   "host": "fishingworld.ca",
@@ -26,8 +25,7 @@
   "country": "CA",
   "currency": "CAD",
   "status": "active",
-  "added": "2026-12-25",
-  "learned": "2026-12-25"
+  "added": "2026-12-25"
  },
  {
   "host": "www.fishingtacklestore.ca",
@@ -41,8 +39,7 @@
   "country": "US",
   "currency": "USD",
   "status": "active",
-  "added": "2026-12-25",
-  "learned": "2026-12-25"
+  "added": "2026-12-25"
  },
  {
   "host": "www.basspro.com",
@@ -57,35 +54,17 @@
   "country": "US",
   "currency": "USD",
   "status": "active",
-  "added": "2026-12-25",
-  "learned": "2026-12-25"
+  "added": "2026-12-25"
  },
  {
   "host": "www.flyfishingspecialties.com",
   "country": "US",
   "currency": "USD",
   "status": "active",
-  "added": "2026-12-25",
-  "learned": "2026-12-25"
- },
- {
-  "host": "www.walmart.ca",
-  "country": "CA",
-  "currency": "CAD",
-  "status": "active",
-  "added": "2026-12-25",
-  "learned": "2026-12-25"
+  "added": "2026-12-25"
  },
  {
   "host": "www.harbourchandler.ca",
-  "country": "CA",
-  "currency": "CAD",
-  "status": "active",
-  "added": "2026-12-25",
-  "learned": "2026-12-25"
- },
- {
-  "host": "www.debartackle.com",
   "country": "CA",
   "currency": "CAD",
   "status": "active",

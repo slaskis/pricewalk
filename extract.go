@@ -10,24 +10,15 @@ import (
 )
 
 type Offer struct {
-	Variant  string
+	Variant
 	Price    float64
 	Currency string
 	Out      bool
 }
 
 type Page struct {
-	Name, Brand, GTIN string
-	Offers            []Offer
-}
-
-func (p *Page) offer(variant string) *Offer {
-	for i := range p.Offers {
-		if p.Offers[i].Variant == variant {
-			return &p.Offers[i]
-		}
-	}
-	return nil
+	Name, Brand string
+	Offers      []Offer
 }
 
 var (
@@ -38,9 +29,16 @@ var (
 	tagRe    = regexp.MustCompile(`(?s)<[^>]*>`)
 	hrefRe   = regexp.MustCompile(`(?is)<a\s[^>]*?href\s*=\s*(?:"([^"]*)"|'([^']*)')`)
 	assetRe  = regexp.MustCompile(`(?i)\.(jpe?g|png|gif|webp|svg|pdf|css|js|xml|zip|mp4)$`)
-	boringRe = regexp.MustCompile(`(?i)/(cart|checkout|account|login|search|blogs?|news|pages|policies|gift-?cards?|contact|about|help|faq|reviews?|wishlist)`)
+	boringRe = regexp.MustCompile(`(?i)/(cart|checkout|account|login|search|blogs?|news|pages|policies|contact|about|help|faq|reviews?|wishlist)|gift-?card`)
 	shopify  = regexp.MustCompile(`^.*(/products/[^/]+)$`)
 	qtyRe    = regexp.MustCompile(`(?i)\b(\d{1,5})\s*[- ]?\s*(packs?|pks?|pcs?|pieces?|count|ct|per pack|yards?|yds?|yd|m)\b\.?`)
+	badGTIN  = regexp.MustCompile(`("(?:gtin\d*|barcode|sku|mpn)"\s*:\s*)(0\d+)`)
+	badComma = regexp.MustCompile(`,\s*([}\]])`)
+	itemRe   = regexp.MustCompile(`(?is)<[^>]*itemprop\s*=\s*["']?offers\b[^>]*>`)
+	shopMeta = regexp.MustCompile(`(?m)var meta = (\{.*\});\s*$`)
+	shopCur  = regexp.MustCompile(`Shopify\.currency\s*=\s*\{"active":"([A-Z]{3})"`)
+	shopCtry = regexp.MustCompile(`Shopify\.country\s*=\s*"([A-Z]{2})"`)
+	variant  = regexp.MustCompile(`[?&](?:variant|sku)=([^&#]+)`)
 	numRe    = regexp.MustCompile(`\d[\d.,\s\x{a0}]*`)
 )
 
@@ -54,6 +52,18 @@ func cleanPath(u *url.URL) string {
 		return m[1]
 	}
 	return p
+}
+
+// storefronts counts links to sibling hosts, such as shop.example.com from
+// www.example.com, that look like a store.
+func storefronts(body, host string, into map[string]int) {
+	for _, m := range hrefRe.FindAllStringSubmatch(body, -1) {
+		u, err := url.Parse(strings.TrimSpace(html.UnescapeString(m[1] + m[2])))
+		if err == nil && u.Host != "" && bareHost(u.Host) != bareHost(host) && strings.HasSuffix(u.Host, "."+bareHost(host)) &&
+			(strings.Contains(u.Path, "/collections/") || strings.Contains(u.Path, "/products/") || regexp.MustCompile(`^(shop|store|catalog)\.`).MatchString(u.Host)) {
+			into[u.Host]++
+		}
+	}
 }
 
 func links(body, host, from string) []string {
@@ -78,14 +88,205 @@ func links(body, host, from string) []string {
 }
 
 // extract tries structured data, then meta tags, then the learned rule.
+// Shopify pages also carry a tidy variant list, which fills in what is missing.
 func extract(body, path string, rule *Rule) *Page {
-	if p := fromJSONLD(body, path); p != nil {
+	p := fromJSONLD(body, path)
+	if p == nil {
+		p = fromMicrodata(body)
+	}
+	p = withShopify(p, body)
+	if p == nil {
+		p = fromMeta(body)
+	}
+	if p == nil {
+		p = fromRule(body, path, rule)
+	}
+	if p == nil {
+		return nil
+	}
+	// The currency a Shopify page is really priced in. Themes get this wrong in
+	// their tags: a Canadian shop may show US visitors dollars marked CAD.
+	cur := ""
+	if m := shopCur.FindStringSubmatch(body); m != nil {
+		cur = m[1]
+	}
+	seen := map[string]bool{}
+	var keep []Offer
+	for _, o := range p.Offers {
+		if cur != "" {
+			o.Currency = cur
+		}
+		o.GTIN = cleanGTIN(o.GTIN)
+		if len(p.Offers) == 1 && o.Key == "" {
+			o.Key = "single"
+		}
+		if o.Key == "" {
+			o.Key = strings.Join(strings.Fields(o.SKU+o.GTIN+o.Label), "-")
+		}
+		if o.Key != "" && !seen[o.Key] && len(keep) < 80 {
+			seen[o.Key] = true
+			keep = append(keep, o)
+		}
+	}
+	if p.Offers = keep; len(keep) == 0 {
+		return nil
+	}
+	return p
+}
+
+// cleanGTIN pads a barcode to 14 digits and drops it if the check digit is wrong.
+func cleanGTIN(s string) string {
+	s = strings.TrimSpace(s)
+	if n := len(s); n != 8 && (n < 11 || n > 14) {
+		return ""
+	}
+	s = strings.Repeat("0", 14-len(s)) + s
+	sum := 0
+	for i, r := range s {
+		if r < '0' || r > '9' {
+			return ""
+		}
+		if d := int(r - '0'); i%2 == 0 {
+			sum += 3 * d
+		} else {
+			sum += d
+		}
+	}
+	if sum%10 != 0 || strings.Trim(s, "0") == "" {
+		return ""
+	}
+	return s
+}
+
+// withShopify adds variant names to p, or builds a page if p is nil.
+func withShopify(p *Page, body string) *Page {
+	m := shopMeta.FindStringSubmatch(body)
+	if m == nil {
 		return p
 	}
-	if p := fromMeta(body); p != nil {
+	var meta struct {
+		Product struct {
+			Vendor   string
+			Variants []struct {
+				ID    int64
+				Price float64
+				Name  string
+				Title string `json:"public_title"`
+				SKU   string
+			}
+		}
+	}
+	// The object may be followed by more statements on the same line.
+	if json.NewDecoder(strings.NewReader(m[1])).Decode(&meta) != nil || len(meta.Product.Variants) == 0 {
 		return p
 	}
-	return fromRule(body, path, rule)
+	vs := meta.Product.Variants
+	if p == nil || len(vs) > len(p.Offers) {
+		old := p
+		name := strings.TrimSuffix(vs[0].Name, " - "+vs[0].Title)
+		p = &Page{Name: text(name), Brand: text(meta.Product.Vendor)}
+		for _, v := range vs {
+			if v.Price > 0 {
+				p.Offers = append(p.Offers, Offer{Price: v.Price / 100,
+					Variant: Variant{Key: strconv.FormatInt(v.ID, 10), Label: text(v.Title), SKU: text(v.SKU)}})
+			}
+		}
+		if old == nil {
+			return p
+		}
+		for i := range p.Offers { // keep codes and stock from the structured data
+			for _, o := range old.Offers {
+				if o.Key == p.Offers[i].Key || o.SKU != "" && o.SKU == p.Offers[i].SKU {
+					p.Offers[i].GTIN, p.Offers[i].MPN, p.Offers[i].Out = o.GTIN, o.MPN, o.Out
+				}
+			}
+		}
+		if len(p.Offers) == 0 {
+			return old
+		}
+		return p
+	}
+	if p.Brand == "" {
+		p.Brand = text(meta.Product.Vendor)
+	}
+	for i := range p.Offers {
+		o := &p.Offers[i]
+		for _, v := range vs {
+			id := strconv.FormatInt(v.ID, 10)
+			if o.Key == id || o.SKU != "" && o.SKU == v.SKU || len(vs) == 1 && len(p.Offers) == 1 {
+				o.Key = id
+				if v.Title != "" {
+					o.Label = text(v.Title)
+				}
+				break
+			}
+		}
+	}
+	return p
+}
+
+// fromMicrodata reads schema.org offers written as itemprop attributes.
+func fromMicrodata(body string) *Page {
+	at := itemRe.FindAllStringIndex(body, -1)
+	h := h1Re.FindStringSubmatch(body)
+	if len(at) == 0 || h == nil {
+		return nil
+	}
+	p := &Page{Name: text(tagRe.ReplaceAllString(h[1], " "))}
+	if i := strings.Index(body, `itemprop="brand"`); i >= 0 {
+		p.Brand = props(body[i:min(len(body), i+600)])["name"]
+	}
+	for i, x := range at {
+		end := min(len(body), x[1]+8000)
+		if i+1 < len(at) {
+			end = min(end, at[i+1][0])
+		}
+		m := props(body[x[0]:end])
+		o := Offer{Currency: strings.ToUpper(m["pricecurrency"]), Price: parsePrice(m["price"]),
+			Out: isOut(m["availability"]), Variant: Variant{SKU: m["sku"], MPN: m["mpn"], Label: m["name"]}}
+		for _, k := range []string{"gtin14", "gtin13", "gtin12", "gtin8", "gtin"} {
+			if o.GTIN == "" {
+				o.GTIN = m[k]
+			}
+		}
+		if o.Price > 0 {
+			p.Offers = append(p.Offers, o)
+		}
+	}
+	if p.Name == "" || len(p.Offers) == 0 {
+		return nil
+	}
+	return p
+}
+
+// props collects the first value of each itemprop in a piece of HTML.
+func props(s string) map[string]string {
+	out := map[string]string{}
+	for _, at := range tagRe.FindAllStringIndex(s, -1) {
+		var k, v string
+		for _, a := range attrRe.FindAllStringSubmatch(s[at[0]:at[1]], -1) {
+			switch strings.ToLower(a[1]) {
+			case "itemprop":
+				k = strings.ToLower(a[2] + a[3])
+			case "content", "href":
+				v = a[2] + a[3]
+			}
+		}
+		if k == "" {
+			continue
+		}
+		if v == "" {
+			v, _, _ = strings.Cut(s[at[1]:], "<")
+		}
+		if v = text(v); out[k] == "" {
+			out[k] = v
+		}
+	}
+	return out
+}
+
+func isOut(s string) bool {
+	return strings.Contains(s, "OutOfStock") || strings.Contains(s, "SoldOut") || strings.Contains(s, "Discontinued")
 }
 
 func fromJSONLD(body, path string) *Page {
@@ -101,9 +302,13 @@ func fromJSONLD(body, path string) *Page {
 		s = strings.TrimSpace(s)
 		s = strings.TrimSuffix(strings.TrimPrefix(s, "<![CDATA["), "]]>")
 		var v any
-		if json.Unmarshal([]byte(s), &v) == nil {
-			findProducts(v, &found)
+		if json.Unmarshal([]byte(s), &v) != nil {
+			s = badComma.ReplaceAllString(badGTIN.ReplaceAllString(s, `$1"$2"`), "$1")
+			if json.Unmarshal([]byte(s), &v) != nil {
+				continue
+			}
 		}
+		findProducts(v, &found)
 	}
 	var pages []*Page
 	var paths []string
@@ -192,35 +397,70 @@ func first(vs ...any) any {
 	return nil
 }
 
+func gtin(m map[string]any) string {
+	return text(first(m["gtin"], m["gtin13"], m["gtin12"], m["gtin14"], m["gtin8"], m["barcode"]))
+}
+
 func toPage(o map[string]any) *Page {
-	p := &Page{Name: text(o["name"]), Brand: text(o["brand"]),
-		GTIN: text(first(o["gtin"], o["gtin13"], o["gtin12"], o["gtin14"], o["gtin8"]))}
-	addOffers(p, o["offers"], "")
-	for _, v := range list(o["hasVariant"]) {
-		if m, ok := v.(map[string]any); ok {
-			addOffers(p, m["offers"], text(first(m["sku"], m["@id"], m["url"], m["name"])))
+	p := &Page{Name: text(o["name"]), Brand: text(o["brand"])}
+	subs := list(o["hasVariant"])
+	if len(subs) == 0 {
+		addOffers(p, o["offers"], Variant{SKU: text(o["sku"]), MPN: text(o["mpn"]), GTIN: gtin(o)})
+	}
+	for _, v := range subs {
+		m, ok := v.(map[string]any)
+		if !ok {
+			continue
 		}
+		// "Reel - 3000" under the group "Reel" is the variant "3000".
+		label := strings.Trim(strings.TrimPrefix(text(m["name"]), p.Name), " -–|,/")
+		for _, x := range append([]any{m["color"], m["size"]}, list(m["additionalProperty"])...) {
+			t := text(x)
+			if pv, ok := x.(map[string]any); ok {
+				t = text(pv["value"])
+			}
+			if t != "" && !strings.Contains(strings.ToLower(label), strings.ToLower(t)) {
+				label = strings.Trim(label+", "+t, ", ")
+			}
+		}
+		addOffers(p, m["offers"], Variant{Label: label, SKU: text(m["sku"]), MPN: text(m["mpn"]), GTIN: gtin(m)})
 	}
 	if p.Name == "" || len(p.Offers) == 0 {
 		return nil
 	}
-	if len(p.Offers) == 1 {
-		p.Offers[0].Variant = "single"
-	}
 	return p
 }
 
-func addOffers(p *Page, v any, key string) {
-	for _, e := range list(v) {
+func addOffers(p *Page, v any, base Variant) {
+	offers := list(v)
+	for _, e := range offers {
 		m, ok := e.(map[string]any)
 		if !ok {
 			continue
 		}
 		if sub := list(m["offers"]); len(sub) > 0 {
-			addOffers(p, sub, key)
+			addOffers(p, sub, base)
 			continue
 		}
-		o := Offer{Variant: key, Currency: strings.ToUpper(text(m["priceCurrency"]))}
+		o := Offer{Variant: base, Currency: strings.ToUpper(text(m["priceCurrency"]))}
+		if len(offers) > 1 { // identifiers on the product can't belong to all of them
+			o.Variant = Variant{}
+		}
+		if t := text(m["sku"]); t != "" {
+			o.SKU = t
+		}
+		if t := text(m["mpn"]); t != "" {
+			o.MPN = t
+		}
+		if t := gtin(m); t != "" {
+			o.GTIN = t
+		}
+		if t := text(m["name"]); t != "" && o.Label == "" && t != p.Name {
+			o.Label = strings.Trim(strings.TrimPrefix(t, p.Name), " -–|,/")
+		}
+		if u := variant.FindStringSubmatch(text(m["url"])); u != nil {
+			o.Key = u[1]
+		}
 		o.Price = parsePrice(text(first(m["price"], m["lowPrice"])))
 		if o.Price == 0 {
 			for _, s := range list(m["priceSpecification"]) {
@@ -234,15 +474,8 @@ func addOffers(p *Page, v any, key string) {
 				}
 			}
 		}
-		if o.Price == 0 {
-			continue
-		}
-		if o.Variant == "" {
-			o.Variant = text(first(m["sku"], m["mpn"], m["url"], m["name"], "first"))
-		}
-		av := text(m["availability"])
-		o.Out = strings.Contains(av, "OutOfStock") || strings.Contains(av, "SoldOut") || strings.Contains(av, "Discontinued")
-		if p.offer(o.Variant) == nil {
+		if o.Price > 0 {
+			o.Out = isOut(text(m["availability"]))
 			p.Offers = append(p.Offers, o)
 		}
 	}
@@ -272,7 +505,7 @@ func fromMeta(body string) *Page {
 		price, cur = m["price"], m["pricecurrency"]
 	}
 	if v := parsePrice(price); v > 0 && m["og:title"] != "" {
-		return &Page{Name: text(m["og:title"]), Offers: []Offer{{Variant: "meta", Price: v, Currency: strings.ToUpper(cur)}}}
+		return &Page{Name: text(m["og:title"]), Offers: []Offer{{Variant: Variant{Key: "single"}, Price: v, Currency: strings.ToUpper(cur)}}}
 	}
 	return nil
 }
@@ -296,7 +529,7 @@ func fromRule(body, path string, r *Rule) *Page {
 	if v == 0 {
 		return nil
 	}
-	return &Page{Name: name, Offers: []Offer{{Variant: "rule", Price: v}}}
+	return &Page{Name: name, Offers: []Offer{{Variant: Variant{Key: "single"}, Price: v}}}
 }
 
 // parsePrice reads 1299.00, "1,299.00", "$12" and "1 299,00".
@@ -321,9 +554,12 @@ func parsePrice(s string) float64 {
 	return v
 }
 
-// packSize finds "10 pk" or "150 yds" in a product name.
-func packSize(name string) (float64, string) {
-	ms := qtyRe.FindAllStringSubmatch(name, -1)
+// packSize finds "10 pk" or "150 yds" in a variant label or product name.
+func packSize(name, label string) (float64, string) {
+	ms := qtyRe.FindAllStringSubmatch(label, -1)
+	if len(ms) == 0 {
+		ms = qtyRe.FindAllStringSubmatch(name, -1)
+	}
 	if len(ms) != 1 {
 		return 0, "" // none, or ambiguous
 	}

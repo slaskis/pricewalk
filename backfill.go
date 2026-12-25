@@ -64,7 +64,7 @@ func (a *App) backfill(ctx context.Context, delay time.Duration) error {
 				return fmt.Errorf("%s: %w", key, err)
 			}
 			a.st.Backfill[key] = true
-			log.Printf("history %s: %d prices", key, n)
+			log.Printf("history %s: %d of %d products had a price", key, n, len(todo[s]))
 		}
 	}
 	return nil
@@ -111,7 +111,7 @@ func (a *App) backfillShop(ctx context.Context, crawl string, s *Shop, want map[
 			continue
 		}
 		t := c.Timestamp
-		if a.record(p, extract(body, p.Path, s.Rule), t[:4]+"-"+t[4:6]+"-"+t[6:8], "cc") {
+		if a.record(p, extract(body, p.Path, s.Rule), t[:4]+"-"+t[4:6]+"-"+t[6:8], "cc") > 0 {
 			n++
 		}
 	}

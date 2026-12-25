@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -32,7 +33,7 @@ func TestPackSize(t *testing.T) {
 		"Senko 5in 10 Pack": "10pc", "Senko 5in 8pk": "8pc", "PowerPro Braid 20lb 150 yds": "150yd",
 		"Ned Rig 1/4 oz": "0", "Worm 10pk (2 pack)": "0", "Medium rod 7'": "0",
 	} {
-		q, u := packSize(in)
+		q, u := packSize(in, "")
 		if got := fmt.Sprint(q) + u; got != want {
 			t.Errorf("%q: got %s want %s", in, got, want)
 		}
@@ -56,7 +57,7 @@ func TestExtract(t *testing.T) {
 	single := `{"@type":"Product","name":"Reel &amp; Co","url":"https://x.com/a","offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD","availability":"https://schema.org/OutOfStock"}}`
 	other := strings.ReplaceAll(single, "/a", "/b")
 	p := extract(ld(`{"@graph":[`+single+`]}`), "/a", nil)
-	if p == nil || p.Name != "Reel & Co" || p.Offers[0].Price != 19.99 || !p.Offers[0].Out || p.Offers[0].Variant != "single" {
+	if p == nil || p.Name != "Reel & Co" || p.Offers[0].Price != 19.99 || !p.Offers[0].Out || p.Offers[0].Key != "single" {
 		t.Fatalf("single: %+v", p)
 	}
 	if p := extract(ld(`[`+single+`,`+other+`]`), "/list", nil); p != nil {
@@ -66,7 +67,7 @@ func TestExtract(t *testing.T) {
 		t.Error("should pick the product whose URL is this page")
 	}
 	group := `{"@type":"ProductGroup","name":"Line","hasVariant":[{"@type":"Product","sku":"A","offers":{"price":10,"priceCurrency":"USD"}},{"@type":"Product","sku":"B","offers":{"price":20,"priceCurrency":"USD"}}]}`
-	if p := extract(ld(group), "/g", nil); p == nil || p.offer("B") == nil || p.offer("B").Price != 20 {
+	if p := extract(ld(group), "/g", nil); p == nil || len(p.Offers) != 2 || p.Offers[1].SKU != "B" || p.Offers[1].Price != 20 {
 		t.Errorf("group: %+v", p)
 	}
 	sale := `{"@type":"Product","name":"Rod","offers":{"priceSpecification":[{"priceType":"https://schema.org/ListPrice","price":100},{"price":80,"priceCurrency":"USD"}]}}`
@@ -79,7 +80,7 @@ func indexFixture() (*Config, []*Product) {
 	cfg := &Config{Countries: map[string]string{"US": "USD"}, MinProducts: 2,
 		Categories: []Category{{Name: "Rods", Weight: 1}, {Name: "Reels", Weight: 1}}}
 	return cfg, []*Product{
-		{Host: "s", Path: "/a", Category: "Rods", Country: "US"}, {Host: "s", Path: "/b", Category: "Rods", Country: "US"},
+		{Host: "s", Path: "/a", Category: "Rods", Country: "US", Variants: []Variant{{}}}, {Host: "s", Path: "/b", Category: "Rods", Country: "US", Variants: []Variant{{}}},
 	}
 }
 
@@ -92,7 +93,7 @@ func TestIndexStaggeredObservations(t *testing.T) {
 	o := func(d, p string, v float64) Obs {
 		return Obs{Date: "2026-01-" + d, ID: "s" + p + "#", Price: v, Currency: "USD"}
 	}
-	s, _ := buildIndex(cfg, ps, []Obs{o("01", "/a", 10), o("01", "/b", 500), o("02", "/a", 11), o("03", "/b", 550)})
+	s, _ := buildIndex(cfg, ps, []Obs{o("01", "/a", 10), o("01", "/b", 500), o("02", "/a", 11), o("03", "/b", 550)}, "2026-01-03")
 	if got := last(s[0]); got != 110 {
 		t.Fatalf("got %v want 110", got)
 	}
@@ -100,24 +101,24 @@ func TestIndexStaggeredObservations(t *testing.T) {
 
 func TestIndexGuards(t *testing.T) {
 	cfg, ps := indexFixture()
-	ps = append(ps, &Product{Host: "s", Path: "/c", Category: "Rods", Country: "US"})
+	ps = append(ps, &Product{Host: "s", Path: "/c", Category: "Rods", Country: "US", Variants: []Variant{{}}})
 	o := func(d, p string, v, q float64) Obs {
 		return Obs{Date: "2026-01-" + d, ID: "s" + p + "#", Price: v, Currency: "USD", Qty: q}
 	}
 	// A one-day glitch is ignored, and a newcomer does not move the index.
-	s, _ := buildIndex(cfg, ps, []Obs{o("01", "/a", 10, 0), o("01", "/b", 10, 0), o("02", "/a", 1000, 0), o("02", "/c", 99, 0), o("03", "/a", 10, 0)})
+	s, _ := buildIndex(cfg, ps, []Obs{o("01", "/a", 10, 0), o("01", "/b", 10, 0), o("02", "/a", 1000, 0), o("02", "/c", 99, 0), o("03", "/a", 10, 0)}, "2026-01-04")
 	for _, p := range s[0].Points {
 		if p.Value != 100 {
 			t.Errorf("glitch moved the index: %+v", p)
 		}
 	}
 	// Ten in a pack becomes eight at the same price: that is +25% per piece.
-	s, mv := buildIndex(cfg, ps, []Obs{o("01", "/a", 10, 10), o("01", "/b", 10, 10), o("02", "/a", 10, 8), o("02", "/b", 10, 8)})
+	s, mv := buildIndex(cfg, ps, []Obs{o("01", "/a", 10, 10), o("01", "/b", 10, 10), o("02", "/a", 10, 8), o("02", "/b", 10, 8)}, "2026-01-04")
 	if got := last(s[0]); got != 125 || len(mv) != 2 || mv[0].Pct != 25 {
 		t.Errorf("shrinkflation: %v %+v", got, mv)
 	}
 	// A real big jump counts once it is confirmed.
-	s, _ = buildIndex(cfg, ps, []Obs{o("01", "/a", 10, 0), o("01", "/b", 10, 0), o("02", "/a", 40, 0), o("03", "/a", 40, 0)})
+	s, _ = buildIndex(cfg, ps, []Obs{o("01", "/a", 10, 0), o("01", "/b", 10, 0), o("02", "/a", 40, 0), o("03", "/a", 40, 0)}, "2026-01-04")
 	if got := last(s[0]); got != 200 {
 		t.Errorf("confirmed jump: %v", got)
 	}
@@ -287,10 +288,10 @@ func TestEndToEnd(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(obs) != 18*4+12 {
+	if len(obs) != 18*2+12 {
 		t.Errorf("%d observations", len(obs))
 	}
-	series, movers := buildIndex(cfg, st.Products, obs)
+	series, movers := buildIndex(cfg, st.Products, obs, "2026-12-04")
 	for _, s := range series {
 		if s.Region == "US" && s.Category == "Rods" {
 			// 0.8 to 0.9 to 1.0 to 1.1, though plain.com only joins at 1.0.
@@ -322,5 +323,100 @@ test "$(cat)" = hello && echo '{"is_error":false,"result":"Sure: {\\"a\\": \\"b\
 	}
 	if err := l.ask(context.Background(), "m", "hello", 2, &got); err == nil || !strings.Contains(err.Error(), "usage limit") {
 		t.Fatal(err)
+	}
+}
+
+// These snippets follow the real pages of shops in the first market.
+func TestRealShapes(t *testing.T) {
+	// Angling Sports: barcodes with leading zeros are not valid JSON.
+	p := extract(`<script type="application/ld+json">{"@type":"Product","name":"Legalis","brand":{"name":"Daiwa"},"offers":[
+	{"@type":"Offer","gtin12": 043178604908,"price":119.99,"priceCurrency":"CAD","availability":"http://schema.org/OutOfStock","url":"https:\/\/a.ca\/products\/x?variant=11"},
+	{"@type":"Offer","gtin12": 043178604915,"price":129.99,"priceCurrency":"CAD","url":"https:\/\/a.ca\/products\/x?variant=12"}]}</script>
+	<script>window.x=1;
+	var meta = {"product":{"id":1,"vendor":"Daiwa","variants":[{"id":11,"price":11999,"name":"Legalis - 1000D","public_title":"1000D","sku":"9"},{"id":12,"price":12999,"name":"Legalis - 2000D","public_title":"2000D","sku":""}]}};
+	Shopify.currency = {"active":"CAD","rate":"1.0"};</script>`, "/products/x", nil)
+	if p == nil || len(p.Offers) != 2 || p.Offers[1].Key != "12" || p.Offers[1].Label != "2000D" || p.Offers[1].GTIN != "00043178604915" || !p.Offers[0].Out {
+		t.Fatalf("shopify: %+v", p)
+	}
+	// Fishing Tackle Store: tags say CAD, the page is priced in USD.
+	p = extract(`<meta property="og:title" content="Hook"><meta property="og:price:amount" content="10.00"><meta property="og:price:currency" content="CAD">
+	<script>Shopify.currency = {"active":"USD","rate":"0.71"};</script>`, "/products/y", nil)
+	if p == nil || p.Offers[0].Currency != "USD" {
+		t.Fatalf("currency: %+v", p)
+	}
+	// Tackle Warehouse: microdata, one table row per variant.
+	p = extract(`<h1>Miravel</h1><div itemprop="brand" itemscope><meta itemprop="name" content="Shimano"></div>
+	<tr
+class="x"
+itemprop="offers" itemscope><meta itemprop="price" content="55.99"><meta itemprop="priceCurrency" content="USD"><meta itemprop="sku" content="M1"><meta itemprop="gtin13" content="0840285500570"></tr>
+	<tr itemprop="offers" itemscope><meta itemprop="price" content="59.99"><meta itemprop="sku" content="M2"></tr>`, "/m", nil)
+	if p == nil || p.Brand != "Shimano" || len(p.Offers) != 2 || p.Offers[0].GTIN != "00840285500570" || p.Offers[1].Price != 59.99 {
+		t.Fatalf("microdata: %+v", p)
+	}
+	// FishUSA: a product group whose variants differ in additionalProperty.
+	p = extract(`<script type="application/ld+json">{"@type":"ProductGroup","name":"Big Game","hasVariant":[{"@type":"Product","name":"Big Game - Solar","sku":"1","mpn":"BGQS10C-81","color":"Solar",
+	"additionalProperty":[{"name":"Test","value":"10 lb."}],"offers":{"price":11.99,"priceCurrency":"USD","url":"https://f.com/g/?sku=1"}}]}</script>`, "/g/", nil)
+	if p == nil || p.Offers[0].Label != "Solar, 10 lb." || p.Offers[0].MPN != "BGQS10C-81" {
+		t.Fatalf("group: %+v", p)
+	}
+}
+
+func TestGroupsAndCompare(t *testing.T) {
+	mk := func(host, country, cur, name string, vs ...Variant) *Product {
+		return &Product{Host: host, Path: "/p", Name: name, Brand: "Daiwa", Country: country, Currency: cur, Category: "Reels", Variants: vs}
+	}
+	const g1, g2 = "00043178604908", "00043178604915"
+	st := &Store{Matches: map[string][][2]string{"a/p|c/p": {{"1", "x"}, {"2", "y"}}}, Products: []*Product{
+		mk("a", "US", "USD", "Legalis LT", Variant{Key: "1", GTIN: g1, Label: "1000"}, Variant{Key: "2", GTIN: g2, Label: "2000"}),
+		mk("b", "CA", "CAD", "Daiwa Legalis", Variant{Key: "1", GTIN: g1, MPN: "LGLT-1000"}),
+		// The model wrongly paired a's 2000 with y, whose barcode differs.
+		mk("c", "US", "USD", "Legalis", Variant{Key: "x", MPN: "LGLT1000"}, Variant{Key: "y", GTIN: "00840285500570"}),
+	}}
+	var obs []Obs
+	for i, p := range st.Products {
+		for _, v := range p.Variants {
+			obs = append(obs, Obs{Date: "2026-01-01", ID: p.VID(v), Price: float64(100 + i), Currency: p.Currency})
+		}
+	}
+	obs = append(obs, Obs{Date: "2026-01-05", ID: "a/p#1", Price: 90, Currency: "USD"})
+	c := buildCompare(&Config{}, st, obs, "2026-01-05")
+	if len(c.Items) != 1 || c.Items[0].Shops != 3 || len(c.Items[0].Rows) != 3 || len(c.Items[0].Rows[0].Offers) != 3 {
+		t.Fatalf("%+v", c.Items)
+	}
+	if o := c.Items[0].Rows[0].Offers[0]; o.Price != 90 || o.Was != 100 || o.Since != "2026-01-05" {
+		t.Errorf("%+v", o)
+	}
+}
+
+func TestVariantsShareOneVote(t *testing.T) {
+	cfg, _ := indexFixture()
+	many := &Product{Host: "s", Path: "/line", Category: "Rods", Country: "US"}
+	var obs []Obs
+	for i := range 10 {
+		v := Variant{Key: fmt.Sprint(i)}
+		many.Variants = append(many.Variants, v)
+		obs = append(obs, Obs{Date: "2026-01-01", ID: many.VID(v), Price: 10, Currency: "USD"}, Obs{Date: "2026-01-02", ID: many.VID(v), Price: 20, Currency: "USD"})
+	}
+	one := &Product{Host: "s", Path: "/rod", Category: "Rods", Country: "US", Variants: []Variant{{}}}
+	obs = append(obs, Obs{Date: "2026-01-01", ID: "s/rod#", Price: 10, Currency: "USD"}, Obs{Date: "2026-01-02", ID: "s/rod#", Price: 5, Currency: "USD"})
+	slices.SortStableFunc(obs, func(a, b Obs) int { return strings.Compare(a.Date, b.Date) })
+	if s, _ := buildIndex(cfg, []*Product{many, one}, obs, "2026-01-02"); last(s[0]) != 100 {
+		t.Errorf("one doubled, one halved: got %v", last(s[0]))
+	}
+}
+
+func TestLexicon(t *testing.T) {
+	l := newLexicon()
+	for _, n := range []string{"Daiwa Legalis LT Spinning Reel", "Shimano Sedona FJ Spinning Reel", "Okuma Convector Trolling Reel", "Penn Battle Spinning Reel"} {
+		l.add(&Product{Host: "a", Name: n})
+	}
+	if s := l.score("b", "/products/daiwa-legalis-lt-spinning-reels"); s < similar {
+		t.Error("should look alike", s)
+	}
+	if s := l.score("b", "/collections/spinning-reel"); s >= similar {
+		t.Error("a listing is not a product", s)
+	}
+	if s := l.score("a", "/products/daiwa-legalis-lt-spinning-reel"); s != 0 {
+		t.Error("own shop does not count", s)
 	}
 }

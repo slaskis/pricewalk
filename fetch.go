@@ -114,7 +114,13 @@ func (f *Fetcher) page(ctx context.Context, s *Shop, path string) (string, strin
 	if err := f.wait(ctx, s.Host, max(f.delay, rb.delay)); err != nil {
 		return "", "", err
 	}
-	code, final, b, err := f.get(ctx, "https://"+s.Host+path, map[string]string{
+	u := "https://" + s.Host + path
+	if s.Query != "" {
+		if u += "?" + s.Query; !rb.allowed(path + "?" + s.Query) {
+			return "", "", errRobots
+		}
+	}
+	code, final, b, err := f.get(ctx, u, map[string]string{
 		"Accept": "text/html", "Accept-Language": "en-" + s.Country + ",en;q=0.8"}, 6<<20)
 	if err != nil {
 		return "", "", err
