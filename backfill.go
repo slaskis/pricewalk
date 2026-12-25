@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"bytes"
 	"compress/gzip"
 	"context"
@@ -9,6 +10,7 @@ import (
 	"io"
 	"log"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -20,7 +22,7 @@ const (
 )
 
 type capture struct {
-	URL, Timestamp, Filename, Offset, Length string
+	URL, Status, Timestamp, Filename, Offset, Length string
 }
 
 // backfill walks Common Crawl's monthly snapshots, newest first, and reads old
@@ -64,7 +66,7 @@ func (a *App) backfill(ctx context.Context, delay time.Duration) error {
 			if ctx.Err() != nil {
 				return ctx.Err()
 			}
-			if err != nil { // often one big shop the index chokes on, so try the others
+			if err != nil { // skip this shop for today and try the others
 				log.Printf("history %s: %v", key, err)
 				if failed++; failed >= 5 {
 					return fmt.Errorf("common crawl keeps failing")
@@ -80,31 +82,24 @@ func (a *App) backfill(ctx context.Context, delay time.Duration) error {
 }
 
 func (a *App) backfillShop(ctx context.Context, crawl string, s *Shop, want map[string]*Product, delay time.Duration) (int, error) {
-	q := url.Values{"url": {s.Host + commonPrefix(want) + "*"}, "output": {"json"},
-		"filter": {"=status:200"}, "fl": {"url,timestamp,filename,offset,length"}}
-	base := ccIndex + "/" + crawl + "-index?" + q.Encode()
-	b, err := a.cc(ctx, base+"&showNumPages=true", nil, delay)
+	lines, err := a.captures(ctx, crawl, surt(s.Host, commonPrefix(want)), delay/4)
 	if err != nil {
 		return 0, err
 	}
-	var info struct{ Pages int }
-	_ = json.Unmarshal(b, &info) // no captures: zero pages
 	found := map[*Product]capture{}
-	for pg := range min(info.Pages, 20) {
-		b, err := a.cc(ctx, base+"&page="+strconv.Itoa(pg), nil, delay)
-		if err != nil {
-			return 0, err
+	for _, line := range lines {
+		_, js, ok := strings.Cut(line, " {")
+		var c capture
+		if !ok || json.Unmarshal([]byte("{"+js), &c) != nil || c.Status != "200" {
+			continue
 		}
-		for line := range bytes.Lines(b) {
-			var c capture
-			if json.Unmarshal(line, &c) != nil {
-				continue
-			}
-			u, err := url.Parse(c.URL)
-			if err != nil || u.RawQuery != "" {
-				continue
-			}
-			if p := want[strings.TrimSuffix(cleanPath(u), "/")]; p != nil && len(c.Timestamp) >= 8 {
+		u, err := url.Parse(c.URL)
+		if err != nil || u.RawQuery != "" {
+			continue
+		}
+		if p := want[strings.TrimSuffix(cleanPath(u), "/")]; p != nil {
+			c.Timestamp = strings.Fields(line)[1]
+			if len(c.Timestamp) >= 8 {
 				found[p] = c
 			}
 		}
@@ -125,6 +120,114 @@ func (a *App) backfillShop(ctx context.Context, crawl string, s *Shop, want map[
 		}
 	}
 	return n, nil
+}
+
+// surt is how Common Crawl sorts URLs: "com,example)/products/".
+func surt(host, path string) string {
+	parts := strings.Split(bareHost(host), ".")
+	slices.Reverse(parts)
+	return strings.Join(parts, ",") + ")" + strings.ToLower(path)
+}
+
+// captures returns a snapshot's index lines for URLs starting with prefix. It
+// reads the sorted index files directly, because the lookup server in front of
+// them is slow and often down. cluster.idx names the first URL of every block of
+// 3,000, so a binary search finds the few blocks that matter.
+func (a *App) captures(ctx context.Context, crawl, prefix string, delay time.Duration) ([]string, error) {
+	base := ccData + "/cc-index/collections/" + crawl + "/indexes/"
+	read := func(file string, from, to int64) ([]byte, error) {
+		return a.cc(ctx, base+file, map[string]string{"Range": fmt.Sprintf("bytes=%d-%d", from, to-1)}, delay)
+	}
+	size, err := a.f.size(ctx, base+"cluster.idx")
+	if err != nil {
+		return nil, err
+	}
+	key := func(line string) string { k, _, _ := strings.Cut(line, " "); return k }
+
+	const probe, near = 16 << 10, 64 << 10
+	lo, hi := int64(0), size // the last line sorting before prefix starts in [lo, hi)
+	for hi-lo > near {
+		mid := (lo + hi) / 2
+		b, err := read("cluster.idx", mid, min(mid+probe, size))
+		if err != nil {
+			return nil, err
+		}
+		ls := strings.SplitN(string(b), "\n", 3)
+		if len(ls) < 3 {
+			return nil, fmt.Errorf("unreadable index at %d", mid)
+		}
+		if key(ls[1]) < prefix {
+			lo = mid + int64(len(ls[0])) + 1
+		} else {
+			hi = mid + int64(len(ls[0])) + 1
+		}
+	}
+
+	type block struct {
+		file     string
+		from, to int64
+	}
+	var blocks []block
+	rest, before := "", ""
+	add := func(line string) {
+		f := strings.Split(line, "\t")
+		if len(f) < 4 {
+			return
+		}
+		off, _ := strconv.ParseInt(f[2], 10, 64)
+		n, _ := strconv.ParseInt(f[3], 10, 64)
+		if l := len(blocks); l > 0 && blocks[l-1].file == f[1] && blocks[l-1].to == off {
+			blocks[l-1].to += n // neighbours are fetched in one go
+			return
+		}
+		blocks = append(blocks, block{f[1], off, off + n})
+	}
+scan:
+	for at := lo; at < size; at += near {
+		b, err := read("cluster.idx", at, min(at+near, size))
+		if err != nil {
+			return nil, err
+		}
+		ls := strings.Split(rest+string(b), "\n")
+		rest = ls[len(ls)-1]
+		for _, line := range ls[:len(ls)-1] {
+			switch k := key(line); {
+			case k < prefix:
+				before = line
+			case strings.HasPrefix(k, prefix):
+				if before != "" { // the block before may already hold our first URLs
+					add(before)
+					before = ""
+				}
+				add(line)
+			default:
+				break scan
+			}
+		}
+	}
+	if before != "" {
+		add(before)
+	}
+
+	var out []string
+	for _, x := range blocks {
+		b, err := read(x.file, x.from, min(x.to, x.from+48<<20))
+		if err != nil {
+			return nil, err
+		}
+		z, err := gzip.NewReader(bytes.NewReader(b))
+		if err != nil {
+			return nil, err
+		}
+		sc := bufio.NewScanner(z)
+		sc.Buffer(nil, 4<<20)
+		for sc.Scan() {
+			if strings.HasPrefix(sc.Text(), prefix) {
+				out = append(out, sc.Text())
+			}
+		}
+	}
+	return out, nil
 }
 
 func commonPrefix(want map[string]*Product) string {

@@ -13,6 +13,7 @@ import (
 	"os"
 	"slices"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -126,10 +127,11 @@ func TestIndexGuards(t *testing.T) {
 
 // fakeWeb serves three shops, Common Crawl and the model API.
 type fakeWeb struct {
-	mux   *http.ServeMux
-	mult  float64 // today's price level
-	calls map[string]int
-	t     *testing.T
+	mux     *http.ServeMux
+	mult    float64 // today's price level
+	calls   map[string]int
+	lookups atomic.Int64
+	t       *testing.T
 }
 
 func (w *fakeWeb) RoundTrip(r *http.Request) (*http.Response, error) {
@@ -195,23 +197,35 @@ func newFakeWeb(t *testing.T) *fakeWeb {
 			io.WriteString(z, "WARC/1.0\r\nWARC-Type: response\r\n\r\nHTTP/1.1 200 OK\r\nX: y\r\n\r\n"+productHTML("ld", i, m)+"\r\n\r\n")
 			z.Close()
 			ts := map[string]string{"CC-2": "20260601000000", "CC-1": "20260101000000"}[crawl]
-			j, _ := json.Marshal(map[string]string{"url": fmt.Sprintf("https://www.ld.com/p/item-%d", i), "timestamp": ts,
+			j, _ := json.Marshal(map[string]string{"url": fmt.Sprintf("https://www.ld.com/p/item-%d", i), "status": "200",
 				"filename": "x.warc.gz", "offset": fmt.Sprint(off), "length": fmt.Sprint(warc.Len() - off)})
-			idx[crawl] = append(idx[crawl], string(j))
+			idx[crawl] = append(idx[crawl], fmt.Sprintf("com,ld)/p/item-%d %s %s", i, ts, j))
 		}
 	}
 	w.mux.HandleFunc("index.commoncrawl.org/collinfo.json", func(rw http.ResponseWriter, r *http.Request) { io.WriteString(rw, `[{"id":"CC-2"},{"id":"CC-1"}]`) })
-	for c := range idx {
-		w.mux.HandleFunc("index.commoncrawl.org/"+c+"-index", func(rw http.ResponseWriter, r *http.Request) {
-			q := r.URL.Query()
-			if !strings.HasPrefix(q.Get("url"), "ld.com/p/") {
-				http.NotFound(rw, r)
-			} else if q.Get("showNumPages") == "true" {
-				io.WriteString(rw, `{"pages": 1, "pageSize": 5, "blocks": 1}`)
-			} else {
-				io.WriteString(rw, strings.Join(idx[c], "\n"))
-			}
-		})
+	// Bury our lines in a big sorted index, split over blocks of 4 lines.
+	for c, ours := range idx {
+		var lines []string
+		for i := range 5000 {
+			lines = append(lines, fmt.Sprintf("com,a%05d)/x 20260101000000 {}", i), fmt.Sprintf("net,z%05d)/x 20260101000000 {}", i))
+		}
+		lines = append(append(lines, ours...), "com,ld)/other 20260101000000 {}", "com,ld,shop)/p/item-1 20260101000000 {}")
+		slices.Sort(lines)
+		var cluster, cdx bytes.Buffer
+		for block := range slices.Chunk(lines, 4) {
+			off := cdx.Len()
+			z := gzip.NewWriter(&cdx)
+			io.WriteString(z, strings.Join(block, "\n")+"\n")
+			z.Close()
+			f := strings.Fields(block[0])
+			fmt.Fprintf(&cluster, "%s %s\tcdx-00000.gz\t%d\t%d\t1\n", f[0], f[1], off, cdx.Len()-off)
+		}
+		for name, b := range map[string][]byte{"cluster.idx": cluster.Bytes(), "cdx-00000.gz": cdx.Bytes()} {
+			w.mux.HandleFunc("data.commoncrawl.org/cc-index/collections/"+c+"/indexes/"+name, func(rw http.ResponseWriter, r *http.Request) {
+				w.lookups.Add(1)
+				http.ServeContent(rw, r, "", time.Time{}, bytes.NewReader(b))
+			})
+		}
 	}
 	w.mux.HandleFunc("data.commoncrawl.org/x.warc.gz", func(rw http.ResponseWriter, r *http.Request) {
 		http.ServeContent(rw, r, "", time.Time{}, bytes.NewReader(warc.Bytes()))

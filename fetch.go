@@ -77,6 +77,24 @@ func (f *Fetcher) get(ctx context.Context, u string, hdr map[string]string, limi
 	return res.StatusCode, res.Request.URL, b, err
 }
 
+func (f *Fetcher) size(ctx context.Context, u string) (int64, error) {
+	req, err := http.NewRequestWithContext(ctx, "HEAD", u, nil)
+	if err != nil {
+		return 0, err
+	}
+	req.Header.Set("User-Agent", f.agent)
+	req.Header.Set("Accept-Encoding", "identity")
+	res, err := f.client.Do(req)
+	if err != nil {
+		return 0, err
+	}
+	res.Body.Close()
+	if res.StatusCode != 200 || res.ContentLength <= 0 {
+		return 0, fmt.Errorf("size of %s: HTTP %d", u, res.StatusCode)
+	}
+	return res.ContentLength, nil
+}
+
 // robotsFor reads a shop's rules once per run. No answer means no visit.
 func (f *Fetcher) robotsFor(ctx context.Context, host string) (*Robots, error) {
 	f.mu.Lock()
