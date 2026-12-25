@@ -1,0 +1,94 @@
+[
+ {
+  "host": "www.fishusa.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-25"
+ },
+ {
+  "host": "www.tackledirect.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-25",
+  "learned": "2026-12-25"
+ },
+ {
+  "host": "fishingworld.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-25"
+ },
+ {
+  "host": "anglingsports.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-25",
+  "learned": "2026-12-25"
+ },
+ {
+  "host": "www.fishingtacklestore.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-25"
+ },
+ {
+  "host": "www.tacklewarehouse.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-25",
+  "learned": "2026-12-25"
+ },
+ {
+  "host": "www.basspro.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-25",
+  "refusals": 1
+ },
+ {
+  "host": "www.theflyshop.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-25",
+  "learned": "2026-12-25"
+ },
+ {
+  "host": "www.flyfishingspecialties.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-25",
+  "learned": "2026-12-25"
+ },
+ {
+  "host": "www.walmart.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-25",
+  "learned": "2026-12-25"
+ },
+ {
+  "host": "www.harbourchandler.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-25",
+  "learned": "2026-12-25"
+ },
+ {
+  "host": "www.debartackle.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-25"
+ }
+]
