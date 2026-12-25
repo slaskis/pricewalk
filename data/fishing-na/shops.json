@@ -12,7 +12,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-25",
-  "dry_runs": 1,
+  "dry_runs": 2,
   "learned": "2026-12-25"
  },
  {
@@ -50,9 +50,9 @@
   "host": "www.basspro.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-25",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.theflyshop.com",
@@ -60,7 +60,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-25",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "shop.flyfishingspecialties.com",
