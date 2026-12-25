@@ -62,7 +62,7 @@ func (a *App) backfill(ctx context.Context, delay time.Duration) error {
 			if todo[s] == nil || a.st.Backfill[key] {
 				continue
 			}
-			n, err := a.backfillShop(ctx, c.ID, s, todo[s], delay)
+			n, copies, err := a.backfillShop(ctx, c.ID, s, todo[s], delay)
 			if ctx.Err() != nil {
 				return ctx.Err()
 			}
@@ -75,16 +75,16 @@ func (a *App) backfill(ctx context.Context, delay time.Duration) error {
 			}
 			failed = 0
 			a.st.Backfill[key] = true
-			log.Printf("history %s: %d of %d products had a price", key, n, len(todo[s]))
+			log.Printf("history %s: %d of %d products had a price (shop has %d copies there)", key, n, len(todo[s]), copies)
 		}
 	}
 	return nil
 }
 
-func (a *App) backfillShop(ctx context.Context, crawl string, s *Shop, want map[string]*Product, delay time.Duration) (int, error) {
+func (a *App) backfillShop(ctx context.Context, crawl string, s *Shop, want map[string]*Product, delay time.Duration) (n, copies int, err error) {
 	lines, err := a.captures(ctx, crawl, surt(s.Host, commonPrefix(want)), delay/4)
 	if err != nil {
-		return 0, err
+		return 0, 0, err
 	}
 	found := map[*Product]capture{}
 	for _, line := range lines {
@@ -93,6 +93,7 @@ func (a *App) backfillShop(ctx context.Context, crawl string, s *Shop, want map[
 		if !ok || json.Unmarshal([]byte("{"+js), &c) != nil || c.Status != "200" {
 			continue
 		}
+		copies++
 		u, err := url.Parse(c.URL)
 		if err != nil || u.RawQuery != "" {
 			continue
@@ -104,11 +105,10 @@ func (a *App) backfillShop(ctx context.Context, crawl string, s *Shop, want map[
 			}
 		}
 	}
-	n := 0
 	for p, c := range found {
 		body, err := a.warc(ctx, c, delay/4)
 		if ctx.Err() != nil {
-			return n, ctx.Err()
+			return n, copies, ctx.Err()
 		}
 		if err != nil {
 			log.Printf("history %s: %v", c.URL, err)
@@ -119,7 +119,7 @@ func (a *App) backfillShop(ctx context.Context, crawl string, s *Shop, want map[
 			n++
 		}
 	}
-	return n, nil
+	return n, copies, nil
 }
 
 // surt is how Common Crawl sorts URLs: "com,example)/products/".
