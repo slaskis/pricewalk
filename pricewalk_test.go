@@ -420,3 +420,22 @@ func TestLexicon(t *testing.T) {
 		t.Error("own shop does not count", s)
 	}
 }
+
+func TestShopifyBarcodes(t *testing.T) {
+	body := `<script>window.x = {"variants":[{"id":"11","sku":"A"}]}; Shopify.currency = {"active":"CAD","rate":"1.0"};
+var meta = {"product":{"vendor":"Ugly","variants":[{"id":11,"price":5999,"name":"Ice Combo - 28M","public_title":"28M","sku":"A"},{"id":12,"price":6999,"name":"Ice Combo - 30M","public_title":"30M","sku":"B"}]}};
+</script><script type="application/json">{"variants":[{"id":11,"barcode":"043388501257"},{"id":12,"barcode":"not a code"}]}</script>`
+	p := extract(body, "/products/x", nil)
+	if p == nil || len(p.Offers) != 2 {
+		t.Fatalf("%+v", p)
+	}
+	if o := p.Offers[0]; o.GTIN != "00043388501257" || o.Price != 59.99 || o.Currency != "CAD" || o.Label != "28M" {
+		t.Errorf("%+v", o)
+	}
+	if p.Offers[1].GTIN != "" {
+		t.Error("bad barcode kept")
+	}
+	if q, u := packSize("Ice Combo", "28M"); q != 0 {
+		t.Errorf("28M is a rod power, got %v %s", q, u)
+	}
+}

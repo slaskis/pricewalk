@@ -147,6 +147,10 @@ func groups(st *Store) [][]ref {
 	}
 	for i, r := range refs {
 		b, m := squash(r.p.Brand), squash(r.v.MPN)
+		// Many shops use the maker's code as their SKU. Plain numbers are their own.
+		if m == "" && strings.ContainsFunc(r.v.SKU, unicode.IsLetter) {
+			m = squash(r.v.SKU)
+		}
 		if b != "" && len(m) >= 4 && strings.ContainsAny(m, "0123456789") {
 			key(i, "m"+b+"|"+m)
 		}

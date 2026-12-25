@@ -50,6 +50,7 @@ func (a *App) backfill(ctx context.Context, delay time.Duration) error {
 	if err := json.Unmarshal(b, &crawls); err != nil {
 		return err
 	}
+	failed := 0
 	for i, c := range crawls {
 		if i >= a.cfg.BackfillCrawls {
 			break
@@ -60,9 +61,17 @@ func (a *App) backfill(ctx context.Context, delay time.Duration) error {
 				continue
 			}
 			n, err := a.backfillShop(ctx, c.ID, s, todo[s], delay)
-			if err != nil {
-				return fmt.Errorf("%s: %w", key, err)
+			if ctx.Err() != nil {
+				return ctx.Err()
 			}
+			if err != nil { // often one big shop the index chokes on, so try the others
+				log.Printf("history %s: %v", key, err)
+				if failed++; failed >= 5 {
+					return fmt.Errorf("common crawl keeps failing")
+				}
+				continue
+			}
+			failed = 0
 			a.st.Backfill[key] = true
 			log.Printf("history %s: %d of %d products had a price", key, n, len(todo[s]))
 		}

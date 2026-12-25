@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"encoding/json"
 	"html"
 	"net/url"
@@ -31,7 +32,7 @@ var (
 	assetRe  = regexp.MustCompile(`(?i)\.(jpe?g|png|gif|webp|svg|pdf|css|js|xml|zip|mp4)$`)
 	boringRe = regexp.MustCompile(`(?i)/(cart|checkout|account|login|search|blogs?|news|pages|policies|contact|about|help|faq|reviews?|wishlist)|gift-?card`)
 	shopify  = regexp.MustCompile(`^.*(/products/[^/]+)$`)
-	qtyRe    = regexp.MustCompile(`(?i)\b(\d{1,5})\s*[- ]?\s*(packs?|pks?|pcs?|pieces?|count|ct|per pack|yards?|yds?|yd|m)\b\.?`)
+	qtyRe    = regexp.MustCompile(`(?i)\b(\d{1,5})\s*[- ]?\s*(packs?|pks?|pcs?|pieces?|count|ct|per pack|yards?|yds?|yd|met(?:er|re)s?)\b\.?`)
 	badGTIN  = regexp.MustCompile(`("(?:gtin\d*|barcode|sku|mpn)"\s*:\s*)(0\d+)`)
 	badComma = regexp.MustCompile(`,\s*([}\]])`)
 	itemRe   = regexp.MustCompile(`(?is)<[^>]*itemprop\s*=\s*["']?offers\b[^>]*>`)
@@ -111,8 +112,10 @@ func extract(body, path string, rule *Rule) *Page {
 		cur = m[1]
 	}
 	seen := map[string]bool{}
+	codes := shopifyCodes(body)
 	var keep []Offer
 	for _, o := range p.Offers {
+		o.GTIN = cmp.Or(o.GTIN, codes[o.Key])
 		if cur != "" {
 			o.Currency = cur
 		}
@@ -156,6 +159,32 @@ func cleanGTIN(s string) string {
 		return ""
 	}
 	return s
+}
+
+// shopifyCodes finds barcodes by variant ID. They sit in the theme's own variant
+// list, which is separate from the analytics list that withShopify reads.
+func shopifyCodes(body string) map[string]string {
+	out := map[string]string{}
+	const list = `"variants":[`
+	for {
+		i := strings.Index(body, list)
+		if i < 0 {
+			return out
+		}
+		body = body[i+len(list)-1:]
+		var vs []struct {
+			ID      json.RawMessage `json:"id"` // a number or a string
+			Barcode string          `json:"barcode"`
+		}
+		if json.NewDecoder(strings.NewReader(body)).Decode(&vs) != nil {
+			continue
+		}
+		for _, v := range vs {
+			if v.Barcode != "" {
+				out[strings.Trim(string(v.ID), `"`)] = v.Barcode
+			}
+		}
+	}
 }
 
 // withShopify adds variant names to p, or builds a page if p is nil.
@@ -569,7 +598,7 @@ func packSize(name, label string) (float64, string) {
 		return 0, ""
 	case strings.HasPrefix(u, "y"):
 		return n, "yd"
-	case u == "m":
+	case strings.HasPrefix(u, "met"):
 		return n, "m"
 	}
 	return n, "pc"
