@@ -8,18 +8,78 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"os"
+	"os/exec"
 	"regexp"
 	"strings"
 	"time"
 )
 
+// LLM reaches a model through the API with a key, or through the Claude Code
+// CLI with a subscription token.
 type LLM struct {
 	url, key string
 	client   *http.Client
+
+	cli, token string // path to claude, and CLAUDE_CODE_OAUTH_TOKEN
 }
 
 // ask sends one prompt and decodes the JSON object in the reply into out.
 func (l *LLM) ask(ctx context.Context, model, prompt string, searches int, out any) error {
+	call := l.viaAPI
+	if l.cli != "" {
+		call = l.viaCLI
+	}
+	s, err := call(ctx, model, prompt, searches)
+	if err != nil {
+		return err
+	}
+	i, j := strings.Index(s, "{"), strings.LastIndex(s, "}")
+	if i < 0 || j < i {
+		return fmt.Errorf("no JSON in reply: %.200s", s)
+	}
+	return json.Unmarshal([]byte(s[i:j+1]), out)
+}
+
+// viaCLI runs Claude Code with no tools, or only web search. Prompts carry text
+// from strangers' web pages, so it gets an empty folder and a bare environment.
+func (l *LLM) viaCLI(ctx context.Context, model, prompt string, searches int) (string, error) {
+	dir, err := os.MkdirTemp("", "pricewalk")
+	if err != nil {
+		return "", err
+	}
+	defer os.RemoveAll(dir)
+	args := []string{"-p", "--model", model, "--output-format", "json", "--safe-mode", "--no-session-persistence"}
+	if searches > 0 {
+		args = append(args, "--tools", "WebSearch", "--allowedTools", "WebSearch")
+		prompt += fmt.Sprintf("\nUse at most %d searches.", searches)
+	} else {
+		args = append(args, "--tools", "")
+	}
+	ctx, stop := context.WithTimeout(ctx, 5*time.Minute)
+	defer stop()
+	cmd := exec.CommandContext(ctx, l.cli, args...)
+	cmd.Dir = dir
+	cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "HOME=" + dir, "CLAUDE_CODE_OAUTH_TOKEN=" + l.token}
+	cmd.Stdin = strings.NewReader(prompt)
+	cmd.WaitDelay = 5 * time.Second
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	b, runErr := cmd.Output()
+	var reply struct {
+		Result  string `json:"result"`
+		IsError bool   `json:"is_error"`
+	}
+	if err := json.Unmarshal(b, &reply); err != nil {
+		return "", fmt.Errorf("claude: %v: %.300s %.300s", runErr, stderr.String(), b)
+	}
+	if reply.IsError || runErr != nil {
+		return "", fmt.Errorf("claude: %v: %.300s", runErr, reply.Result)
+	}
+	return reply.Result, nil
+}
+
+func (l *LLM) viaAPI(ctx context.Context, model, prompt string, searches int) (string, error) {
 	msgs := []any{map[string]any{"role": "user", "content": prompt}}
 	for range 4 {
 		req := map[string]any{"model": model, "max_tokens": 8000, "messages": msgs}
@@ -29,29 +89,29 @@ func (l *LLM) ask(ctx context.Context, model, prompt string, searches int, out a
 		b, _ := json.Marshal(req)
 		r, err := http.NewRequestWithContext(ctx, "POST", l.url+"/v1/messages", bytes.NewReader(b))
 		if err != nil {
-			return err
+			return "", err
 		}
 		r.Header.Set("x-api-key", l.key)
 		r.Header.Set("anthropic-version", "2023-06-01")
 		r.Header.Set("content-type", "application/json")
 		res, err := l.client.Do(r)
 		if err != nil {
-			return err
+			return "", err
 		}
 		b, err = io.ReadAll(io.LimitReader(res.Body, 10<<20))
 		res.Body.Close()
 		if err != nil {
-			return err
+			return "", err
 		}
 		if res.StatusCode != 200 {
-			return fmt.Errorf("model API: HTTP %d: %.300s", res.StatusCode, b)
+			return "", fmt.Errorf("model API: HTTP %d: %.300s", res.StatusCode, b)
 		}
 		var reply struct {
 			Content    json.RawMessage `json:"content"`
 			StopReason string          `json:"stop_reason"`
 		}
 		if err := json.Unmarshal(b, &reply); err != nil {
-			return err
+			return "", err
 		}
 		if reply.StopReason == "pause_turn" { // long search: hand it back to continue
 			msgs = append(msgs, map[string]any{"role": "assistant", "content": reply.Content})
@@ -59,7 +119,7 @@ func (l *LLM) ask(ctx context.Context, model, prompt string, searches int, out a
 		}
 		var blocks []struct{ Type, Text string }
 		if err := json.Unmarshal(reply.Content, &blocks); err != nil {
-			return err
+			return "", err
 		}
 		var txt strings.Builder
 		for _, c := range blocks {
@@ -67,14 +127,9 @@ func (l *LLM) ask(ctx context.Context, model, prompt string, searches int, out a
 				txt.WriteString(c.Text)
 			}
 		}
-		s := txt.String()
-		i, j := strings.Index(s, "{"), strings.LastIndex(s, "}")
-		if i < 0 || j < i {
-			return fmt.Errorf("no JSON in reply: %.200s", s)
-		}
-		return json.Unmarshal([]byte(s[i:j+1]), out)
+		return txt.String(), nil
 	}
-	return fmt.Errorf("model kept pausing")
+	return "", fmt.Errorf("model kept pausing")
 }
 
 func daysSince(day, today string) int {
@@ -167,6 +222,7 @@ func (a *App) sortProducts(ctx context.Context) {
 		log.Printf("sorting products: %v", err)
 		return
 	}
+	log.Printf("sorted %d of %d unplaced products", len(got), len(todo))
 	for i, p := range todo {
 		if c := got[fmt.Sprint(i)]; valid[c] {
 			p.Category = c

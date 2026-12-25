@@ -10,6 +10,7 @@ import (
 	"math"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"testing"
 	"time"
@@ -246,7 +247,7 @@ func TestEndToEnd(t *testing.T) {
 			t.Fatal(err)
 		}
 		a := &App{cfg: cfg, st: st, f: newFetcher("test", 0, web), today: today, rng: seeded(today),
-			llm: &LLM{"https://llm.test", "k", &http.Client{Transport: web}}}
+			llm: &LLM{url: "https://llm.test", key: "k", client: &http.Client{Transport: web}}}
 		a.discover(context.Background())
 		a.crawl(context.Background())
 		if err := a.backfill(context.Background(), 0); err != nil {
@@ -303,5 +304,23 @@ func TestEndToEnd(t *testing.T) {
 	}
 	if len(movers) != 15 {
 		t.Errorf("%d movers", len(movers))
+	}
+}
+
+func TestCLI(t *testing.T) {
+	t.Setenv("ANTHROPIC_API_KEY", "must not leak")
+	fake := t.TempDir() + "/claude"
+	os.WriteFile(fake, []byte(`#!/bin/sh
+test -z "$ANTHROPIC_API_KEY" && test "$CLAUDE_CODE_OAUTH_TOKEN" = tok || { echo leaked >&2; exit 1; }
+case "$*" in *"--tools WebSearch"*) echo '{"is_error":true,"result":"usage limit reached"}'; exit 1;; esac
+test "$(cat)" = hello && echo '{"is_error":false,"result":"Sure: {\\"a\\": \\"b\\"}"}'
+`), 0o755)
+	l := &LLM{cli: fake, token: "tok"}
+	got := map[string]string{}
+	if err := l.ask(context.Background(), "m", "hello", 0, &got); err != nil || got["a"] != "b" {
+		t.Fatal(got, err)
+	}
+	if err := l.ask(context.Background(), "m", "hello", 2, &got); err == nil || !strings.Contains(err.Error(), "usage limit") {
+		t.Fatal(err)
 	}
 }

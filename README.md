@@ -8,7 +8,7 @@ The first market is fishing gear in the US and Canada.
 
 1. Push this to a public GitHub repo. Standard runners are free there.
 2. In Settings > Pages, set the source to **GitHub Actions**.
-3. Optional: add an `ANTHROPIC_API_KEY` secret. Without it, everything runs except finding new shops, writing rules for shops with no structured data, and sorting oddly named products.
+3. Optional: give it a model. Either run `claude setup-token` and save the result as the secret `CLAUDE_CODE_OAUTH_TOKEN` to use your Claude subscription, or add an `ANTHROPIC_API_KEY`. If both are there, the subscription wins. Without either, everything runs except finding new shops, writing rules for shops with no structured data, and sorting oddly named products.
 4. In the Actions tab, run **walk** once by hand. After that it runs daily.
 
 To see what the extractor makes of a page: `go run . -check https://shop.example/some-product`
@@ -45,7 +45,7 @@ It follows robots.txt, names itself and links to the repo, and waits at least 10
 
 ## Add a market
 
-Copy `config/fishing-na.json` to, say, `config/coffee-eu.json`, and change the topic, countries, seeds and categories. With an API key, `seeds` can be empty. Each config runs one after another, so past two or three markets split them into parallel jobs.
+Copy `config/fishing-na.json` to, say, `config/coffee-eu.json`, and change the topic, countries, seeds and categories. With a model, `seeds` can be empty. Each config runs one after another, so past two or three markets split them into parallel jobs.
 
 ## Files
 

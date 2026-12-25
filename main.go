@@ -11,6 +11,7 @@ import (
 	"math/rand/v2"
 	"net/http"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"time"
@@ -50,14 +51,12 @@ func run(cfgPath, data, site, check string, crawl, hist time.Duration) error {
 		return err
 	}
 	a := &App{cfg: cfg, st: st, f: f, today: today, rng: seeded(today)}
-	if key := os.Getenv("ANTHROPIC_API_KEY"); key != "" {
-		a.llm = &LLM{"https://api.anthropic.com", key, &http.Client{Timeout: 5 * time.Minute}}
-	} else {
-		log.Print("no ANTHROPIC_API_KEY: skipping discovery, rule learning and sorting")
-	}
+	a.llm = findLLM()
 	if crawl > 0 {
-		ctx, stop := context.WithTimeout(context.Background(), crawl)
+		ctx, stop := context.WithTimeout(context.Background(), 8*time.Minute)
 		a.discover(ctx)
+		stop()
+		ctx, stop = context.WithTimeout(context.Background(), crawl)
 		a.crawl(ctx)
 		stop()
 		ctx, stop = context.WithTimeout(context.Background(), 5*time.Minute)
@@ -78,6 +77,23 @@ func run(cfgPath, data, site, check string, crawl, hist time.Duration) error {
 		return err
 	}
 	return publish(cfg, st, filepath.Join(site, market), today)
+}
+
+// findLLM prefers a subscription token, then an API key, then no model at all.
+func findLLM() *LLM {
+	if token := os.Getenv("CLAUDE_CODE_OAUTH_TOKEN"); token != "" {
+		if cli, err := exec.LookPath("claude"); err == nil {
+			log.Print("models: Claude Code with a subscription token")
+			return &LLM{cli: cli, token: token}
+		}
+		log.Print("CLAUDE_CODE_OAUTH_TOKEN is set but claude is not installed")
+	}
+	if key := os.Getenv("ANTHROPIC_API_KEY"); key != "" {
+		log.Print("models: API key")
+		return &LLM{url: "https://api.anthropic.com", key: key, client: &http.Client{Timeout: 5 * time.Minute}}
+	}
+	log.Print("models: none, so no discovery, rule learning or sorting")
+	return nil
 }
 
 func seeded(today string) func(string) *rand.Rand {
