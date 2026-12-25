@@ -1,0 +1,307 @@
+package main
+
+import (
+	"bytes"
+	"compress/gzip"
+	"context"
+	"encoding/json"
+	"fmt"
+	"io"
+	"math"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+	"time"
+)
+
+func TestParsePrice(t *testing.T) {
+	for in, want := range map[string]float64{
+		"1299.00": 1299, "1,299.00": 1299, "1.299,00": 1299, "$12": 12, "1 299,50": 1299.5,
+		"USD 7.5": 7.5, "1,299": 1299, "0.00": 0, "free": 0, "19.99": 19.99, "": 0,
+	} {
+		if got := parsePrice(in); got != want {
+			t.Errorf("%q: got %v want %v", in, got, want)
+		}
+	}
+}
+
+func TestPackSize(t *testing.T) {
+	for in, want := range map[string]string{
+		"Senko 5in 10 Pack": "10pc", "Senko 5in 8pk": "8pc", "PowerPro Braid 20lb 150 yds": "150yd",
+		"Ned Rig 1/4 oz": "0", "Worm 10pk (2 pack)": "0", "Medium rod 7'": "0",
+	} {
+		q, u := packSize(in)
+		if got := fmt.Sprint(q) + u; got != want {
+			t.Errorf("%q: got %s want %s", in, got, want)
+		}
+	}
+}
+
+func TestRobots(t *testing.T) {
+	r := parseRobots("User-agent: GPTBot\nUser-agent: CCBot\nCrawl-delay: 10\nDisallow: /\n\nUser-agent: *\nDisallow: /cart\nDisallow: /*sort_by*\nDisallow: /private/\nAllow: /private/ok$\nCrawl-delay: 3\n", "pricewalk")
+	for path, want := range map[string]bool{"/": true, "/cart": false, "/c?sort_by=x": false, "/private/a": false, "/private/ok": true, "/private/ok2": false} {
+		if r.allowed(path) != want {
+			t.Errorf("%s: want %v", path, want)
+		}
+	}
+	if r.delay != 3*time.Second {
+		t.Error(r.delay)
+	}
+}
+
+func TestExtract(t *testing.T) {
+	ld := func(s string) string { return `<script type="application/ld+json">` + s + `</script>` }
+	single := `{"@type":"Product","name":"Reel &amp; Co","url":"https://x.com/a","offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD","availability":"https://schema.org/OutOfStock"}}`
+	other := strings.ReplaceAll(single, "/a", "/b")
+	p := extract(ld(`{"@graph":[`+single+`]}`), "/a", nil)
+	if p == nil || p.Name != "Reel & Co" || p.Offers[0].Price != 19.99 || !p.Offers[0].Out || p.Offers[0].Variant != "single" {
+		t.Fatalf("single: %+v", p)
+	}
+	if p := extract(ld(`[`+single+`,`+other+`]`), "/list", nil); p != nil {
+		t.Errorf("a listing is not a product: %+v", p)
+	}
+	if p := extract(ld(`[`+other+`,`+single+`]`), "/a", nil); p == nil {
+		t.Error("should pick the product whose URL is this page")
+	}
+	group := `{"@type":"ProductGroup","name":"Line","hasVariant":[{"@type":"Product","sku":"A","offers":{"price":10,"priceCurrency":"USD"}},{"@type":"Product","sku":"B","offers":{"price":20,"priceCurrency":"USD"}}]}`
+	if p := extract(ld(group), "/g", nil); p == nil || p.offer("B") == nil || p.offer("B").Price != 20 {
+		t.Errorf("group: %+v", p)
+	}
+	sale := `{"@type":"Product","name":"Rod","offers":{"priceSpecification":[{"priceType":"https://schema.org/ListPrice","price":100},{"price":80,"priceCurrency":"USD"}]}}`
+	if p := extract(ld(sale), "/s", nil); p == nil || p.Offers[0].Price != 80 {
+		t.Errorf("sale: %+v", p)
+	}
+}
+
+func indexFixture() (*Config, []*Product) {
+	cfg := &Config{Countries: map[string]string{"US": "USD"}, MinProducts: 2,
+		Categories: []Category{{Name: "Rods", Weight: 1}, {Name: "Reels", Weight: 1}}}
+	return cfg, []*Product{
+		{Host: "s", Path: "/a", Category: "Rods", Country: "US"}, {Host: "s", Path: "/b", Category: "Rods", Country: "US"},
+	}
+}
+
+func last(s Series) float64 { return s.Points[len(s.Points)-1].Value }
+
+func TestIndexStaggeredObservations(t *testing.T) {
+	// Both products rise 10%, seen on different days. The naive approach of
+	// averaging only what was seen that day would chain to 121.
+	cfg, ps := indexFixture()
+	o := func(d, p string, v float64) Obs {
+		return Obs{Date: "2026-01-" + d, ID: "s" + p + "#", Price: v, Currency: "USD"}
+	}
+	s, _ := buildIndex(cfg, ps, []Obs{o("01", "/a", 10), o("01", "/b", 500), o("02", "/a", 11), o("03", "/b", 550)})
+	if got := last(s[0]); got != 110 {
+		t.Fatalf("got %v want 110", got)
+	}
+}
+
+func TestIndexGuards(t *testing.T) {
+	cfg, ps := indexFixture()
+	ps = append(ps, &Product{Host: "s", Path: "/c", Category: "Rods", Country: "US"})
+	o := func(d, p string, v, q float64) Obs {
+		return Obs{Date: "2026-01-" + d, ID: "s" + p + "#", Price: v, Currency: "USD", Qty: q}
+	}
+	// A one-day glitch is ignored, and a newcomer does not move the index.
+	s, _ := buildIndex(cfg, ps, []Obs{o("01", "/a", 10, 0), o("01", "/b", 10, 0), o("02", "/a", 1000, 0), o("02", "/c", 99, 0), o("03", "/a", 10, 0)})
+	for _, p := range s[0].Points {
+		if p.Value != 100 {
+			t.Errorf("glitch moved the index: %+v", p)
+		}
+	}
+	// Ten in a pack becomes eight at the same price: that is +25% per piece.
+	s, mv := buildIndex(cfg, ps, []Obs{o("01", "/a", 10, 10), o("01", "/b", 10, 10), o("02", "/a", 10, 8), o("02", "/b", 10, 8)})
+	if got := last(s[0]); got != 125 || len(mv) != 2 || mv[0].Pct != 25 {
+		t.Errorf("shrinkflation: %v %+v", got, mv)
+	}
+	// A real big jump counts once it is confirmed.
+	s, _ = buildIndex(cfg, ps, []Obs{o("01", "/a", 10, 0), o("01", "/b", 10, 0), o("02", "/a", 40, 0), o("03", "/a", 40, 0)})
+	if got := last(s[0]); got != 200 {
+		t.Errorf("confirmed jump: %v", got)
+	}
+}
+
+// fakeWeb serves three shops, Common Crawl and the model API.
+type fakeWeb struct {
+	mux   *http.ServeMux
+	mult  float64 // today's price level
+	calls map[string]int
+	t     *testing.T
+}
+
+func (w *fakeWeb) RoundTrip(r *http.Request) (*http.Response, error) {
+	rec := httptest.NewRecorder()
+	r.Host = r.URL.Host
+	w.mux.ServeHTTP(rec, r)
+	res := rec.Result()
+	res.Request = r
+	return res, nil
+}
+
+func productHTML(kind string, i int, mult float64) string {
+	price := float64(10+i) * mult
+	switch kind {
+	case "ld":
+		return fmt.Sprintf(`<h1>Spinning Rod %d</h1><script type="application/ld+json">{"@type":"Product","name":"Spinning Rod %d","offers":{"price":"%.4f","priceCurrency":"USD"}}</script>`, i, i, price)
+	case "meta":
+		return fmt.Sprintf(`<meta property="og:title" content="Spinning Reel %d"><meta property="product:price:amount" content="%.4f"><meta property="product:price:currency" content="CAD">`, i, price)
+	}
+	return fmt.Sprintf(`<h1 class="t">Casting Rod %d</h1><s class="was">$999.00</s><b class="now">$%.4f</b>`, i, price)
+}
+
+func newFakeWeb(t *testing.T) *fakeWeb {
+	w := &fakeWeb{mux: http.NewServeMux(), mult: 1, calls: map[string]int{}, t: t}
+	for host, kind := range map[string]string{"ld.com": "ld", "meta.ca": "meta", "plain.com": "plain"} {
+		w.mux.HandleFunc(host+"/robots.txt", func(rw http.ResponseWriter, r *http.Request) { io.WriteString(rw, "User-agent: *\nDisallow: /secret") })
+		w.mux.HandleFunc(host+"/", func(rw http.ResponseWriter, r *http.Request) {
+			if r.URL.Path != "/" {
+				http.NotFound(rw, r)
+				return
+			}
+			io.WriteString(rw, `<a href="/c/things">All from $5</a> <a href="/secret/rods">x</a> <a href="https://elsewhere.com/rods">y</a>`)
+		})
+		w.mux.HandleFunc(host+"/secret/", func(http.ResponseWriter, *http.Request) { t.Error("ignored robots.txt") })
+		w.mux.HandleFunc(host+"/c/things", func(rw http.ResponseWriter, r *http.Request) {
+			for i := range 6 {
+				fmt.Fprintf(rw, `<a class=p href="/p/item-%d?ref=c">Item $1</a>`, i)
+			}
+		})
+		w.mux.HandleFunc(host+"/p/", func(rw http.ResponseWriter, r *http.Request) {
+			var i int
+			fmt.Sscanf(r.URL.Path, "/p/item-%d", &i)
+			io.WriteString(rw, productHTML(kind, i, w.mult))
+		})
+	}
+	w.mux.HandleFunc("404.com/", http.NotFound)
+	w.mux.HandleFunc("closed.com/", func(rw http.ResponseWriter, r *http.Request) {
+		w.calls["closed"]++
+		if r.URL.Path == "/robots.txt" {
+			http.NotFound(rw, r)
+			return
+		}
+		rw.WriteHeader(403)
+	})
+
+	// Two snapshots; every price was 20% lower in the older one.
+	var warc bytes.Buffer
+	idx := map[string][]string{}
+	for crawl, m := range map[string]float64{"CC-2": 0.9, "CC-1": 0.8} {
+		for i := range 6 {
+			off := warc.Len()
+			z := gzip.NewWriter(&warc)
+			io.WriteString(z, "WARC/1.0\r\nWARC-Type: response\r\n\r\nHTTP/1.1 200 OK\r\nX: y\r\n\r\n"+productHTML("ld", i, m)+"\r\n\r\n")
+			z.Close()
+			ts := map[string]string{"CC-2": "20260601000000", "CC-1": "20260101000000"}[crawl]
+			j, _ := json.Marshal(map[string]string{"url": fmt.Sprintf("https://www.ld.com/p/item-%d", i), "timestamp": ts,
+				"filename": "x.warc.gz", "offset": fmt.Sprint(off), "length": fmt.Sprint(warc.Len() - off)})
+			idx[crawl] = append(idx[crawl], string(j))
+		}
+	}
+	w.mux.HandleFunc("index.commoncrawl.org/collinfo.json", func(rw http.ResponseWriter, r *http.Request) { io.WriteString(rw, `[{"id":"CC-2"},{"id":"CC-1"}]`) })
+	for c := range idx {
+		w.mux.HandleFunc("index.commoncrawl.org/"+c+"-index", func(rw http.ResponseWriter, r *http.Request) {
+			q := r.URL.Query()
+			if !strings.HasPrefix(q.Get("url"), "ld.com/p/") {
+				http.NotFound(rw, r)
+			} else if q.Get("showNumPages") == "true" {
+				io.WriteString(rw, `{"pages": 1, "pageSize": 5, "blocks": 1}`)
+			} else {
+				io.WriteString(rw, strings.Join(idx[c], "\n"))
+			}
+		})
+	}
+	w.mux.HandleFunc("data.commoncrawl.org/x.warc.gz", func(rw http.ResponseWriter, r *http.Request) {
+		http.ServeContent(rw, r, "", time.Time{}, bytes.NewReader(warc.Bytes()))
+	})
+
+	w.mux.HandleFunc("llm.test/v1/messages", func(rw http.ResponseWriter, r *http.Request) {
+		b, _ := io.ReadAll(r.Body)
+		w.calls["llm"]++
+		reply := `Here you go: {"price_re": "class=\"now\">\\$([0-9.,]+)", "url_re": "^/p/"}`
+		if bytes.Contains(b, []byte("web_search")) {
+			if !bytes.Contains(b, []byte(`"assistant"`)) {
+				io.WriteString(rw, `{"stop_reason":"pause_turn","content":[{"type":"server_tool_use","id":"1"}]}`)
+				return
+			}
+			reply = `{"shops":[{"host":"plain.com","country":"US"},{"host":"127.0.0.1","country":"US"},{"host":"x.de","country":"DE"},{"host":"www.ld.com","country":"US"}]}`
+		}
+		json.NewEncoder(rw).Encode(map[string]any{"stop_reason": "end_turn", "content": []any{map[string]string{"type": "text", "text": reply}}})
+	})
+	return w
+}
+
+func TestEndToEnd(t *testing.T) {
+	cfg, err := loadConfig("config/fishing-na.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg.Seeds = []Shop{{Host: "ld.com", Country: "US"}, {Host: "meta.ca", Country: "CA"}, {Host: "closed.com", Country: "US"}}
+	cfg.DelaySeconds = 0
+	web, dir := newFakeWeb(t), t.TempDir()
+	day := func(today string) *Store {
+		t.Helper()
+		st, err := openStore(dir, cfg, today)
+		if err != nil {
+			t.Fatal(err)
+		}
+		a := &App{cfg: cfg, st: st, f: newFetcher("test", 0, web), today: today, rng: seeded(today),
+			llm: &LLM{"https://llm.test", "k", &http.Client{Transport: web}}}
+		a.discover(context.Background())
+		a.crawl(context.Background())
+		if err := a.backfill(context.Background(), 0); err != nil {
+			t.Fatal(err)
+		}
+		if err := st.save(); err != nil {
+			t.Fatal(err)
+		}
+		return st
+	}
+
+	st := day("2026-12-01")
+	count := map[string]int{}
+	for _, p := range st.Products {
+		count[p.Host+" "+p.Category]++
+	}
+	if count["ld.com Rods"] != 6 || count["meta.ca Reels"] != 6 || count["plain.com Rods"] != 6 || len(st.Products) != 18 {
+		t.Fatalf("panel: %v", count)
+	}
+	calls := web.calls["llm"]
+	web.mult = 1.1
+	day("2026-12-02")
+	if web.calls["llm"] != calls {
+		t.Error("day two should not need the model")
+	}
+	day("2026-12-03")
+	closed := web.calls["closed"]
+	st = day("2026-12-04") // backfill of ld.com starts now that three days passed
+	if web.calls["closed"] != closed {
+		t.Error("still knocking on a closed door")
+	}
+	if len(st.Backfill) != 6 {
+		t.Errorf("backfill: %v", st.Backfill)
+	}
+
+	obs, err := st.observations()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(obs) != 18*4+12 {
+		t.Errorf("%d observations", len(obs))
+	}
+	series, movers := buildIndex(cfg, st.Products, obs)
+	for _, s := range series {
+		if s.Region == "US" && s.Category == "Rods" {
+			// 0.8 to 0.9 to 1.0 to 1.1, though plain.com only joins at 1.0.
+			if got := last(s); math.Abs(got-137.5) > .1 {
+				t.Errorf("US rods: %v %+v", got, s.Points)
+			}
+		}
+		if s.Region == "CA" && s.Category == "" && math.Abs(last(s)-110) > .1 {
+			t.Errorf("Canada: %+v", s.Points)
+		}
+	}
+	if len(movers) != 15 {
+		t.Errorf("%d movers", len(movers))
+	}
+}

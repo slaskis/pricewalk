@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricewalk</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#191919;--soft:#666;--rule:#e4e4e4;--line:#257de0}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--soft:#9c9c9c;--rule:#333;--line:#338ced}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:28px 18px 60px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1{font-size:1.05rem;font-weight:600;margin:0}
+h1::first-letter{text-transform:uppercase}
+h2{font-size:1.05rem;margin:44px 0 6px}
+.big{font-size:3.4rem;font-weight:650;line-height:1.1;letter-spacing:-.02em;margin:10px 0 2px}
+.soft{color:var(--soft)} p{margin:0 0 8px;max-width:62ch}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
+.pick select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;min-height:44px}
+#plot{position:relative;touch-action:pan-y} svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--soft);font-size:12px;font-variant-numeric:tabular-nums}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:5px 9px;font-size:.85rem;white-space:nowrap}
+.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%}
+th,td{text-align:right;padding:9px 0 9px 14px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}
+th{font-weight:500;color:var(--soft);font-size:.88rem} th:first-child,td:first-child{text-align:left;padding-left:0;white-space:normal}
+@media (max-width:480px){table{font-size:.88rem} th{font-size:.8rem} th,td{padding-left:9px}}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--soft)}
+</style>
+<h1 id="title">Price index</h1>
+<div id="app"><p class="soft">Loading prices.</p></div>
+<script>
+const $ = s => document.querySelector(s), app = $('#app');
+const el = (t, props = {}, ...kids) => { const e = Object.assign(document.createElement(t), props); e.append(...kids); return e };
+const names = { ALL: 'All countries', US: 'United States', CA: 'Canada' };
+const day = d => new Date(d + 'T00:00Z');
+const nice = d => day(d).toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const pct = v => v == null ? 'n/a' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
+function change(pts, days) { // against the last point at least that long ago
+  if (!pts.length) return null;
+  const end = pts.at(-1), cut = day(end.d) - days * 864e5;
+  const from = pts.findLast(p => day(p.d) <= cut);
+  return from ? (end.v / from.v - 1) * 100 : null;
+}
+(async () => {
+  const get = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw Error(u + ' ' + r.status); return r.json() };
+  try {
+    const markets = await get('markets.json');
+    const want = new URLSearchParams(location.search).get('m');
+    const m = markets.includes(want) ? want : markets[0];
+    show(await get(m + '/index.json'), markets, m);
+  } catch (e) { app.replaceChildren(el('p', {}, 'The prices could not be loaded. Reload the page, or check the latest run in the repo.')); console.error(e) }
+})();
+function show(data, markets, market) {
+  $('#title').textContent = data.topic + ' price index';
+  document.title = $('#title').textContent;
+  const series = data.series.map(s => ({ ...s, points: s.points || [] }));
+  if (!series.some(s => s.points.length)) {
+    app.replaceChildren(el('p', {}, `Still gathering. ${data.products} products followed so far; a category starts once it has enough of them.`));
+    return;
+  }
+  const regions = [...new Set(series.map(s => s.region))].filter(r => series.some(s => s.region == r && s.points.length));
+  const cats = [...new Set(series.map(s => s.category))];
+  let region = regions[0], cat = '';
+  const select = (label, opts, val, on) => { const s = el('select', { ariaLabel: label, onchange: () => on(s.value) }); for (const [v, t] of opts) s.append(el('option', { value: v, selected: v == val }, t)); return s };
+  const draw = () => {
+    const at = c => series.find(s => s.region == region && s.category == c).points;
+    if (!at(cat).length) cat = cats.find(c => at(c).length);
+    const pts = at(cat), end = pts.at(-1);
+    const pick = el('div', { className: 'pick' });
+    if (markets.length > 1) pick.append(select('Market', markets.map(m => [m, m]), market, v => location.search = '?m=' + encodeURIComponent(v)));
+    pick.append(select('Country', regions.map(r => [r, names[r] || r]), region, v => { region = v; draw() }),
+      select('Category', cats.filter(c => at(c).length).map(c => [c, c || 'All categories']), cat, v => { cat = v; draw() }));
+    const plot = el('div', { id: 'plot' });
+    const rows = cats.filter(c => at(c).length).map(c => { const p = at(c); return el('tr', {}, el('td', {}, c || 'All categories'), el('td', {}, p.at(-1).v.toFixed(1)), el('td', {}, pct(change(p, 30))), el('td', {}, pct(change(p, 365))), el('td', {}, String(p.at(-1).n))) });
+    const table = (heads, rows) => el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, ...heads.map(h => el('th', {}, h)))), el('tbody', {}, ...rows)));
+    const money = (v, c) => v.toLocaleString('en', { style: 'currency', currency: c });
+    const moves = data.movers || [];
+    app.replaceChildren(
+      el('div', { className: 'big' }, end.v.toFixed(1)),
+      el('p', { className: 'soft' }, `${nice(pts[0].d)} = 100. Last price ${nice(end.d)}.`),
+      pick, plot,
+      el('h2', {}, 'By category'), table(['Category', 'Index', '30 days', '1 year', 'Products'], rows),
+      ...(moves.length ? [el('h2', {}, 'Biggest moves, last 30 days or so'), table(['Product', 'Change per unit'], moves.map(m =>
+        el('tr', {}, el('td', {}, el('a', { href: m.url, rel: 'nofollow noopener' }, m.name), el('div', { className: 'soft' }, `${money(m.from, m.currency)} to ${money(m.to, m.currency)}, ${m.host}`)), el('td', {}, pct(m.pct)))))] : []),
+      el('h2', {}, 'How to read it'),
+      el('p', {}, 'Each product is only ever compared with itself, in its own currency. Products come and go without moving the line, and a smaller pack at the same price counts as a rise.'),
+      el('p', { className: 'soft' }, `${data.products} products from ${data.shops} shops, ${data.prices.toLocaleString('en')} prices. Dates before this project began come from Common Crawl, so they are sparse and only cover products still sold when it started.`));
+    chart(plot, pts);
+  };
+  draw();
+  let w = innerWidth; addEventListener('resize', () => { if (w != innerWidth) { w = innerWidth; draw() } });
+}
+function chart(box, pts) {
+  const W = box.clientWidth, H = Math.min(340, Math.max(220, W * .45)), L = 38, R = 10, T = 34, B = 26;
+  const xs = pts.map(p => +day(p.d)), vs = pts.map(p => p.v);
+  const x0 = xs[0], x1 = xs.at(-1);
+  const mid = (Math.max(...vs) + Math.min(...vs)) / 2, half = Math.max(2, (Math.max(...vs) - Math.min(...vs)) / 2 * 1.1); // small wobbles stay small
+  const x = t => x1 == x0 ? (L + W - R) / 2 : L + (t - x0) / (x1 - x0) * (W - L - R);
+  const y = v => T + (mid + half - v) / (2 * half) * (H - T - B);
+  const NS = 'http://www.w3.org/2000/svg';
+  const s = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e };
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Index from ${vs[0].toFixed(1)} to ${vs.at(-1).toFixed(1)}` });
+  const raw = 2 * half / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 5, 10].map(k => k * mag).find(k => k >= raw);
+  for (let v = Math.ceil((mid - half) / step) * step; v <= mid + half + 1e-9; v += step)
+    svg.append(s('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--rule)' }), s('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, +v.toFixed(2)));
+  const long = x1 - x0 > 200 * 864e5, n = x1 == x0 ? 0 : W < 500 ? 2 : 4;
+  for (let i = 0; i <= n; i++) {
+    const t = x0 + (n ? (x1 - x0) * i / n : 0);
+    svg.append(s('text', { x: x(t), y: H - 6, 'text-anchor': !n ? 'middle' : i == 0 ? 'start' : i == n ? 'end' : 'middle' }, new Date(t).toLocaleDateString('en', long ? { month: 'short', year: 'numeric', timeZone: 'UTC' } : { day: 'numeric', month: 'short', timeZone: 'UTC' })));
+  }
+  svg.append(s('path', { d: 'M' + pts.map((p, i) => x(xs[i]).toFixed(1) + ' ' + y(p.v).toFixed(1)).join('L'), fill: 'none', stroke: 'var(--line)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+  const hair = s('line', { y1: T, y2: H - B, stroke: 'var(--soft)', visibility: 'hidden' }), dot = s('circle', { r: 4.5, fill: 'var(--line)', stroke: 'var(--bg)', 'stroke-width': 2 });
+  svg.append(hair, dot);
+  const tip = el('div', { id: 'tip', hidden: true });
+  const at = (i, hover) => {
+    dot.setAttribute('cx', x(xs[i])); dot.setAttribute('cy', y(vs[i])); hair.setAttribute('x1', x(xs[i])); hair.setAttribute('x2', x(xs[i]));
+    hair.setAttribute('visibility', hover ? 'visible' : 'hidden'); tip.hidden = !hover;
+    if (hover) { tip.textContent = `${nice(pts[i].d)}: ${vs[i].toFixed(1)} (${pts[i].n} products)`; tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, x(xs[i]) - tip.offsetWidth / 2)) + 'px' }
+  };
+  const move = e => { const px = e.clientX - box.getBoundingClientRect().left; let b = 0; xs.forEach((t, i) => { if (Math.abs(x(t) - px) < Math.abs(x(xs[b]) - px)) b = i }); at(b, true) };
+  box.onpointermove = box.onpointerdown = move; box.onpointerleave = () => at(pts.length - 1, false);
+  box.append(svg, tip); at(pts.length - 1, false);
+}
+</script>
+</html>
