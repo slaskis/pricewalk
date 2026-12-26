@@ -1,4 +1,4 @@
-// Pricewalk builds a price index by wandering web shops. See README.md.
+// Open Price Index builds a price index by wandering web shops. See README.md.
 package main
 
 import (
@@ -21,8 +21,8 @@ import (
 
 // The project's name, as used in downloads and when introducing ourselves.
 const (
-	title = "Pricewalk"
-	slug  = "pricewalk"
+	title = "Open Price Index"
+	slug  = "openpriceindex"
 )
 
 func main() {

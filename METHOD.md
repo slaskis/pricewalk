@@ -1,6 +1,6 @@
-# How Pricewalk measures prices
+# How the Open Price Index measures prices
 
-Pricewalk is an experimental, open price index for everyday goods, built from prices that shops publish on their own websites. It is not an official statistic.
+The Open Price Index is an experimental price index for everyday goods, built from prices that shops publish on their own websites. It is not an official statistic.
 
 ## Collecting
 
@@ -35,11 +35,11 @@ Each category has a COICOP 2018 code (a series that spans several has their comm
 
 - **The sample is small and not random.** It covers shops that allow crawlers and publish readable prices. Large chains are under-represented.
 - **The weights are guesses.** They are not based on household spending.
-- **History is biased.** Common Crawl prices only cover products still on sale when Pricewalk started, and there are very few from 2026. Changes appear on the date they were next seen, which can be months late.
+- **History is biased.** Common Crawl prices only cover products still on sale when this project started, and there are very few from 2026. Changes appear on the date they were next seen, which can be months late.
 - **New models are not linked to old ones.** If a dearer model replaces an old one, that rise is missed. Goods that launch high and get discounted, such as games, will tend to show falling prices.
 - **Listed is not paid.** Coupons, member prices and shipping are not seen.
 - **Past values can change** while old prices are still being added, because the whole index is recalculated every day.
 
 ## Licence
 
-The data is released under CC0 1.0: use it for anything, with no conditions. Credit is welcome but not required. CC0 can only waive the rights Pricewalk itself holds. Product names and trademarks belong to their owners, and shops may hold rights of their own in their catalogues.
+The data is released under CC0 1.0: use it for anything, with no conditions. Credit is welcome but not required. CC0 can only waive the rights this project itself holds. Product names and trademarks belong to their owners, and shops may hold rights of their own in their catalogues.

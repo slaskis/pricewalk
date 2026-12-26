@@ -53,7 +53,7 @@ func TestPackSize(t *testing.T) {
 }
 
 func TestRobots(t *testing.T) {
-	r := parseRobots("User-agent: GPTBot\nUser-agent: CCBot\nCrawl-delay: 10\nDisallow: /\n\nUser-agent: *\nDisallow: /cart\nDisallow: /*sort_by*\nDisallow: /private/\nAllow: /private/ok$\nCrawl-delay: 3\n", "pricewalk")
+	r := parseRobots("User-agent: GPTBot\nUser-agent: CCBot\nCrawl-delay: 10\nDisallow: /\n\nUser-agent: *\nDisallow: /cart\nDisallow: /*sort_by*\nDisallow: /private/\nAllow: /private/ok$\nCrawl-delay: 3\n", slug)
 	for path, want := range map[string]bool{"/": true, "/cart": false, "/c?sort_by=x": false, "/private/a": false, "/private/ok": true, "/private/ok2": false} {
 		if r.allowed(path) != want {
 			t.Errorf("%s: want %v", path, want)
@@ -629,7 +629,7 @@ func TestDataset(t *testing.T) {
 	if err := writeDataset(dir, "m", "2026-01-02", cfg, st, obs, []Series{{Region: "ALL", Points: []Point{{"2026-01-01", 100, 5}}}}); err != nil {
 		t.Fatal(err)
 	}
-	z, err := zip.OpenReader(dir + "/pricewalk-m.zip")
+	z, err := zip.OpenReader(dir + "/openpriceindex-m.zip")
 	if err != nil {
 		t.Fatal(err)
 	}

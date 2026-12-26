@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pricewalk</title>
+<title>Open Price Index</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <nav><a href="index.html" aria-current="page">Index</a><a href="compare.html">Compare</a><a href="data.html">Data</a></nav>
@@ -33,7 +33,7 @@ function change(pts, days) { // against the last point at least that long ago
 })();
 function show(data, markets, market) {
   $('#title').textContent = data.name + ' price index';
-  document.title = $('#title').textContent;
+  document.title = $('#title').textContent + ', Open Price Index';
   const series = data.series.map(s => ({ ...s, points: s.points || [] }));
   const select = (label, opts, val, on) => { const s = el('select', { ariaLabel: label, onchange: () => on(s.value) }); for (const [v, t] of opts) s.append(el('option', { value: v, selected: v == val }, t)); return s };
   const choose = () => select('Market', markets.map(m => [m.id, m.name]), market, v => location.search = '?m=' + encodeURIComponent(v));

@@ -55,7 +55,7 @@ func (l *LLM) ask(ctx context.Context, model, prompt string, searches int, out a
 // viaCLI runs Claude Code with no tools, or only web search. Prompts carry text
 // from strangers' web pages, so it gets an empty folder and a bare environment.
 func (l *LLM) viaCLI(ctx context.Context, model, prompt string, searches int) (string, error) {
-	dir, err := os.MkdirTemp("", "pricewalk")
+	dir, err := os.MkdirTemp("", slug)
 	if err != nil {
 		return "", err
 	}

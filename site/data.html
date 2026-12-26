@@ -2,12 +2,12 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pricewalk data</title>
+<title>Open Price Index data</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <nav><a href="index.html">Index</a><a href="compare.html">Compare</a><a href="data.html" aria-current="page">Data</a></nav>
 <h1>Open price data</h1>
-<p>Every price Pricewalk has collected, updated daily. It is free to use for anything, with no conditions (CC0).</p>
+<p>Every price the Open Price Index has collected, updated daily. It is free to use for anything, with no conditions (CC0).</p>
 <div id="list"><p class="soft">Loading the downloads.</p></div>
 <h2>What's in the zip</h2>
 <div class="scroll"><table><tbody>
@@ -29,7 +29,7 @@ try {
   document.querySelector('#list').replaceChildren(...markets.map(({ id: m, name }, i) => el('section', { className: 'market' },
     el('h2', {}, name),
     el('p', { className: 'soft' }, `${n(all[i].products)} products from ${n(all[i].shops)} shops, ${n(all[i].prices)} prices. COICOP ${all[i].coicop}. Prices ${all[i].tax}. Updated ${all[i].updated}.`),
-    el('p', {}, el('a', { href: `${m}/pricewalk-${m}.zip`, download: '' }, 'Everything as CSV (zip)'), ' · ', el('a', { href: `${m}/index.csv`, download: `pricewalk-${m}-index.csv` }, 'Index only (CSV)'), ' · ', el('a', { href: `${m}/search.db`, download: `pricewalk-${m}.db` }, 'SQLite database')))));
+    el('p', {}, el('a', { href: `${m}/openpriceindex-${m}.zip`, download: '' }, 'Everything as CSV (zip)'), ' · ', el('a', { href: `${m}/index.csv`, download: `openpriceindex-${m}-index.csv` }, 'Index only (CSV)'), ' · ', el('a', { href: `${m}/search.db`, download: `openpriceindex-${m}.db` }, 'SQLite database')))));
 } catch (e) { document.querySelector('#list').textContent = 'The downloads could not be listed. Reload the page.'; console.error(e) }
 </script>
 </html>

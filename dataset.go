@@ -158,7 +158,7 @@ func writeDataset(dir, market, today string, cfg *Config, st *Store, obs []Obs, 
 	}
 	pkg, err := json.MarshalIndent(map[string]any{
 		"name": slug + "-" + market, "title": title + ": " + cfg.title(), "description": "Prices of " + cfg.Topic + ". Shops there show prices " + cfg.Tax + ".", "version": today, "created": today + "T00:00:00Z",
-		"homepage":  "https://github.com/slaskis/pricewalk",
+		"homepage":  "https://openpriceindex.org",
 		"licenses":  []any{map[string]string{"name": "CC0-1.0", "path": "https://creativecommons.org/publicdomain/zero/1.0/"}},
 		"resources": []any{resource("offers", offerCols), resource("prices", priceCols), resource("index", indexCols)},
 	}, "", "  ")

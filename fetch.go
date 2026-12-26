@@ -132,7 +132,7 @@ func (f *Fetcher) robotsFor(ctx context.Context, host string) (*Robots, error) {
 	case err != nil:
 		return nil, err
 	case code == 200:
-		r = parseRobots(string(b), "pricewalk")
+		r = parseRobots(string(b), slug)
 	case code == 404 || code == 410:
 		r = &Robots{}
 	default:
