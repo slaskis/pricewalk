@@ -38,7 +38,8 @@ var (
 	shopify = regexp.MustCompile(`^.*(/products/[^/]+)$`)
 	qtyRe   = regexp.MustCompile(`(?i)\b(\d{1,5})(?:\s*[- ]?\s*(packs?|pks?|pcs?|pieces?|count|ct|per pack|er[- ]?(?:pack|set)|yards?|yds?|yd|met(?:er|re)s?)|\s+(st|stk|stuck|styck|stycken)|\s*-?(pack|p))\b\.?`)
 	longRe  = regexp.MustCompile(`\b(\d{3,4}) ?(m)\b`) // "28M" is a rod's power, "300m" is line
-	massRe  = regexp.MustCompile(`(?i)(?:\b(\d{1,3})\s*(?:x|×|\*)\s*|\b)(\d+(?:[.,]\d+)?)\s*-?(kg|g|gr|gram|lbs?|pounds?|oz|ml|cl|l|litres?|liters?|liter)\b\.?`)
+	massRe  = regexp.MustCompile(`(?i)(?:\b(\d{1,3})\s*(?:x|×|\*)\s*|\b)(\d+(?:[.,]\d+)?)\s*-?(kg|g|gr|gram|lbs?|pounds?|oz|ml|cl|l|litres?|liters?|liter)\b\.?(?:\s*(?:x|×|\*)\s*(\d{1,3})\b)?`)
+	packRe  = regexp.MustCompile(`(?i)\b\d+\s*-?(er)?[- ]?(pack|pk)s?\b`)
 	// A sign that a page shows prices, in any of the currencies we know.
 	moneyRe  = regexp.MustCompile(`[$€£]|&(euro|pound);|(?i:\d\s*(&nbsp;|\x{a0})?(kr\b|sek\b|eur\b|:-))`)
 	badGTIN  = regexp.MustCompile(`("(?:gtin\d*|barcode|sku|mpn)"\s*:\s*)(0\d+)`)
@@ -729,8 +730,10 @@ func massOf(s string) (float64, string, bool) {
 		}
 		x := unit[cmp.Or(map[string]string{"lbs": "lb", "pounds": "pound"}[u], u)]
 		n, _ := strconv.ParseFloat(strings.ReplaceAll(at(2), ",", "."), 64)
-		if k, _ := strconv.ParseFloat(at(1), 64); k > 0 {
-			n *= k
+		for _, i := range []int{1, 4} { // "12 x 85 g" or "85 g x 12"
+			if k, _ := strconv.ParseFloat(at(i), 64); k > 0 {
+				n *= k
+			}
 		}
 		n = math.Round(n*x.f*1e4) / 1e4
 		switch {
@@ -741,7 +744,7 @@ func massOf(s string) (float64, string, bool) {
 			clash = true
 		}
 	}
-	if clash {
+	if clash || best > 0 && packRe.MatchString(s) { // is "500 ml (6 pack)" half a litre or three?
 		return 0, "", true
 	}
 	return best, bestU, best > 0

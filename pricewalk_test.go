@@ -666,7 +666,7 @@ func TestEurope(t *testing.T) {
 		t.Errorf("a price for people: %+v", p)
 	}
 	for in, want := range map[string]string{"Hundfoder 12 kg": "12kg", "Futter 12x400g": "4.8kg", "Kibble 13.6 kg (30 lb)": "13.6kg", "Kibble 30-lb bag": "13.6078kg", "Spot-on for dogs 10-20 kg, 3 pack": "0",
-		"Shampoo 250ml": "0.25l", "Kauknochen 5 Stück": "5pc", "Tuggben 10-pack": "10pc", "Snacks 12er Pack": "12pc", "Our 21st toy": "0", "Food 2 kg or 4 kg": "0", "Schlauch 1,5 l": "1.5l"} {
+		"Shampoo 250ml": "0.25l", "Kauknochen 5 Stück": "5pc", "Tuggben 10-pack": "10pc", "Snacks 12er Pack": "12pc", "Our 21st toy": "0", "Food 2 kg or 4 kg": "0", "Schlauch 1,5 l": "1.5l", "Pouches 85g x 12": "1.02kg", "Oralade 500ml (6Pack)": "0"} {
 		q, u := packSize(in, "", true)
 		if got := fmt.Sprint(q) + u; got != want {
 			t.Errorf("%q: got %s want %s", in, got, want)

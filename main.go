@@ -31,7 +31,7 @@ func main() {
 	data := flag.String("data", "data", "where the markets' data lives")
 	site := flag.String("site", "_site", "where to write the downloads, or empty to skip")
 	crawl := flag.Duration("crawl", 70*time.Minute, "time limit for visiting shops, 0 to skip")
-	hist := flag.Duration("history", 25*time.Minute, "time limit for reading Common Crawl, 0 to skip")
+	hist := flag.Duration("history", 45*time.Minute, "time limit for reading Common Crawl, 0 to skip")
 	check := flag.String("check", "", "fetch one product URL, print what is extracted, and exit")
 	flag.Parse()
 	if err := run(*config, *only, *data, *site, *check, *crawl, *hist); err != nil {
@@ -100,14 +100,19 @@ func run(config, only, data, site, check string, crawl, hist time.Duration) erro
 		save()
 	}
 	if hist > 0 {
-		// All history comes from one place, so the markets take turns. The first
-		// turn rotates by day, and time that a market leaves goes to the next.
-		end, first := time.Now().Add(hist), seeded(today)("history").IntN(max(1, len(apps)))
+		// All history comes from one place, so the markets take turns, a different
+		// one first each day. A turn is at least ten minutes, since a shop that is
+		// cut off halfway must start over. That may leave no time for the last ones.
+		end, first := time.Now().Add(hist), int(time.Now().Unix()/86400)*2
 		for i := range apps {
 			a := apps[(first+i)%len(apps)]
-			ctx, stop := context.WithTimeout(context.Background(), time.Until(end)/time.Duration(len(apps)-i))
-			if err := a.backfill(ctx, 2*time.Second); err != nil {
-				a.logf("history paused, continues next run: %v", err)
+			ctx, stop := context.WithDeadline(context.Background(), end)
+			if turn := max(10*time.Minute, time.Until(end)/time.Duration(len(apps)-i)); time.Until(end) > turn {
+				stop()
+				ctx, stop = context.WithTimeout(context.Background(), turn)
+			}
+			if err := a.backfill(ctx, 2*time.Second); err != nil && ctx.Err() == nil {
+				a.logf("history paused: %v", err)
 			}
 			stop()
 		}

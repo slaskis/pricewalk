@@ -1,6 +1,6 @@
 {
   "name": "Pet supplies",
-  "topic": "pet food and supplies for dogs, cats and other small pets",
+  "topic": "pet food and supplies for dogs, cats and other small pets (nothing for people)",
   "coicop": "09.3.2.2",
   "regions": {
     "na": {"name": "North America", "countries": {"US": "USD", "CA": "CAD"}, "tax": "before tax", "target_shops": 12},

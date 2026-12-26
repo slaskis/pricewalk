@@ -12,7 +12,7 @@ on:
         default: 70m
       history:
         description: Time limit for reading Common Crawl
-        default: 25m
+        default: 45m
 
 jobs:
   # All markets run together, so that a shop in several of them gets one visitor.
@@ -42,7 +42,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ONLY: ${{ inputs.market }}
           CRAWL: ${{ inputs.crawl || '70m' }}
-          HISTORY: ${{ inputs.history || '25m' }}
+          HISTORY: ${{ inputs.history || '45m' }}
         run: go run . -only "$ONLY" -crawl "$CRAWL" -history "$HISTORY" -site ""
       - name: Commit prices
         if: ${{ !cancelled() }} # one market's trouble must not lose the others' prices
