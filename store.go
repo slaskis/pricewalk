@@ -34,6 +34,7 @@ type Config struct {
 	SearchModels    []string          `json:"search_models"`
 	Categories      []Category        `json:"categories"`
 	Exclude         string            `json:"exclude"` // names to leave out of this market
+	Ignore          []string          `json:"ignore"`  // words that say nothing about which product it is
 	Traits          map[string]string `json:"traits"`  // name -> pattern; variants must agree on all of them to match
 
 	exclude *regexp.Regexp

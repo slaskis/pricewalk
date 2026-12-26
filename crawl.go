@@ -25,7 +25,7 @@ type App struct {
 type sample struct{ path, body, foundOn string }
 
 func (a *App) crawl(ctx context.Context) {
-	a.lex = newLexicon()
+	a.lex = newLexicon(a.cfg.Ignore...)
 	for _, p := range a.st.Products {
 		if p.Retired == "" {
 			a.lex.add(p)

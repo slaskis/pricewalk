@@ -525,3 +525,29 @@ func TestGamesMatching(t *testing.T) {
 		t.Error("used offer recorded as new")
 	}
 }
+
+func TestListingIsNotAProduct(t *testing.T) {
+	item := func(name string) string {
+		return `<div itemscope itemtype="https://schema.org/Product"><div itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="name" content="` + name + `"><meta itemprop="price" content="9.99"></div></div>`
+	}
+	shelf := "<h1>XBOX One</h1>" + item("Grand Theft Auto V") + item("Scuf Valor Pro Controller") + item("Hogwarts Legacy")
+	if p := extract(shelf, "/category/xbox-one", nil); p != nil {
+		t.Errorf("category page read as a product: %+v", p)
+	}
+	hook := "<h1>Gamakatsu Bead Hook</h1>" + item("Gamakatsu Bead Hook 1") + item("Gamakatsu Bead Hook 2") + item("Related Thing Entirely")
+	if p := extract(hook, "/hook", nil); p == nil || len(p.Offers) != 3 {
+		t.Errorf("real variants lost: %+v", p)
+	}
+}
+
+func TestIgnoredWords(t *testing.T) {
+	l := newLexicon("nintendo", "switch")
+	l.add(&Product{Host: "a", Name: "Hades - Nintendo Switch"})
+	l.add(&Product{Host: "a", Name: "Mario Kart 8 - Nintendo Switch"})
+	if s := l.score("b", "/products/zelda-nintendo-switch"); s != 0 {
+		t.Errorf("platform alone scored %v", s)
+	}
+	if s := l.score("b", "/products/hades-nintendo-switch"); s < similar {
+		t.Errorf("hades scored %v", s)
+	}
+}

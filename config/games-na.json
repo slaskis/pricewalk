@@ -8,7 +8,7 @@
     {"host": "pnpgamesonline.com", "country": "CA"}
   ],
   "target_shops": 12,
-  "per_shop_category": 12,
+  "per_shop_category": 25,
   "explore_pages": 100,
   "delay_seconds": 10,
   "min_products": 5,
@@ -16,6 +16,7 @@
   "small_model": "claude-haiku-5-5",
   "search_models": ["claude-haiku-5-5", "claude-opus-5-6"],
   "exclude": "\\b(gift ?cards?|e-?shop|download|digital (code|edition|copy)|dlc|season pass|nintendo 64|n64|s?nes|super nintendo|famicom|game ?cube|wii( u)?|(3|2)?ds(i| lite)?|game ?boy|gba|ps ?[123]|playstation ?[123]|psp|ps ?vita|xbox 360|original xbox|sega|genesis|dreamcast|atari|funko|plush|amiibo|figures?|t-?shirts?|hoodies?|mugs?|posters?|trading cards?|booster|board games?|strategy guide)\\b",
+  "ignore": ["nintendo", "switch", "nsw", "ns2", "playstation", "ps4", "ps5", "sony", "xbox", "xsx", "one", "series", "microsoft", "edition", "standard", "game", "games", "video", "key", "card", "collections", "product", "brand", "new", "used"],
   "traits": {
     "ps4": "\\b(ps ?4|playstation ?4)\\b",
     "ps5": "\\b(ps ?5|playstation ?5)\\b",

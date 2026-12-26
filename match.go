@@ -21,9 +21,10 @@ const similar = 0.65 // share of a name's rare words that must be found
 // Lexicon scores how much a name or link looks like a product some other shop
 // sells. Rare words count for more, so "Legalis" beats "reel".
 type Lexicon struct {
-	df    map[string]int
-	index map[string][]int
-	items []lexItem
+	ignore map[string]bool
+	df     map[string]int
+	index  map[string][]int
+	items  []lexItem
 }
 
 type lexItem struct {
@@ -31,7 +32,17 @@ type lexItem struct {
 	words []string
 }
 
-func newLexicon() *Lexicon { return &Lexicon{df: map[string]int{}, index: map[string][]int{}} }
+func newLexicon(ignore ...string) *Lexicon {
+	l := &Lexicon{ignore: map[string]bool{}, df: map[string]int{}, index: map[string][]int{}}
+	for _, w := range ignore {
+		l.ignore[w] = true
+	}
+	return l
+}
+
+func (l *Lexicon) words(s string) []string {
+	return slices.DeleteFunc(words(s), func(w string) bool { return l.ignore[w] })
+}
 
 func words(s string) []string {
 	f := strings.FieldsFunc(strings.ToLower(s), func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) })
@@ -43,7 +54,10 @@ func words(s string) []string {
 }
 
 func (l *Lexicon) add(p *Product) {
-	ws := words(p.Brand + " " + p.Name)
+	ws := l.words(p.Name)
+	if len(l.ignore) == 0 {
+		ws = l.words(p.Brand + " " + p.Name)
+	}
 	for _, w := range ws {
 		l.df[w]++
 		l.index[w] = append(l.index[w], len(l.items))
@@ -57,7 +71,7 @@ func (l *Lexicon) weight(w string) float64 {
 
 // score is the best match of s against products from other hosts, 0 to 1.
 func (l *Lexicon) score(host, s string) float64 {
-	return l.best(host, words(s), func(*Product, float64) {})
+	return l.best(host, l.words(s), func(*Product, float64) {})
 }
 
 func (l *Lexicon) best(host string, ws []string, each func(*Product, float64)) float64 {
@@ -201,7 +215,7 @@ func (a *App) matchProducts(ctx context.Context) {
 			}
 		}
 	}
-	lex := newLexicon()
+	lex := newLexicon(a.cfg.Ignore...)
 	for _, p := range a.st.Products {
 		if p.Retired == "" && p.Category != excluded {
 			lex.add(p)

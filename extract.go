@@ -311,10 +311,37 @@ func fromMicrodata(body string) *Page {
 			p.Offers = append(p.Offers, o)
 		}
 	}
-	if p.Name == "" || len(p.Offers) == 0 {
+	if p.Name == "" || len(p.Offers) == 0 || isListing(p, body) {
 		return nil
 	}
 	return p
+}
+
+var productRe = regexp.MustCompile(`(?i)itemtype\s*=\s*["']https?://schema\.org/Product["']`)
+
+// isListing spots category pages: several products, whose names have little to
+// do with the heading.
+func isListing(p *Page, body string) bool {
+	if len(p.Offers) < 2 || len(productRe.FindAllStringIndex(body, 3)) < 2 {
+		return false
+	}
+	title := map[string]bool{}
+	for _, w := range words(p.Name) {
+		title[w] = true
+	}
+	odd := 0
+	for _, o := range p.Offers {
+		ws, hit := words(o.Label), 0
+		for _, w := range ws {
+			if title[w] {
+				hit++
+			}
+		}
+		if len(ws) >= 2 && hit*2 < len(title) {
+			odd++
+		}
+	}
+	return odd*2 > len(p.Offers)
 }
 
 // props collects the first value of each itemprop in a piece of HTML.
