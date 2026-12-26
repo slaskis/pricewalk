@@ -5,7 +5,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "beatgoeson.com",
@@ -21,13 +21,57 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "dry_runs": 1,
+  "dry_runs": 2,
   "learned": "2026-12-26"
  },
  {
   "host": "www.gamestop.com",
   "country": "US",
   "currency": "USD",
+  "status": "active",
+  "added": "2026-12-26"
+ },
+ {
+  "host": "www.jnlgame.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-26"
+ },
+ {
+  "host": "www.videogamesplus.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "query": "country=CA"
+ },
+ {
+  "host": "pnpgamesonline.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26"
+ },
+ {
+  "host": "www.bestbuy.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.bestbuy.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26"
+ },
+ {
+  "host": "www.canadacomputers.com",
+  "country": "CA",
+  "currency": "CAD",
   "status": "active",
   "added": "2026-12-26"
  }
