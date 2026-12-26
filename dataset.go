@@ -37,25 +37,25 @@ var (
 		{"variant", "string", "Size, colour or model, as the shop writes it"},
 		{"gtin", "string", "Barcode as 14 digits, where published"},
 		{"mpn", "string", "Maker's code, where published"},
-		{"category", "string", "Pricewalk category"},
+		{"category", "string", "Our own category"},
 		{"coicop", "string", "COICOP 2018 sub-class"},
 		{"condition", "string", "new, used, refurbished or open box. new also means not stated"},
-		{"added", "date", "When Pricewalk began to follow it"},
+		{"added", "date", "When we began to follow it"},
 		{"active", "boolean", "false once it has disappeared from the shop"},
 	}
 	priceCols = []column{
 		{"offer_id", "string", ""},
 		{"date", "date", "UTC"},
-		{"price", "number", "In the offer's currency, as listed, before shipping"},
-		{"pack_size", "number", "Items or length in the pack, if the name says so"},
-		{"pack_unit", "string", "pc, yd or m"},
+		{"price", "number", "In the offer's currency, as listed, before shipping. Prices in Europe include VAT, prices in the US and Canada exclude tax"},
+		{"pack_size", "number", "Items, length or weight in the pack, if the name says so"},
+		{"pack_unit", "string", "pc, yd, m, kg or l"},
 		{"in_stock", "boolean", ""},
 		{"source", "string", "live, or commoncrawl for old copies of the page"},
 	}
 	indexCols = []column{
 		{"date", "date", "UTC"},
 		{"country", "string", "ISO 3166-1 alpha-2, or ALL"},
-		{"category", "string", "Pricewalk category, or ALL"},
+		{"category", "string", "Our own category, or ALL"},
 		{"coicop", "string", "COICOP 2018 sub-class"},
 		{"index", "number", "100 on the first date of the series"},
 		{"products", "integer", "Products behind the value"},
@@ -157,7 +157,7 @@ func writeDataset(dir, market, today string, cfg *Config, st *Store, obs []Obs, 
 		return map[string]any{"name": name, "path": name + ".csv", "profile": "tabular-data-resource", "schema": map[string]any{"fields": fs}}
 	}
 	pkg, err := json.MarshalIndent(map[string]any{
-		"name": "pricewalk-" + market, "title": "Pricewalk: " + cfg.Topic, "version": today, "created": today + "T00:00:00Z",
+		"name": slug + "-" + market, "title": title + ": " + cfg.title(), "description": "Prices of " + cfg.Topic + ". Shops there show prices " + cfg.Tax + ".", "version": today, "created": today + "T00:00:00Z",
 		"homepage":  "https://github.com/slaskis/pricewalk",
 		"licenses":  []any{map[string]string{"name": "CC0-1.0", "path": "https://creativecommons.org/publicdomain/zero/1.0/"}},
 		"resources": []any{resource("offers", offerCols), resource("prices", priceCols), resource("index", indexCols)},
@@ -190,5 +190,5 @@ func writeDataset(dir, market, today string, cfg *Config, st *Store, obs []Obs, 
 	if err := writeFile(filepath.Join(dir, "index.csv"), toCSV(index)); err != nil {
 		return err
 	}
-	return writeFile(filepath.Join(dir, "pricewalk-"+market+".zip"), z.Bytes())
+	return writeFile(filepath.Join(dir, slug+"-"+market+".zip"), z.Bytes())
 }

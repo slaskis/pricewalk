@@ -8,7 +8,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"log"
 	"net/url"
 	"slices"
 	"strconv"
@@ -67,7 +66,7 @@ func (a *App) backfill(ctx context.Context, delay time.Duration) error {
 				return ctx.Err()
 			}
 			if err != nil { // skip this shop for today and try the others
-				log.Printf("history %s: %v", key, err)
+				a.logf("history %s: %v", key, err)
 				if failed++; failed >= 5 {
 					return fmt.Errorf("common crawl keeps failing")
 				}
@@ -75,7 +74,7 @@ func (a *App) backfill(ctx context.Context, delay time.Duration) error {
 			}
 			failed = 0
 			a.st.Backfill[key] = true
-			log.Printf("history %s: %d of %d products had a price (shop has %d copies there)", key, n, len(todo[s]), copies)
+			a.logf("history %s: %d of %d products had a price (shop has %d copies there)", key, n, len(todo[s]), copies)
 		}
 	}
 	return nil
@@ -111,7 +110,7 @@ func (a *App) backfillShop(ctx context.Context, crawl string, s *Shop, want map[
 			return n, copies, ctx.Err()
 		}
 		if err != nil {
-			log.Printf("history %s: %v", c.URL, err)
+			a.logf("history %s: %v", c.URL, err)
 			continue
 		}
 		t := c.Timestamp

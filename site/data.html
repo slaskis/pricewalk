@@ -23,12 +23,12 @@
 <script type="module">
 const el = (t, props = {}, ...kids) => { const e = Object.assign(document.createElement(t), props); e.append(...kids); return e };
 const get = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw Error(u + ' ' + r.status); return r.json() };
-const n = v => v.toLocaleString('en'), cap = s => s[0].toUpperCase() + s.slice(1);
+const n = v => v.toLocaleString('en');
 try {
-  const markets = await get('markets.json'), all = await Promise.all(markets.map(m => get(m + '/index.json')));
-  document.querySelector('#list').replaceChildren(...markets.map((m, i) => el('section', { className: 'market' },
-    el('h2', {}, cap(m.replace(/-na$/, ', North America').replace(/-/g, ' '))),
-    el('p', { className: 'soft' }, `${n(all[i].products)} products from ${n(all[i].shops)} shops, ${n(all[i].prices)} prices. COICOP ${all[i].coicop}. Updated ${all[i].updated}.`),
+  const markets = await get('markets.json'), all = await Promise.all(markets.map(m => get(m.id + '/index.json')));
+  document.querySelector('#list').replaceChildren(...markets.map(({ id: m, name }, i) => el('section', { className: 'market' },
+    el('h2', {}, name),
+    el('p', { className: 'soft' }, `${n(all[i].products)} products from ${n(all[i].shops)} shops, ${n(all[i].prices)} prices. COICOP ${all[i].coicop}. Prices ${all[i].tax}. Updated ${all[i].updated}.`),
     el('p', {}, el('a', { href: `${m}/pricewalk-${m}.zip`, download: '' }, 'Everything as CSV (zip)'), ' · ', el('a', { href: `${m}/index.csv`, download: `pricewalk-${m}-index.csv` }, 'Index only (CSV)'), ' · ', el('a', { href: `${m}/search.db`, download: `pricewalk-${m}.db` }, 'SQLite database')))));
 } catch (e) { document.querySelector('#list').textContent = 'The downloads could not be listed. Reload the page.'; console.error(e) }
 </script>

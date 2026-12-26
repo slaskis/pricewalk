@@ -26,11 +26,12 @@ type Fetcher struct {
 	mu     sync.Mutex
 	next   map[string]time.Time
 	robots map[string]*Robots
+	closed map[string]bool // hosts that turned us away in this run
 }
 
 func newFetcher(agent string, delay time.Duration, rt http.RoundTripper) *Fetcher {
 	return &Fetcher{
-		agent: agent, delay: delay, next: map[string]time.Time{}, robots: map[string]*Robots{},
+		agent: agent, delay: delay, next: map[string]time.Time{}, robots: map[string]*Robots{}, closed: map[string]bool{},
 		client: &http.Client{Transport: rt, Timeout: 40 * time.Second, CheckRedirect: func(r *http.Request, via []*http.Request) error {
 			if len(via) > 5 || bareHost(r.URL.Host) != bareHost(via[0].URL.Host) {
 				return errors.New("redirected off site")
@@ -122,6 +123,33 @@ func (f *Fetcher) robotsFor(ctx context.Context, host string) (*Robots, error) {
 
 // page fetches one shop page, politely.
 func (f *Fetcher) page(ctx context.Context, s *Shop, path string) (string, string, error) {
+	f.mu.Lock()
+	closed := f.closed[s.Host]
+	f.mu.Unlock()
+	if closed { // another market asked already
+		return "", "", errRefused
+	}
+	body, final, err := f.visit(ctx, s, path)
+	if errors.Is(err, errRefused) {
+		f.mu.Lock()
+		f.closed[s.Host] = true
+		f.mu.Unlock()
+	}
+	return body, final, err
+}
+
+// language asks for what a local shopper would read.
+func language(country string) string {
+	switch country {
+	case "SE":
+		return "sv-SE,sv;q=0.9,en;q=0.5"
+	case "DE":
+		return "de-DE,de;q=0.9,en;q=0.5"
+	}
+	return "en-" + country + ",en;q=0.8"
+}
+
+func (f *Fetcher) visit(ctx context.Context, s *Shop, path string) (string, string, error) {
 	rb, err := f.robotsFor(ctx, s.Host)
 	if err != nil {
 		return "", "", err
@@ -139,7 +167,7 @@ func (f *Fetcher) page(ctx context.Context, s *Shop, path string) (string, strin
 		}
 	}
 	code, final, b, err := f.get(ctx, u, map[string]string{
-		"Accept": "text/html", "Accept-Language": "en-" + s.Country + ",en;q=0.8"}, 6<<20)
+		"Accept": "text/html", "Accept-Language": language(s.Country)}, 6<<20)
 	if err != nil {
 		return "", "", err
 	}

@@ -4,9 +4,7 @@ import (
 	"cmp"
 	"context"
 	"errors"
-	"log"
 	"math/rand/v2"
-	"slices"
 	"strings"
 	"sync"
 )
@@ -69,26 +67,30 @@ func (a *App) crawlShop(ctx context.Context, s *Shop) {
 		if s.Refusals >= 3 {
 			s.Status = "refused"
 		}
-		log.Printf("%s: %v, leaving it alone (%d in a row)", s.Host, err, s.Refusals)
+		a.logf("%s: %v, leaving it alone (%d in a row)", s.Host, err, s.Refusals)
 		return true
 	}
 
-	// 1. Revisit the products we already follow, longest unseen first.
-	slices.SortStableFunc(panel, func(x, y *Product) int { return cmp.Compare(x.Seen, y.Seen) })
+	// 1. Revisit the products we already follow, unless an earlier run today did.
+	// The order changes daily, so a time limit doesn't always cut the same ones.
+	a.rng(s.Host+"/panel").Shuffle(len(panel), func(i, j int) { panel[i], panel[j] = panel[j], panel[i] })
 	seen, broken := 0, []sample{}
-	for _, p := range panel {
-		if p.Seen == a.today {
-			continue
-		}
+	todo := panel
+	if s.Read == a.today {
+		todo = nil
+	}
+	done := true
+	for _, p := range todo {
 		body, _, err := a.page(ctx, s, p.Path)
 		if ctx.Err() != nil || refused(err) {
+			done = false
 			break
 		}
 		switch {
 		case errors.Is(err, errGone), errors.Is(err, errRobots):
 			a.miss(p)
 		case err != nil: // network trouble says nothing about the product
-			log.Printf("%s%s: %v", s.Host, p.Path, err)
+			a.logf("%s%s: %v", s.Host, p.Path, err)
 		case a.record(p, extract(body, p.Path, s.Rule), a.today, "") > 0:
 			seen++
 		default:
@@ -96,8 +98,11 @@ func (a *App) crawlShop(ctx context.Context, s *Shop) {
 			broken = append(broken, sample{path: p.Path, body: body})
 		}
 	}
-	if s.Status != "active" || s.Refusals > 0 && seen == 0 && len(panel) > 0 {
+	if s.Status != "active" || s.Refusals > 0 && seen == 0 && len(todo) > 0 {
 		return
+	}
+	if done {
+		s.Read = a.today
 	}
 	// 2. If a redesign broke extraction, have a model write a new rule once.
 	if len(broken) >= 3 && len(broken) > len(panel)/2 && a.learn(ctx, s, broken) {
@@ -111,7 +116,7 @@ func (a *App) crawlShop(ctx context.Context, s *Shop) {
 		return
 	}
 	if w.err != nil {
-		log.Printf("%s: %v", s.Host, w.err)
+		a.logf("%s: %v", s.Host, w.err)
 		if w.loaded+seen == 0 && len(panel) == 0 && ctx.Err() == nil {
 			refused(errRefused) // a dead address goes the same way as a closed door
 		}
@@ -123,8 +128,8 @@ func (a *App) crawlShop(ctx context.Context, s *Shop) {
 			}
 		}
 	}
-	log.Printf("%s: %d of %d products read, %d pages walked, %d products added (%d known elsewhere)",
-		s.Host, seen, len(panel), w.loaded, w.added, w.matched)
+	a.logf("%s: %d of %d products read, %d pages walked, %d products added (%d known elsewhere)",
+		s.Host, seen, len(todo), w.loaded, w.added, w.matched)
 	if w.loaded+seen == 0 {
 		return // learned nothing about the shop today
 	}
@@ -141,7 +146,7 @@ func (a *App) crawlShop(ctx context.Context, s *Shop) {
 		}
 	}
 	if best != "" {
-		log.Printf("%s: the store seems to be at %s", s.Host, best)
+		a.logf("%s: the store seems to be at %s", s.Host, best)
 		s.Host = best
 		return
 	}
@@ -220,12 +225,12 @@ func (a *App) record(p *Product, pg *Page, date, src string) int {
 			v.Cond = o.Cond
 			v.GTIN, v.MPN = cmp.Or(o.GTIN, v.GTIN), cmp.Or(o.MPN, v.MPN)
 		}
-		q, u := packSize(pg.Name, o.Label)
+		q, u := packSize(pg.Name, o.Label, a.cfg.Contents)
 		a.st.observe(Obs{Date: date, ID: p.VID(*v), Price: o.Price, Currency: p.Currency, Qty: q, Unit: u, Out: o.Out, Src: src})
 		n++
 	}
 	if src == "" && n > 0 {
-		p.Misses, p.Seen = 0, a.today
+		p.Misses = 0
 		for i := range p.Variants {
 			p.Variants[i].Gone = !here[p.Variants[i].Key]
 		}
@@ -243,7 +248,7 @@ func (a *App) consider(s *Shop, b sample) bool {
 	if pg == nil || pg.Offers[0].Currency != "" && pg.Offers[0].Currency != s.Currency {
 		return false
 	}
-	if a.cfg.exclude != nil && a.cfg.exclude.MatchString(pg.Name) {
+	if a.cfg.exclude != nil && a.cfg.exclude.MatchString(fold(pg.Name)) {
 		return false
 	}
 	p := &Product{Host: s.Host, Path: b.path, Name: pg.Name, Brand: pg.Brand, Country: s.Country, Currency: s.Currency,
@@ -360,7 +365,7 @@ func (a *App) explore(ctx context.Context, s *Shop, panel []*Product) (w walk) {
 			if l.match {
 				w.matched++
 			}
-		} else if path != "/" && strings.Contains(body, "$") && len(w.samples) < 12 && extract(body, path, s.Rule) == nil {
+		} else if path != "/" && moneyRe.MatchString(body) && len(w.samples) < 12 && extract(body, path, s.Rule) == nil {
 			w.samples = append(w.samples, b)
 		}
 		storefronts(body, s.Host, w.stores)

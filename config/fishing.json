@@ -1,0 +1,20 @@
+{
+  "name": "Fishing gear",
+  "topic": "fishing gear and tackle",
+  "coicop": "09.2.2.1",
+  "regions": {
+    "na": {"name": "North America", "countries": {"US": "USD", "CA": "CAD"}, "tax": "before tax", "target_shops": 12, "seeds": [{"host": "www.fishusa.com", "country": "US"}, {"host": "www.tackledirect.com", "country": "US"}, {"host": "fishingworld.ca", "country": "CA"}, {"host": "anglingsports.ca", "country": "CA"}, {"host": "www.fishingtacklestore.ca", "country": "CA"}]},
+    "eu": {"name": "Europe", "countries": {"SE": "SEK", "DE": "EUR", "GB": "GBP"}, "tax": "including VAT", "target_shops": 15}
+  },
+  "per_shop_category": 8,
+  "categories": [
+    {"name": "Combos", "weight": 1, "match": "\\b(combos?|rod (and|&) reel|(angel|ruten|spinn|haspel)-?(sets?|combos?|kombos?)|spo ?(och|&) ?rulle)\\b"},
+    {"name": "Accessories", "weight": 1, "match": "\\b(tackle (box|bag|tray)(es|s)?|rod (holder|rack|case|sleeve|sock)s?|reel (cover|case|oil|grease)s?|line (cutter|spooler)s?|pliers|(landing )?nets?|scales?|gaffs?|storage|accessor(y|ies)|tools?|(landing|keep) ?nets?|\\w*kescher|\\w*zangen?|\\w*hallare|\\w*halter|(betes|fiske)\\w*(box|lada|vaska|ask)|\\w*(angel|koder)(tasche|box|koffer)|havar|zubehor|tillbehor)\\b"},
+    {"name": "Electronics", "weight": 1, "match": "\\b(fish ?finders?|chartplotters?|transducers?|sonars?|electronics|trolling motors?|gps|ekolod|echolot\\w*|fischfinder|plotter|elmotor(er)?|elektromotor(en)?|bissanzeiger)\\b"},
+    {"name": "Line", "weight": 1, "match": "\\b(braid(ed)?|fluorocarbon|monofilament|mono|copolymer|fishing lines?|line|leaders?|tippets?|backing|\\w*schnur|geflochtene|(flat|fiske|nylon|fluorocarbon|spinn|flug)?lin(a|or)|flatlina|nylonlina|vorfach\\w*|tafs(ar|material)?|forfang)\\b"},
+    {"name": "Reels", "weight": 1.5, "match": "\\b(reels?|\\w*rollen?|\\w*rull(e|ar))\\b"},
+    {"name": "Rods", "weight": 1.5, "match": "\\b(rods?|\\w*ruten?|\\w*spon?)\\b"},
+    {"name": "Terminal tackle", "weight": 1, "match": "\\b(hooks?|swivels?|sinkers?|weights?|snaps?|jig ?heads?|bobbers?|floats|terminal|\\w*haken|\\w*krok(ar)?|\\w*wirbel|\\w*lekande|(angel|birnen)?blei|sanken|\\w*posen?|floten?|jigg?(kopf|kopfe|skallar|skalle))\\b"},
+    {"name": "Lures", "weight": 1.5, "match": "\\b(lures?|baits?|crank ?baits?|jerk ?baits?|swim ?baits?|spinner ?baits?|spinners?|spoons?|jigs?|worms?|craws?|grubs?|minnows?|poppers?|frogs?|flies|plugs?|topwater|senkos?|tubes?|\\w*koder|gummifische?|wobblers?|blinker|\\w*beten?|jiggar|(sked|fiske|spinn)drag|spinnare|\\w*flugor|\\w*fliegen)\\b"}
+  ]
+}

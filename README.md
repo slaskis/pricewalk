@@ -2,7 +2,7 @@
 
 A price index built by wandering web shops. One Go binary, no dependencies, no server, no database. A daily GitHub Actions run does the work, and git keeps the history.
 
-The first market is fishing gear in the US and Canada.
+It follows fishing gear, video games, pet supplies and small appliances, in North America (US, Canada) and Europe (Sweden, Germany, UK).
 
 ## Start it
 
@@ -15,8 +15,8 @@ To see what the extractor makes of a page: `go run . -check https://shop.example
 
 ## How it works
 
-1. **Find shops.** Five seeds are in the config. Once a week, until there are `target_shops`, a model searches the web for more. A shop that turns out to have no readable products is dropped.
-2. **Wander.** In each shop the crawler follows random links, favouring ones that mention a category, and keeps up to 8 products per category. Links that look like products another shop sells jump the queue and get extra room, since a purely random walk gives shops almost nothing in common.
+1. **Find shops.** Some topics have seeds in the config. Once a week, for each country that has fewer than its share of `target_shops`, a model searches the web for more. A shop that turns out to have no readable products is dropped.
+2. **Wander.** In each shop the crawler follows random links, favouring ones that mention a category, and keeps a limited number of products per category (8 to 25). Links that look like products another shop sells jump the queue and get extra room, since a purely random walk gives shops almost nothing in common.
 3. **Read prices.** Every variant on a page is recorded, not just one. Sources in order: JSON-LD, microdata, Shopify's own variant list, meta tags. If a shop has none, or a redesign breaks things, a small model writes one regular expression, which must work on at least two pages before it is kept.
 4. **Look back.** The same extractor reads old copies of the same pages from Common Crawl, up to 36 snapshots. This is spread over several runs.
 5. **Match.** The same variant in different shops is joined by barcode, then by brand and part number. For pages that look alike but share no codes, a model is asked once, and its answer is stored in `matches.json`. It can't join two variants whose barcodes differ.
@@ -43,16 +43,23 @@ What it can't tell you:
 
 ## Being a good guest
 
+All markets run in one process with one timer per shop, so a shop in several markets still gets one visitor. If it turns one market away, the others leave too.
+
 Shops that price by visitor location are asked for their home country, since GitHub's machines are in the US.
 
 It follows robots.txt, names itself and links to the repo, and waits at least 10 seconds between pages. A shop that turns it away is left alone for the day, and for good after three days in a row. To drop a shop, set its `status` to `refused` in `data/<market>/shops.json`. Check the terms of the shops you follow.
 
 ## Add a market
 
-Copy `config/fishing-na.json` to, say, `config/coffee-eu.json`, and change the topic, countries, seeds and categories. With a model, `seeds` can be empty. Markets run side by side in their own jobs.
+A market is a topic in a region. Copy `config/pets.json` to, say, `config/coffee.json`, and change the name, topic, COICOP code and categories. With a model, no seeds are needed. Its markets are then `coffee-na` and `coffee-eu`. To run just one: `go run . -only coffee-eu`.
 
-Optional config for markets that need it:
+Patterns are matched without accents, so write `hundbadd` for `hundbädd`. In German and Swedish, product words are often glued together: `\\w*rolle` catches `Spinnrolle`.
 
+For a new country, add it to a region with its currency, and to `countryNames` and `language` in the code. Its words for cart, account, used and pack belong in `extract.go`.
+
+Optional config for topics that need it:
+
+- `contents`: true for goods sold by weight or volume, so that "12 kg" counts as a pack size.
 - `exclude`: a pattern for product names to leave out.
 - `ignore`: words, such as platform names, that say nothing about which product it is.
 - `traits`: named patterns, such as platforms and editions. Two variants only match by a model's say-so when they agree on every trait. A shared barcode still wins, unless the price is more than 25% apart as well. The same goes for pack sizes, since some shops reuse a single item's barcode for a multipack.
@@ -61,7 +68,7 @@ Used, refurbished and open-box offers are recognised from the option, name, addr
 
 ## Files
 
-    config/<market>.json          what to follow
+    config/<topic>.json           what to follow, and in which regions
     data/<market>/shops.json      shops and any learned rules
     data/<market>/products.jsonl  the panel
     data/<market>/prices/         one line per price change (or 30 quiet days), one file per month

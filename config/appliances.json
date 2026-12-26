@@ -1,0 +1,17 @@
+{
+  "name": "Small appliances",
+  "topic": "small household appliances: coffee machines, kettles, toasters, blenders, mixers, air fryers, irons, fans and vacuum cleaners (the appliances themselves, not spare parts, filters or coffee)",
+  "coicop": "05.3",
+  "regions": {
+    "na": {"name": "North America", "countries": {"US": "USD", "CA": "CAD"}, "tax": "before tax", "target_shops": 12},
+    "eu": {"name": "Europe", "countries": {"SE": "SEK", "DE": "EUR", "GB": "GBP"}, "tax": "including VAT", "target_shops": 15}
+  },
+  "per_shop_category": 12,
+  "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|replacement|spare parts?|ersatz\\w*|reservdel\\w*|dammsugarpas\\w*|staubsaugerbeutel|vacuum bags?|filters|filter (kit|set|pack)|capsules?|kapslar|kaffeekapseln|coffee (beans?|pods?)|kaffeebohnen|kaffebonor|descal\\w*|entkalk\\w*|avkalk\\w*|washing machines?|waschmaschinen?|tvattmaskin\\w*|dishwashers?|geschirrspuler|diskmaskin\\w*|refrigerators?|fridges?|freezers?|kuhlschrank\\w*|kylskap\\w*|dryers?|trockner|microwaves?|mikrowellen?|mikrovags\\w*|shavers?|toothbrush\\w*|ceiling fans?)\\b",
+  "categories": [
+    {"name": "Vacuum cleaners", "coicop": "05.3.1.4", "weight": 2, "match": "\\b(vacuums?|vacs?|hoovers?|carpet (cleaner|washer)s?|steam (cleaner|mop)s?|floor (cleaner|washer)s?|\\w*dammsugare?|\\w*staubsauger|saugroboter|wischsauger|dampfreiniger|angtvatt)\\b"},
+    {"name": "Coffee and tea", "coicop": "05.3.2.2", "weight": 1.5, "match": "\\b(coffee ?(makers?|machines?|grinders?|brewers?)|espresso ?(makers?|machines?)?|nespresso|kettles?|juicers?|milk frothers?|sparkling water|soda ?(makers?|stream)|kaffe\\w*(bryggare|maskin|maskiner|kvarn)|espressomaskin\\w*|vattenkokare|juicepress|\\w*kaffee(maschine|vollautomat|muhle)n?|kaffeevollautomat\\w*|filterkaffeemaschinen?|espressomaschinen?|siebtrager\\w*|wasserkocher|entsafter|milchaufschaumer|mjolkskummare)\\b"},
+    {"name": "Food preparation", "coicop": "05.3.2.1", "weight": 2, "match": "\\b(toasters?|blenders?|mixers?|food processors?|air ?fryers?|deep fryers?|slow cookers?|rice cookers?|multi ?cookers?|pressure cookers?|waffle (makers?|irons?)|grills?|griddles?|bread makers?|ice cream makers?|choppers?|slicers?|sandwich (makers?|press)|brodrost\\w*|\\w*mixer|\\w*visp\\w*|matberedare|koksassistent\\w*|kokassistent\\w*|fritos\\w*|airfryer|riskokare|vaffeljarn|bakmaskin\\w*|kuchenmaschinen?|\\w*fritteusen?|reiskocher|waffeleisen|kontaktgrill|zerkleinerer|brotbackautomat\\w*)\\b"},
+    {"name": "Irons and fans", "coicop": "05.3.2.9", "weight": 1, "match": "\\b(steam irons?|irons?|garment steamers?|steam generators?|fans?|strykjarn|angstation|\\w*steamer|\\w*bugel(eisen|station)\\w*|dampfglatter|\\w*flakt(ar)?|\\w*ventilator(en)?)\\b"}
+  ]
+}

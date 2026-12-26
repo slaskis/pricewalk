@@ -21,6 +21,14 @@ import (
 	"time"
 )
 
+func loadMarket(id string) (*Config, error) {
+	all, err := loadMarkets("config", id)
+	if err != nil {
+		return nil, err
+	}
+	return all[0], nil
+}
+
 func TestParsePrice(t *testing.T) {
 	for in, want := range map[string]float64{
 		"1299.00": 1299, "1,299.00": 1299, "1.299,00": 1299, "$12": 12, "1 299,50": 1299.5,
@@ -37,7 +45,7 @@ func TestPackSize(t *testing.T) {
 		"Senko 5in 10 Pack": "10pc", "Senko 5in 8pk": "8pc", "PowerPro Braid 20lb 150 yds": "150yd",
 		"Ned Rig 1/4 oz": "0", "GCX Rod 9ft 2pc": "0", "Hooks 25 pcs": "25pc", "Laguna Rod 3 Pack": "3pc", "Worm 10pk (2 pack)": "0", "Medium rod 7'": "0",
 	} {
-		q, u := packSize(in, "")
+		q, u := packSize(in, "", false)
 		if got := fmt.Sprint(q) + u; got != want {
 			t.Errorf("%q: got %s want %s", in, got, want)
 		}
@@ -81,7 +89,7 @@ func TestExtract(t *testing.T) {
 }
 
 func indexFixture() (*Config, []*Product) {
-	cfg := &Config{Countries: map[string]string{"US": "USD"}, MinProducts: 2,
+	cfg := &Config{Region: Region{Countries: map[string]string{"US": "USD"}}, MinProducts: 2,
 		Categories: []Category{{Name: "Rods", Weight: 1}, {Name: "Reels", Weight: 1}}}
 	return cfg, []*Product{
 		{Host: "s", Path: "/a", Category: "Rods", Country: "US", Variants: []Variant{{}}}, {Host: "s", Path: "/b", Category: "Rods", Country: "US", Variants: []Variant{{}}},
@@ -251,7 +259,7 @@ func newFakeWeb(t *testing.T) *fakeWeb {
 }
 
 func TestEndToEnd(t *testing.T) {
-	cfg, err := loadConfig("config/fishing-na.json")
+	cfg, err := loadMarket("fishing-na")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -452,7 +460,7 @@ var meta = {"product":{"vendor":"Ugly","variants":[{"id":11,"price":5999,"name":
 	if p.Offers[1].GTIN != "" {
 		t.Error("bad barcode kept")
 	}
-	if q, u := packSize("Ice Combo", "28M"); q != 0 {
+	if q, u := packSize("Ice Combo", "28M", false); q != 0 {
 		t.Errorf("28M is a rod power, got %v %s", q, u)
 	}
 }
@@ -475,7 +483,7 @@ func TestCondition(t *testing.T) {
 }
 
 func TestGamesMatching(t *testing.T) {
-	cfg, err := loadConfig("config/games-na.json")
+	cfg, err := loadMarket("games-na")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -556,7 +564,7 @@ func TestIgnoredWords(t *testing.T) {
 }
 
 func TestDoubtfulBarcode(t *testing.T) {
-	cfg, err := loadConfig("config/games-na.json")
+	cfg, err := loadMarket("games-na")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -608,7 +616,7 @@ select gap, shops from item; select count(*), sum(old) from price; select topic 
 }
 
 func TestDataset(t *testing.T) {
-	cfg, err := loadConfig("config/fishing-na.json")
+	cfg, err := loadMarket("fishing-na")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -644,5 +652,119 @@ func TestDataset(t *testing.T) {
 	}
 	if i := got["index.csv"]; len(i) != 2 || i[1][2] != "ALL" || i[1][3] != "09.2.2.1" {
 		t.Errorf("index: %q", i)
+	}
+}
+
+func TestEurope(t *testing.T) {
+	for in, want := range map[string]float64{"1.299": 1299, "149.000": 149, "0.995": 0.995, "1 299:-": 1299, "1.299,- €": 1299, "1\u202f299,00 kr": 1299, "£1,299.00": 1299, "19,99 €": 19.99} {
+		if got := parsePrice(in); got != want {
+			t.Errorf("%q: got %v want %v", in, got, want)
+		}
+	}
+	rule := &Rule{PriceRe: `<b>([^<]+)</b>`, URLRe: `^/p/`}
+	if p := extract(`<h1>Rulle</h1><b>1.290 kr</b>`, "/p/1", rule); p == nil || p.Offers[0].Price != 1290 {
+		t.Errorf("a price for people: %+v", p)
+	}
+	for in, want := range map[string]string{"Hundfoder 12 kg": "12kg", "Futter 12x400g": "4.8kg", "Kibble 13.6 kg (30 lb)": "13.6kg", "Kibble 30-lb bag": "13.6078kg", "Spot-on for dogs 10-20 kg, 3 pack": "0",
+		"Shampoo 250ml": "0.25l", "Kauknochen 5 Stück": "5pc", "Tuggben 10-pack": "10pc", "Snacks 12er Pack": "12pc", "Our 21st toy": "0", "Food 2 kg or 4 kg": "0", "Schlauch 1,5 l": "1.5l"} {
+		q, u := packSize(in, "", true)
+		if got := fmt.Sprint(q) + u; got != want {
+			t.Errorf("%q: got %s want %s", in, got, want)
+		}
+	}
+	if q, u := packSize("Flätlina 0,15 mm 300 m", "", false); q != 300 || u != "m" {
+		t.Error(q, u)
+	}
+	for in, want := range map[string]string{"Generalüberholt": "refurbished", "Begagnad": "used", "Gebraucht": "used", "B-Ware": "open box", "Neu": ""} {
+		if got := condition(in, "X", "/x", ""); got != want {
+			t.Errorf("%s: %q", in, got)
+		}
+	}
+	for _, c := range [][3]string{
+		{"fishing-eu", "Shimano Stradic Stationärrolle", "Reels"}, {"fishing-eu", "Abu Garcia Haspelrulle", "Reels"}, {"fishing-eu", "Westin Spinnspö 8'", "Rods"}, {"fishing-eu", "Savage Gear Spinnrute", "Rods"},
+		{"fishing-eu", "Berkley Flätlina", "Line"}, {"fishing-eu", "Daiwa Geflochtene Schnur", "Line"}, {"fishing-eu", "Gummifisch 10cm", "Lures"}, {"fishing-eu", "Rapala Wobbler", "Lures"},
+		{"fishing-eu", "Owner Einzelhaken", "Terminal tackle"}, {"pets-eu", "Hundbädd Grå", "Gear"}, {"pets-eu", "Purina Katzenstreu", "Cat litter"}, {"pets-eu", "Hundfoder Lax", "Dog food"}, {"pets-eu", "Katzenfutter Huhn", "Cat food"},
+		{"pets-eu", "Hundgodis Kyckling", "Treats"}, {"pets-na", "Dog Collar Red", "Gear"}, {"appliances-eu", "Bosch Wasserkocher", "Coffee and tea"}, {"appliances-eu", "Moccamaster Kaffebryggare", "Coffee and tea"},
+		{"appliances-eu", "Dyson Skaftdammsugare", "Vacuum cleaners"}, {"appliances-eu", "Philips Bügeleisen", "Irons and fans"}, {"appliances-na", "Ninja Air Fryer", "Food preparation"}, {"appliances-na", "Cuisinart Waffle Iron", "Food preparation"},
+		{"games-eu", "PlayStation 5 Slim Konsole", "Consoles"}, {"games-eu", "Nintendo Switch Handkontroll", "Accessories"},
+	} {
+		cfg, err := loadMarket(c[0])
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := cfg.classify(c[1], ""); got != c[2] {
+			t.Errorf("%s %s: got %s want %s", c[0], c[1], got, c[2])
+		}
+		if cfg.exclude != nil && cfg.exclude.MatchString(fold(c[1])) {
+			t.Errorf("%s: excluded", c[1])
+		}
+	}
+	for path, want := range map[string]bool{"/varukorg": true, "/kundtjanst/": true, "/bag-for-rods": false, "/products/bag": true, "/konto": true, "/kontakt.html": true} {
+		if got := boringRe.MatchString(path); got != want {
+			t.Errorf("%s: boring %v", path, got)
+		}
+	}
+	for _, body := range []string{"199 kr", "199:-", "19,99 €", "£5", "$5", "19 EUR"} {
+		if !moneyRe.MatchString(body) {
+			t.Error("no price seen in", body)
+		}
+	}
+}
+
+func TestMarkets(t *testing.T) {
+	all, err := loadMarkets("config", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range all {
+		if c.title() == ", " || c.Topic == "" || c.Tax == "" || c.Coicop == "" || c.TargetShops == 0 || len(c.Countries) == 0 {
+			t.Errorf("%s is incomplete: %+v", c.Market, c.Region)
+		}
+		for country := range c.Countries {
+			if countryNames[country] == "" {
+				t.Errorf("%s: no name for %s", c.Market, country)
+			}
+		}
+	}
+}
+
+// Two markets that follow the same shop must not visit it at the same time, and
+// must both leave when it turns one of them away.
+func TestSharedShop(t *testing.T) {
+	cfg, err := loadMarket("fishing-na")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg.Seeds = []Shop{{Host: "ld.com", Country: "US"}, {Host: "closed.com", Country: "US"}}
+	web := newFakeWeb(t)
+	f := newFetcher("test", 0, web)
+	var apps []*App
+	for range 3 {
+		st, err := openStore(t.TempDir(), cfg, "2026-12-01")
+		if err != nil {
+			t.Fatal(err)
+		}
+		apps = append(apps, &App{cfg: cfg, st: st, f: f, today: "2026-12-01", rng: seeded("x")})
+	}
+	for _, a := range apps {
+		together([]*App{a}, time.Minute, (*App).crawl)
+	}
+	if web.calls["closed"] != 2 { // robots.txt and one page
+		t.Errorf("knocked %d times", web.calls["closed"])
+	}
+	for _, a := range apps {
+		if len(a.st.Products) != 6 || a.st.Shops[1].Refusals != 1 {
+			t.Errorf("%d products, %d refusals", len(a.st.Products), a.st.Shops[1].Refusals)
+		}
+	}
+}
+
+func BenchmarkLexicon(b *testing.B) {
+	l := newLexicon()
+	for i := range 16000 {
+		l.add(&Product{Host: fmt.Sprint(i % 20), Name: fmt.Sprintf("Brand%d Model%d Spinning Reel Size %d", i%200, i%5000, i%40)})
+	}
+	for b.Loop() {
+		l.score("x", "/products/brand7-model1207-spinning-reel-size-3")
 	}
 }

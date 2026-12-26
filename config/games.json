@@ -1,0 +1,38 @@
+{
+  "name": "Video games",
+  "topic": "new boxed video games for current consoles, plus consoles and accessories (not retro-only, not download codes)",
+  "coicop": "09.2.1.1",
+  "regions": {
+    "na": {"name": "North America", "countries": {"US": "USD", "CA": "CAD"}, "tax": "before tax", "target_shops": 12, "seeds": [{"host": "www.gamestop.com", "country": "US"}, {"host": "www.jnlgame.com", "country": "US"}, {"host": "www.videogamesplus.ca", "country": "CA"}, {"host": "pnpgamesonline.com", "country": "CA"}]},
+    "eu": {"name": "Europe", "countries": {"SE": "SEK", "DE": "EUR", "GB": "GBP"}, "tax": "including VAT", "target_shops": 15}
+  },
+  "per_shop_category": 25,
+  "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|guthaben\\w*|nedladdning|sammelfigur\\w*|e-?shop|download|digital (code|edition|copy)|dlc|season pass|nintendo 64|n64|s?nes|super nintendo|famicom|game ?cube|wii( u)?|(3|2)?ds(i| lite)?|game ?boy|gba|ps ?[123]|playstation ?[123]|psp|ps ?vita|xbox 360|original xbox|sega|genesis|dreamcast|atari|funko|plush|amiibo|figures?|t-?shirts?|hoodies?|mugs?|posters?|trading cards?|booster|board games?|strategy guide)\\b",
+  "ignore": ["nintendo", "switch", "nsw", "ns2", "playstation", "ps4", "ps5", "sony", "xbox", "xsx", "one", "series", "microsoft", "edition", "standard", "game", "games", "video", "key", "card", "collections", "product", "brand", "new", "used", "pegi", "usk", "spiel", "spiele", "spel", "konsole", "konsol"],
+  "traits": {
+    "ps4": "\\b(ps ?4|playstation ?4)\\b",
+    "ps5": "\\b(ps ?5|playstation ?5)\\b",
+    "xbox-one": "\\bxbox one\\b",
+    "xbox-series": "\\b(xbox )?series (x|s)\\b",
+    "switch": "\\bswitch\\b",
+    "switch-2": "\\bswitch ?2\\b",
+    "pc": "\\b(pc|windows)\\b",
+    "deluxe": "\\bdeluxe\\b",
+    "ultimate": "\\bultimate edition\\b",
+    "gold": "\\bgold edition\\b",
+    "complete": "\\b(complete edition|game of the year|goty)\\b",
+    "collector": "\\bcollector'?s?\\b",
+    "limited": "\\blimited (edition|run)\\b",
+    "launch": "\\b(launch|day one|day 1) edition\\b",
+    "special": "\\b(special|premium|anniversary|definitive|steelbook) edition\\b|\\bsteelbook\\b",
+    "bundle": "\\bbundle\\b",
+    "import": "\\b(import|pal|japan(ese)?|asia(n)?|europe(an)?|region free)\\b"
+  },
+  "categories": [
+    {"name": "Accessories", "weight": 1, "match": "\\b(controllers?|joy-?cons?|gamepads?|dualsense|dualshock|headsets?|docks?|docking|charg(er|ers|ing)|(carry|carrying|travel|protective) case|straps?|facial interface|clip|batter(y|ies)|protection|screen protectors?|memory cards?|microsd|racing wheels?|thumb grips?|cables?|adapters?|stands?|skins?|(hand)?kontroll(er)?|\\w*lade(gerat|station|kabel)|ladd(are|station)|\\w*(tasche|hulle)|fodral|vaska|lenkrad|ratt|schutzfolie|skarmskydd|zubehor|tillbehor)\\b"},
+    {"name": "Consoles", "weight": 1.5, "match": "\\b(consoles?|konsolen?|konsol(er)?|spelkonsol|switch (oled|lite)( model)?$|playstation 5 (pro|slim)|ps5 (pro|slim))\\b"},
+    {"name": "Switch", "weight": 2, "match": "\\bswitch\\b"},
+    {"name": "PlayStation", "weight": 2, "match": "\\b(ps ?[45]|playstation)\\b"},
+    {"name": "Xbox", "weight": 2, "match": "\\bxbox\\b"}
+  ]
+}

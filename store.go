@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -22,12 +23,23 @@ type Category struct {
 	re     *regexp.Regexp
 }
 
+// Region is where a topic is followed. Topic and region together are a market.
+type Region struct {
+	Name        string            `json:"name"`
+	Countries   map[string]string `json:"countries"` // country -> currency
+	Tax         string            `json:"tax"`       // how shops there show prices, such as "including VAT"
+	Seeds       []Shop            `json:"seeds"`
+	TargetShops int               `json:"target_shops"`
+}
+
 type Config struct {
+	Market string `json:"-"` // such as games-eu
+	Region `json:"-"`
+
+	Name            string            `json:"name"`
 	Topic           string            `json:"topic"`
-	Coicop          string            `json:"coicop"`    // COICOP 2018 sub-class
-	Countries       map[string]string `json:"countries"` // country -> currency
-	Seeds           []Shop            `json:"seeds"`
-	TargetShops     int               `json:"target_shops"`
+	Coicop          string            `json:"coicop"` // COICOP 2018 sub-class
+	Regions         map[string]Region `json:"regions"`
 	PerShopCategory int               `json:"per_shop_category"`
 	ExplorePages    int               `json:"explore_pages"`
 	DelaySeconds    float64           `json:"delay_seconds"`
@@ -36,13 +48,16 @@ type Config struct {
 	SmallModel      string            `json:"small_model"`
 	SearchModels    []string          `json:"search_models"`
 	Categories      []Category        `json:"categories"`
-	Exclude         string            `json:"exclude"` // names to leave out of this market
-	Ignore          []string          `json:"ignore"`  // words that say nothing about which product it is
-	Traits          map[string]string `json:"traits"`  // name -> pattern; variants must agree on all of them to match
+	Exclude         string            `json:"exclude"`  // names to leave out of this market
+	Ignore          []string          `json:"ignore"`   // words that say nothing about which product it is
+	Traits          map[string]string `json:"traits"`   // name -> pattern; variants must agree on all of them to match
+	Contents        bool              `json:"contents"` // sold by weight or volume, so read "12 kg" as a pack size
 
 	exclude *regexp.Regexp
 	traits  map[string]*regexp.Regexp
 }
+
+func (c *Config) title() string { return c.Name + ", " + c.Region.Name }
 
 // Rule is a scraper written once by a model, then reused for free.
 type Rule struct {
@@ -56,6 +71,7 @@ type Shop struct {
 	Currency string `json:"currency,omitempty"`
 	Status   string `json:"status,omitempty"` // active | refused | rejected
 	Added    string `json:"added,omitempty"`
+	Read     string `json:"read,omitempty"`     // last day all its products were revisited
 	Refusals int    `json:"refusals,omitempty"` // consecutive runs turned away
 	DryRuns  int    `json:"dry_runs,omitempty"` // runs without finding any product
 	Query    string `json:"query,omitempty"`    // added to every URL, such as country=CA
@@ -84,7 +100,6 @@ type Product struct {
 	Country  string    `json:"country"`
 	Currency string    `json:"currency"`
 	Added    string    `json:"added"`
-	Seen     string    `json:"seen"`
 	Misses   int       `json:"misses,omitempty"`
 	Retired  string    `json:"retired,omitempty"`
 	Variants []Variant `json:"variants"`
@@ -117,41 +132,78 @@ type Store struct {
 	newObs   []Obs
 }
 
-func loadConfig(path string) (*Config, error) {
-	b, err := os.ReadFile(path)
+// loadMarkets reads every topic in a folder and returns one config per market,
+// or only the one asked for.
+func loadMarkets(dir, only string) ([]*Config, error) {
+	files, err := filepath.Glob(dir + "/*.json")
 	if err != nil {
 		return nil, err
 	}
-	c := &Config{}
-	if err := json.Unmarshal(b, c); err != nil {
-		return nil, fmt.Errorf("%s: %w", path, err)
-	}
-	for i := range c.Categories {
-		re, err := regexp.Compile("(?i)" + c.Categories[i].Match)
+	var out []*Config
+	for _, f := range files {
+		b, err := os.ReadFile(f)
 		if err != nil {
-			return nil, fmt.Errorf("category %s: %w", c.Categories[i].Name, err)
+			return nil, err
 		}
-		c.Categories[i].re = re
+		topic := strings.TrimSuffix(filepath.Base(f), ".json")
+		var regions struct{ Regions map[string]Region }
+		if err := json.Unmarshal(b, &regions); err != nil {
+			return nil, fmt.Errorf("%s: %w", f, err)
+		}
+		for _, id := range slices.Sorted(maps.Keys(regions.Regions)) {
+			if only != "" && only != topic+"-"+id {
+				continue
+			}
+			c := &Config{PerShopCategory: 8, ExplorePages: 100, DelaySeconds: 10, MinProducts: 5, BackfillCrawls: 36,
+				SmallModel: "claude-haiku-5-5", SearchModels: []string{"claude-haiku-5-5", "claude-opus-5-6"}}
+			if err := json.Unmarshal(b, c); err != nil {
+				return nil, fmt.Errorf("%s: %w", f, err)
+			}
+			c.Market, c.Region = topic+"-"+id, c.Regions[id]
+			if err := c.compile(); err != nil {
+				return nil, fmt.Errorf("%s: %w", f, err)
+			}
+			out = append(out, c)
+		}
+	}
+	if len(out) == 0 {
+		return nil, fmt.Errorf("no market %q in %s", only, dir)
+	}
+	return out, nil
+}
+
+func (c *Config) compile() (err error) {
+	for i := range c.Categories {
+		if c.Categories[i].re, err = regexp.Compile("(?i)" + c.Categories[i].Match); err != nil {
+			return fmt.Errorf("category %s: %w", c.Categories[i].Name, err)
+		}
 	}
 	if c.Exclude != "" {
 		if c.exclude, err = regexp.Compile("(?i)" + c.Exclude); err != nil {
-			return nil, fmt.Errorf("exclude: %w", err)
+			return fmt.Errorf("exclude: %w", err)
 		}
 	}
 	c.traits = map[string]*regexp.Regexp{}
 	for name, p := range c.Traits {
 		if c.traits[name], err = regexp.Compile("(?i)" + p); err != nil {
-			return nil, fmt.Errorf("trait %s: %w", name, err)
+			return fmt.Errorf("trait %s: %w", name, err)
 		}
 	}
-	return c, nil
+	return nil
 }
+
+var folder = strings.NewReplacer("å", "a", "ä", "a", "ö", "o", "ü", "u", "ß", "ss", "é", "e", "è", "e", "ø", "o", "æ", "ae",
+	"Å", "A", "Ä", "A", "Ö", "O", "Ü", "U", "É", "E", "Ø", "O", "Æ", "AE")
+
+// fold drops accents, so that patterns can be plain ASCII and also match
+// addresses, where shops usually write "hundbadd" for "hundbädd".
+func fold(s string) string { return folder.Replace(s) }
 
 // traitsOf lists what a name says about, say, platform and edition.
 func (c *Config) traitsOf(name string) string {
 	var got []string
 	for t, re := range c.traits {
-		if re.MatchString(name) {
+		if re.MatchString(fold(name)) {
 			got = append(got, t)
 		}
 	}
@@ -163,7 +215,7 @@ func (c *Config) traitsOf(name string) string {
 // common, it only answers when exactly one category matches.
 func (c *Config) classify(name, foundOn string) string {
 	for _, k := range c.Categories {
-		if k.re.MatchString(name) {
+		if k.re.MatchString(fold(name)) {
 			return k.Name
 		}
 	}

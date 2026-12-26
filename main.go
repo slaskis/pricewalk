@@ -4,6 +4,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"hash/fnv"
@@ -14,73 +15,143 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 )
 
+// The project's name, as used in downloads and when introducing ourselves.
+const (
+	title = "Pricewalk"
+	slug  = "pricewalk"
+)
+
 func main() {
-	cfgPath := flag.String("config", "config/fishing-na.json", "market to run")
+	config := flag.String("config", "config", "folder with one file per topic")
+	only := flag.String("only", "", "run one market, such as games-eu, instead of all")
 	data := flag.String("data", "data", "where the markets' data lives")
-	site := flag.String("site", "_site", "where to write the web page")
+	site := flag.String("site", "_site", "where to write the downloads, or empty to skip")
 	crawl := flag.Duration("crawl", 70*time.Minute, "time limit for visiting shops, 0 to skip")
 	hist := flag.Duration("history", 25*time.Minute, "time limit for reading Common Crawl, 0 to skip")
 	check := flag.String("check", "", "fetch one product URL, print what is extracted, and exit")
 	flag.Parse()
-	if err := run(*cfgPath, *data, *site, *check, *crawl, *hist); err != nil {
+	if err := run(*config, *only, *data, *site, *check, *crawl, *hist); err != nil {
 		log.Fatal(err)
 	}
 }
 
-func run(cfgPath, data, site, check string, crawl, hist time.Duration) error {
-	cfg, err := loadConfig(cfgPath)
+// run takes every market through each step together. They share one fetcher, so
+// a shop that sells in several markets still gets one visitor at a time.
+func run(config, only, data, site, check string, crawl, hist time.Duration) error {
+	cfgs, err := loadMarkets(config, only)
 	if err != nil {
 		return err
 	}
-	market := strings.TrimSuffix(filepath.Base(cfgPath), ".json")
-	today := time.Now().UTC().Format(time.DateOnly)
-
-	agent := "pricewalk/0.1"
+	agent := slug + "/0.2"
 	if r := os.Getenv("GITHUB_REPOSITORY"); r != "" {
 		agent += " (+https://github.com/" + r + ")" // lets shops see who we are
 	}
-	f := newFetcher(agent, time.Duration(cfg.DelaySeconds*float64(time.Second)), http.DefaultTransport)
+	delay := 0.0
+	for _, c := range cfgs {
+		delay = max(delay, c.DelaySeconds)
+	}
+	f := newFetcher(agent, time.Duration(delay*float64(time.Second)), http.DefaultTransport)
 	if check != "" {
 		return checkURL(f, check)
 	}
-	st, err := openStore(filepath.Join(data, market), cfg, today)
-	if err != nil {
-		return err
-	}
-	a := &App{cfg: cfg, st: st, f: f, today: today, rng: seeded(today)}
-	a.llm = findLLM()
-	if crawl > 0 {
-		ctx, stop := context.WithTimeout(context.Background(), 8*time.Minute)
-		a.discover(ctx)
-		stop()
-		ctx, stop = context.WithTimeout(context.Background(), crawl)
-		a.crawl(ctx)
-		stop()
-		ctx, stop = context.WithTimeout(context.Background(), 5*time.Minute)
-		a.sortProducts(ctx)
-		stop()
-		ctx, stop = context.WithTimeout(context.Background(), 10*time.Minute)
-		a.matchProducts(ctx)
-		a.fx(ctx)
-		stop()
-		if err := st.save(); err != nil {
-			return err
+	today := time.Now().UTC().Format(time.DateOnly)
+	var apps []*App
+	var errs []error
+	for _, c := range cfgs { // a market with unreadable data must not stop the others
+		st, err := openStore(filepath.Join(data, c.Market), c, today)
+		if err != nil {
+			errs = append(errs, fmt.Errorf("%s: %w", c.Market, err))
+			continue
 		}
+		apps = append(apps, &App{cfg: c, st: st, f: f, today: today, rng: seeded(today + c.Market)})
+	}
+	save := func() {
+		for _, a := range apps {
+			if err := a.st.save(); err != nil {
+				errs = append(errs, fmt.Errorf("%s: %w", a.cfg.Market, err))
+			}
+		}
+	}
+	if crawl > 0 {
+		llm := findLLM()
+		for _, a := range apps {
+			a.llm = llm
+		}
+		together(apps, 20*time.Minute, (*App).discover)
+		together(apps, crawl, (*App).crawl)
+		save()
+		together(apps, 20*time.Minute, func(a *App, ctx context.Context) {
+			a.sortProducts(ctx)
+			a.matchProducts(ctx)
+		})
+		ctx, stop := context.WithTimeout(context.Background(), time.Minute)
+		if all, err := fxRates(ctx, f); err != nil {
+			log.Printf("exchange rates: %v", err)
+		} else {
+			for _, a := range apps {
+				a.st.FX = all.only(a.cfg.Countries)
+			}
+		}
+		stop()
+		save()
 	}
 	if hist > 0 {
-		ctx, stop := context.WithTimeout(context.Background(), hist)
-		if err := a.backfill(ctx, 2*time.Second); err != nil {
-			log.Printf("history paused, continues next run: %v", err)
+		// All history comes from one place, so the markets take turns. The first
+		// turn rotates by day, and time that a market leaves goes to the next.
+		end, first := time.Now().Add(hist), seeded(today)("history").IntN(max(1, len(apps)))
+		for i := range apps {
+			a := apps[(first+i)%len(apps)]
+			ctx, stop := context.WithTimeout(context.Background(), time.Until(end)/time.Duration(len(apps)-i))
+			if err := a.backfill(ctx, 2*time.Second); err != nil {
+				a.logf("history paused, continues next run: %v", err)
+			}
+			stop()
 		}
-		stop()
+		save()
 	}
-	if err := st.save(); err != nil {
-		return err
+	if site != "" {
+		type entry struct {
+			ID       string `json:"id"`
+			Name     string `json:"name"`
+			Products int    `json:"products"`
+		}
+		var list []entry
+		for _, a := range apps {
+			if err := publish(a.cfg, a.st, filepath.Join(site, a.cfg.Market), today); err != nil {
+				errs = append(errs, fmt.Errorf("publishing %s: %w", a.cfg.Market, err))
+				continue
+			}
+			n := 0
+			for _, p := range a.st.Products {
+				if p.Retired == "" {
+					n++
+				}
+			}
+			list = append(list, entry{a.cfg.Market, a.cfg.title(), n})
+		}
+		b, err := json.Marshal(list)
+		errs = append(errs, err, writeFile(filepath.Join(site, "markets.json"), b))
 	}
-	return publish(cfg, st, filepath.Join(site, market), today)
+	return errors.Join(errs...)
+}
+
+// together runs one step for every market at once, within a shared time limit.
+func together(apps []*App, limit time.Duration, step func(*App, context.Context)) {
+	ctx, stop := context.WithTimeout(context.Background(), limit)
+	defer stop()
+	var wg sync.WaitGroup
+	for _, a := range apps {
+		wg.Go(func() { step(a, ctx) })
+	}
+	wg.Wait()
+}
+
+func (a *App) logf(format string, args ...any) {
+	log.Printf("["+a.cfg.Market+"] "+format, args...)
 }
 
 // findLLM prefers a subscription token, then an API key, then no model at all.
@@ -88,13 +159,13 @@ func findLLM() *LLM {
 	if token := os.Getenv("CLAUDE_CODE_OAUTH_TOKEN"); token != "" {
 		if cli, err := exec.LookPath("claude"); err == nil {
 			log.Print("models: Claude Code with a subscription token")
-			return &LLM{cli: cli, token: token}
+			return &LLM{cli: cli, token: token, slots: make(chan struct{}, 4)}
 		}
 		log.Print("CLAUDE_CODE_OAUTH_TOKEN is set but claude is not installed")
 	}
 	if key := os.Getenv("ANTHROPIC_API_KEY"); key != "" {
 		log.Print("models: API key")
-		return &LLM{url: "https://api.anthropic.com", key: key, client: &http.Client{Timeout: 5 * time.Minute}}
+		return &LLM{slots: make(chan struct{}, 4), url: "https://api.anthropic.com", key: key, client: &http.Client{Timeout: 5 * time.Minute}}
 	}
 	log.Print("models: none, so no discovery, rule learning or sorting")
 	return nil
@@ -113,7 +184,7 @@ func publish(cfg *Config, st *Store, dir, today string) error {
 	if err != nil {
 		return err
 	}
-	out := Output{Topic: cfg.Topic, Coicop: cfg.Coicop, Updated: today}
+	out := Output{Name: cfg.title(), Topic: cfg.Topic, Tax: cfg.Tax, Coicop: cfg.Coicop, Updated: today}
 	hosts := map[string]bool{}
 	for _, p := range st.Products {
 		if p.Retired == "" && p.Category != unsorted {

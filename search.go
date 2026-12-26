@@ -17,7 +17,7 @@ import (
 // shop. Prices are in the shop's currency; eur is the same price in euros, so
 // that offers can be filtered and sorted across currencies.
 const searchSchema = `pragma page_size=4096;
-create table meta(topic, updated, fx_date);
+create table meta(topic, updated, fx_date, tax);
 create table fx(cur primary key, rate) without rowid;
 create table item(id integer primary key, name, brand, cat, shops int, gap real);
 create table offer(id integer primary key, item int, row int, label, shop, country, cur, cond,
@@ -42,7 +42,7 @@ func orNull(f float64) string {
 func searchSQL(c Compare, obs []Obs) string {
 	var b strings.Builder
 	b.WriteString(searchSchema + "begin;\n")
-	fmt.Fprintf(&b, "insert into meta values(%s,%s,%s);\n", quote(c.Topic), quote(c.Updated), quote(c.FX.Date))
+	fmt.Fprintf(&b, "insert into meta values(%s,%s,%s,%s);\n", quote(c.Topic), quote(c.Updated), quote(c.FX.Date), quote(c.Tax))
 	for _, s := range c.Shops {
 		if r := c.FX.Rates[s.Currency]; r > 0 {
 			fmt.Fprintf(&b, "insert or ignore into fx values(%s,%s);\n", quote(s.Currency), num(r))

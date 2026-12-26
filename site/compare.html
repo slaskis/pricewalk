@@ -51,7 +51,7 @@ async function open() {
   options(f.cur, curs.map(c => [c, 'In ' + c]), url.get('cur') || curs[0]);
   f.cur.hidden = curs.length < 2 || !curs.every(c => rates[c]);
   $('nav a').search = '?m=' + encodeURIComponent(m);
-  $('#foot').replaceChildren(`Updated ${nice(meta.updated)}. Prices before tax and shipping.` + (f.cur.hidden ? ' ' : ` Converted at the ECB rate of ${nice(meta.fx_date)}. `),
+  $('#foot').replaceChildren(`Updated ${nice(meta.updated)}. Prices ${meta.tax}, before shipping.` + (f.cur.hidden ? ' ' : ` Converted at the ECB rate of ${nice(meta.fx_date)}. `),
     el('a', { href: m + '/search.db', download: m + '.db' }, `Download the SQLite database (${(n / 1e6).toFixed(1)} MB)`), '.');
   for (const k of ['cat', 'shop', 'cond']) options(f[k], [[url.get(k) || '', '']], url.get(k) || ''); // draw() fills these in
   form.hidden = false;
@@ -100,7 +100,7 @@ function draw() {
   const ranked = c.q && !f.sort.value; // rank the text hits once, not per offer
   const hits = rows(`${ranked ? 'with hit(id, r) as materialized (select rowid, rank from fts where fts match ?) ' : ''}select i.*, count(distinct o.shop) here, count(distinct o.row) vars, min(o.eur) lo, max(o.eur) hi, min(o.price) lop, max(o.price) hip, min(o.cur) cur,
     min(case when o.was > o.price then o.price / o.was end) fall, ${ranked ? 'min(hit.r)' : '0'} best ${ranked ? w.replace('from offer o', 'from hit join offer o on o.id = hit.id') : w} group by i.id order by ${order}, i.shops desc, i.name collate nocase limit ${shown}`, ranked ? [c.q[1], ...b] : b);
-  $('#count').textContent = n ? plural(n, 'product') : f.multi.checked ? 'Nothing found in two or more shops. Untick that box to see every product.' : 'Nothing found. Try fewer words or filters.';
+  $('#count').textContent = n ? plural(n, 'product') : !rows('select count(*) n from item')[0].n ? 'Still gathering prices for this market.' : f.multi.checked ? 'Nothing found in two or more shops. Untick that box to see every product.' : 'Nothing found. Try fewer words or filters.';
   $('#list').replaceChildren(...hits.map(h => item(h, w, b)), ...(n > shown ? [el('button', { type: 'button', onclick: () => { shown += 40; draw() } }, 'Show more')] : []));
   const on = Object.keys(c).filter(k => k != 'q').length;
   $('#more').textContent = on ? `Filters (${on})` : 'Filters';
@@ -129,7 +129,7 @@ function item(h, w, b) {
 }
 function table(offers) {
   const cols = [...new Set(offers.map(o => o.shop))], by = Map.groupBy(offers, o => o.row);
-  const units = { pc: 'piece', yd: 'yard', m: 'metre' };
+  const units = { pc: 'piece', yd: 'yard', m: 'metre', kg: 'kg', l: 'litre' };
   return el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Variant'), ...cols.map(s => el('th', {}, bare(s))))),
     el('tbody', {}, ...[...by.values()].map(os => {
       const buy = os.filter(o => !o.out && conv(o) != null), low = new Set(buy.map(o => o.shop)).size > 1 ? Math.min(...buy.map(conv)) : null;
@@ -140,7 +140,7 @@ function table(offers) {
         if (best) notes.push('lowest');
         if (o.out) notes.push('out of stock');
         if (o.cur != f.cur.value && v != null) notes.push(money(o.price, o.cur));
-        if (o.qty > 1 && v != null) notes.push(`${(v / o.qty).toLocaleString('en', { style: 'currency', currency: f.cur.value, maximumFractionDigits: 3 })} per ${units[o.unit]}`);
+        if (o.qty && o.qty != 1 && v != null) notes.push(`${(v / o.qty).toLocaleString('en', { style: 'currency', currency: f.cur.value, maximumFractionDigits: 3 })} per ${units[o.unit]}`);
         if (o.was) notes.push(`${o.price > o.was ? 'up' : 'down'} from ${money(o.was, o.cur)}, ${nice(o.since)}`);
         if (o.lowDay) notes.push(`was ${money(o.low, o.cur)} on ${nice(o.lowDay)}`);
         return el('td', { className: best ? 'low' : o.out ? 'out' : '' }, el('a', { href: o.url, rel: 'nofollow noopener' }, v != null ? money(v, f.cur.value) : money(o.price, o.cur)), ...notes.map(t => el('small', {}, t)));
@@ -157,7 +157,7 @@ form.addEventListener('input', e => {
 });
 try {
   const markets = await (await get('markets.json')).json();
-  options(f.m, markets.map(m => [m, cap(m.replace(/-na$/, ', North America').replace(/-/g, ' '))]), url.get('m'));
+  options(f.m, markets.map(m => [m.id, m.name]), url.get('m') || markets.reduce((a, b) => b.products > a.products ? b : a).id);
   f.m.hidden = markets.length < 2;
   for (const k of ['q', 'sort', 'min', 'max']) if (url.has(k)) f[k].value = url.get(k);
   for (const k of ['multi', 'stock']) f[k].checked = url.has(k);

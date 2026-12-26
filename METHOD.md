@@ -7,7 +7,7 @@ Pricewalk is an experimental, open price index for everyday goods, built from pr
 - A crawler wanders each shop's own links at random, favouring links that mention a category, and follows a limited number of products per shop and category.
 - It returns to those products once a day and reads the price of every variant.
 - It obeys robots.txt, waits at least 10 seconds between pages, names itself, and leaves shops that turn it away.
-- Prices are as listed, in the shop's own currency and for buyers in its own country, before shipping. US prices exclude sales tax and Canadian prices exclude GST, PST and HST.
+- Prices are as listed, in the shop's own currency and for buyers in its own country, before shipping. US prices exclude sales tax and Canadian prices exclude GST, PST and HST. Prices in Sweden, Germany and the UK include VAT, so they can't be compared directly with those in North America, and a VAT change moves the index.
 - Products that turn out not to belong to the market are left out of the data.
 - Older prices come from copies of the same pages in Common Crawl.
 - A price is stored when it changes, or after 30 days without a change. Between two rows, the earlier price still applies.
@@ -20,7 +20,7 @@ Pricewalk is an experimental, open price index for everyday goods, built from pr
 - Every series is 100 on its first date, when the category reached 5 products.
 - A product that isn't seen keeps its last price for 45 days, or 400 days if that price is from Common Crawl.
 - A price that more than triples, or falls below a third, counts only once it has been seen twice.
-- Pack sizes are used where the name states them, so a smaller pack at the same price is a rise.
+- Pack sizes are used where the name states them, so a smaller pack at the same price is a rise. For pet supplies that includes weight and volume.
 - Used, refurbished and open-box offers are in the data but not in the index.
 
 ## Matching between shops
@@ -29,7 +29,7 @@ Offers are matched by barcode, then by brand and maker's code, then by a languag
 
 ## Classification
 
-Each category has a COICOP 2018 code, the classification used for official consumer price statistics. Products are sorted by keywords, and by a language model where those say nothing.
+Each category has a COICOP 2018 code (a series that spans several has their common group), the classification used for official consumer price statistics. Products are sorted by keywords, and by a language model where those say nothing.
 
 ## Known weaknesses
 

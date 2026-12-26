@@ -4,6 +4,8 @@ import (
 	"cmp"
 	"encoding/json"
 	"html"
+	"log"
+	"math"
 	"net/url"
 	"regexp"
 	"strconv"
@@ -30,9 +32,15 @@ var (
 	tagRe    = regexp.MustCompile(`(?s)<[^>]*>`)
 	hrefRe   = regexp.MustCompile(`(?is)<a\s[^>]*?href\s*=\s*(?:"([^"]*)"|'([^']*)')`)
 	assetRe  = regexp.MustCompile(`(?i)\.(jpe?g|png|gif|webp|svg|pdf|css|js|xml|zip|mp4)$`)
-	boringRe = regexp.MustCompile(`(?i)/(cart|checkout|account|login|search|blogs?|news|pages|policies|contact|about|help|faq|reviews?|wishlist)|gift-?card`)
-	shopify  = regexp.MustCompile(`^.*(/products/[^/]+)$`)
-	qtyRe    = regexp.MustCompile(`(?i)\b(\d{1,5})\s*[- ]?\s*(packs?|pks?|pcs?|pieces?|count|ct|per pack|yards?|yds?|yd|met(?:er|re)s?)\b\.?`)
+	boringRe = regexp.MustCompile(`(?i)/(cart|checkout|account|login|search|blogs?|news|pages|policies|contact|about|help|faq|reviews?|wishlist)|gift-?card|presentkort|gutschein` +
+		`|/(basket|bag|stores?|store-?finder|careers|delivery|returns|kundvagn|varukorg|kassa|logga-in|mitt-konto|mina-sidor|kundtjanst|kundservice|om-oss|kontakta?(-oss)?|(kop)?villkor|integritetspolicy|artiklar` +
+		`|warenkorb|kasse|anmelden|mein-konto|kundenkonto|konto|kundenservice|impressum|datenschutz|agb|versand|widerruf|magazin|ratgeber|merkzettel|wunschliste|ueber-uns)(/|\.|$)`)
+	shopify = regexp.MustCompile(`^.*(/products/[^/]+)$`)
+	qtyRe   = regexp.MustCompile(`(?i)\b(\d{1,5})(?:\s*[- ]?\s*(packs?|pks?|pcs?|pieces?|count|ct|per pack|er[- ]?(?:pack|set)|yards?|yds?|yd|met(?:er|re)s?)|\s+(st|stk|stuck|styck|stycken)|\s*-?(pack|p))\b\.?`)
+	longRe  = regexp.MustCompile(`\b(\d{3,4}) ?(m)\b`) // "28M" is a rod's power, "300m" is line
+	massRe  = regexp.MustCompile(`(?i)(?:\b(\d{1,3})\s*(?:x|×|\*)\s*|\b)(\d+(?:[.,]\d+)?)\s*-?(kg|g|gr|gram|lbs?|pounds?|oz|ml|cl|l|litres?|liters?|liter)\b\.?`)
+	// A sign that a page shows prices, in any of the currencies we know.
+	moneyRe  = regexp.MustCompile(`[$€£]|&(euro|pound);|(?i:\d\s*(&nbsp;|\x{a0})?(kr\b|sek\b|eur\b|:-))`)
 	badGTIN  = regexp.MustCompile(`("(?:gtin\d*|barcode|sku|mpn)"\s*:\s*)(0\d+)`)
 	badComma = regexp.MustCompile(`,\s*([}\]])`)
 	itemRe   = regexp.MustCompile(`(?is)<[^>]*itemprop\s*=\s*["']?offers\b[^>]*>`)
@@ -40,7 +48,7 @@ var (
 	shopCur  = regexp.MustCompile(`Shopify\.currency\s*=\s*\{"active":"([A-Z]{3})"`)
 	shopCtry = regexp.MustCompile(`Shopify\.country\s*=\s*"([A-Z]{2})"`)
 	variant  = regexp.MustCompile(`[?&](?:variant|sku)=([^&#]+)`)
-	numRe    = regexp.MustCompile(`\d[\d.,\s\x{a0}]*`)
+	numRe    = regexp.MustCompile(`\d[\d.,\s\x{a0}\x{202f}\x{2009}]*`)
 )
 
 // cleanPath drops queries and collapses Shopify's /collections/x/products/y.
@@ -90,7 +98,13 @@ func links(body, host, from string) []string {
 
 // extract tries structured data, then meta tags, then the learned rule.
 // Shopify pages also carry a tidy variant list, which fills in what is missing.
-func extract(body, path string, rule *Rule) *Page {
+func extract(body, path string, rule *Rule) (pg *Page) {
+	defer func() { // one odd page must not end the run for every market
+		if e := recover(); e != nil {
+			log.Printf("reading %s: %v", path, e)
+			pg = nil
+		}
+	}()
 	p := fromJSONLD(body, path)
 	if p == nil {
 		p = fromMicrodata(body)
@@ -139,14 +153,14 @@ func extract(body, path string, rule *Rule) *Page {
 }
 
 var (
-	newRe  = regexp.MustCompile(`(?i)\b(brand new|new|sealed)\b`)
+	newRe  = regexp.MustCompile(`(?i)\b(brand new|new|sealed|neu|neuware|ny|nytt|nya)\b`)
 	condRe = []struct {
 		name string
 		re   *regexp.Regexp
 	}{
-		{"refurbished", regexp.MustCompile(`(?i)\b(refurb\w*|renewed|recertified|reconditioned|RefurbishedCondition)\b`)},
-		{"open box", regexp.MustCompile(`(?i)\bopen[- ]box\b`)},
-		{"used", regexp.MustCompile(`(?i)\b(used|pre[- ]?(owned|played|loved)|second[- ]?hand|loose (cart\w*|disc|disk)|complete in box|cib|(cart|cartridge|disc|disk|game) only|no (box|manual|case)|UsedCondition|DamagedCondition)\b`)},
+		{"refurbished", regexp.MustCompile(`(?i)\b(refurb\w*|generaluberholt\w*|wiederaufbereitet\w*|rekonditionera[dt]\w*|renoverad\w*|renewed|recertified|reconditioned|RefurbishedCondition)\b`)},
+		{"open box", regexp.MustCompile(`(?i)\b(open[- ]box|ex[- ]display|b-ware|fyndvara|demoex(emplar)?|vorfuhr\w*)\b`)},
+		{"used", regexp.MustCompile(`(?i)\b(used|begagna[dt]\w*|gebraucht\w*|pre[- ]?(owned|played|loved)|second[- ]?hand|loose (cart\w*|disc|disk)|complete in box|cib|(cart|cartridge|disc|disk|game) only|no (box|manual|case)|UsedCondition|DamagedCondition)\b`)},
 	}
 )
 
@@ -154,6 +168,7 @@ var (
 // whole page as new while offering a "Pre-Owned" option on it.
 func condition(label, name, path, schema string) string {
 	for i, s := range []string{label, name, strings.ReplaceAll(path, "/", " "), schema} {
+		s = fold(s)
 		for _, c := range condRe {
 			if c.re.MatchString(s) {
 				return c.name
@@ -320,7 +335,7 @@ func fromMicrodata(body string) *Page {
 var productRe = regexp.MustCompile(`(?i)itemtype\s*=\s*["']https?://schema\.org/Product["']`)
 
 // shelfRe matches addresses that are shelves, not products, in most shop systems.
-var shelfRe = regexp.MustCompile(`(?i)/(category|categorie|categories|collections?)/`)
+var shelfRe = regexp.MustCompile(`(?i)/((product-)?categor(y|ie|ies)|(produkt-?)?kategori(e|en|er)?|collections?|marken|varumarken|varumarke|brands?)/`)
 
 // isListing spots category pages: several products, whose names have little to
 // do with the heading.
@@ -619,22 +634,26 @@ func fromRule(body, path string, r *Rule) *Page {
 		return nil
 	}
 	v := parsePrice(m[1])
+	if dotted.MatchString(strings.TrimSpace(m[1])) { // for people, 1.290 is a thousand and more
+		v = parsePrice(strings.ReplaceAll(m[1], ".", ""))
+	}
 	if v == 0 {
 		return nil
 	}
 	return &Page{Name: name, Offers: []Offer{{Variant: Variant{Key: "single"}, Price: v}}}
 }
 
-// parsePrice reads 1299.00, "1,299.00", "$12" and "1 299,00".
+// parsePrice reads 1299.00, "1,299.00", "$12", "1 299,00" and "1.299". No
+// currency here has three decimals, but some systems pad with zeros: 149.000.
 func parsePrice(s string) float64 {
 	s = numRe.FindString(s)
-	s = strings.NewReplacer(" ", "", "\u00a0", "").Replace(s)
+	s = strings.Join(strings.Fields(s), "") // also drops the no-break kinds of space
 	s = strings.Trim(s, ".,")
 	i := strings.LastIndexAny(s, ".,")
 	if i >= 0 {
 		frac := s[i+1:]
 		whole := strings.NewReplacer(".", "", ",", "").Replace(s[:i])
-		if len(frac) == 3 && (s[i] == ',' || strings.Count(s, ".") > 1) {
+		if len(frac) == 3 && whole != "0" && len(whole) <= 6 && (s[i] == ',' || strings.Count(s, ".") > 1 || frac[2] != '0') {
 			s = whole + frac
 		} else {
 			s = whole + "." + frac
@@ -647,26 +666,83 @@ func parsePrice(s string) float64 {
 	return v
 }
 
-// packSize finds "10 pk" or "150 yds" in a variant label or product name.
-func packSize(name, label string) (float64, string) {
-	ms := qtyRe.FindAllStringSubmatch(label, -1)
-	if len(ms) == 0 {
-		ms = qtyRe.FindAllStringSubmatch(name, -1)
+var dotted = regexp.MustCompile(`^\D*[1-9]\d{0,2}(\.\d{3})+\D*$`)
+
+// packSize finds "10 pk", "150 yds" or, for goods sold by content, "12 kg" in a
+// variant label or else the product name.
+func packSize(name, label string, contents bool) (float64, string) {
+	for _, s := range []string{fold(label), fold(name)} {
+		if contents {
+			if q, u, any := massOf(s); any {
+				return q, u
+			}
+		}
+		ms := qtyRe.FindAllStringSubmatch(s, -1)
+		if len(ms) == 0 {
+			ms = longRe.FindAllStringSubmatch(s, -1)
+		}
+		if len(ms) > 1 {
+			return 0, "" // ambiguous
+		}
+		if len(ms) == 0 {
+			continue
+		}
+		n, _ := strconv.ParseFloat(ms[0][1], 64)
+		u := strings.ToLower(strings.Join(ms[0][2:], ""))
+		switch {
+		case n == 0, n <= 4 && (u == "pc" || u == "piece"): // a rod that comes apart, not a pack
+			return 0, ""
+		case strings.HasPrefix(u, "y"):
+			return n, "yd"
+		case strings.HasPrefix(u, "met"), u == "m":
+			return n, "m"
+		}
+		return n, "pc"
 	}
-	if len(ms) != 1 {
-		return 0, "" // none, or ambiguous
+	return 0, ""
+}
+
+// massOf reads weights and volumes as kg and l. Metric wins, as in "13.6 kg (30
+// lb)". Two different ones, or a range, say nothing sure: "for dogs 10-20 kg".
+func massOf(s string) (float64, string, bool) {
+	unit := map[string]struct {
+		f    float64
+		u    string
+		rank int
+	}{"kg": {1, "kg", 0}, "g": {.001, "kg", 0}, "gr": {.001, "kg", 0}, "gram": {.001, "kg", 0}, "ml": {.001, "l", 0}, "cl": {.01, "l", 0}, "l": {1, "l", 0},
+		"lb": {.45359237, "kg", 1}, "pound": {.45359237, "kg", 1}, "oz": {.028349523, "kg", 1}}
+	best, bestU, rank, clash := 0.0, "", 2, false
+	for _, m := range massRe.FindAllStringSubmatchIndex(s, -1) {
+		at := func(i int) string {
+			if m[2*i] < 0 {
+				return ""
+			}
+			return s[m[2*i]:m[2*i+1]]
+		}
+		before := strings.TrimRight(s[:m[0]], " ")
+		if strings.HasSuffix(before, "-") || strings.HasSuffix(before, "–") || strings.HasSuffix(before, "<") || strings.HasSuffix(before, ">") {
+			return 0, "", true
+		}
+		u := strings.ToLower(at(3))
+		if strings.HasPrefix(u, "lit") {
+			u = "l"
+		}
+		x := unit[cmp.Or(map[string]string{"lbs": "lb", "pounds": "pound"}[u], u)]
+		n, _ := strconv.ParseFloat(strings.ReplaceAll(at(2), ",", "."), 64)
+		if k, _ := strconv.ParseFloat(at(1), 64); k > 0 {
+			n *= k
+		}
+		n = math.Round(n*x.f*1e4) / 1e4
+		switch {
+		case n == 0 || x.rank > rank:
+		case x.rank < rank:
+			best, bestU, rank, clash = n, x.u, x.rank, false
+		case n != best || x.u != bestU:
+			clash = true
+		}
 	}
-	n, _ := strconv.ParseFloat(ms[0][1], 64)
-	if u := strings.ToLower(ms[0][2]); n <= 4 && (u == "pc" || u == "piece") {
-		return 0, "" // a rod that comes apart, not a pack
+	if clash {
+		return 0, "", true
 	}
-	switch u := strings.ToLower(ms[0][2]); {
-	case n == 0:
-		return 0, ""
-	case strings.HasPrefix(u, "y"):
-		return n, "yd"
-	case strings.HasPrefix(u, "met"):
-		return n, "m"
-	}
-	return n, "pc"
+	return best, bestU, best > 0
 }

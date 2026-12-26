@@ -15,32 +15,13 @@ on:
         default: 25m
 
 jobs:
-  markets:
-    runs-on: ubuntu-latest
-    outputs:
-      list: ${{ steps.list.outputs.list }}
-    steps:
-      - uses: actions/checkout@v7
-      - id: list
-        env:
-          ONLY: ${{ inputs.market }}
-        run: |
-          list=$(ls config | sed 's/\.json$//' | jq -R . | jq -sc --arg only "$ONLY" 'map(select($only == "" or . == $only))')
-          test "$list" != "[]"
-          echo "list=$list" >> "$GITHUB_OUTPUT"
-
+  # All markets run together, so that a shop in several of them gets one visitor.
   walk:
-    needs: markets
     runs-on: ubuntu-latest
-    timeout-minutes: 150
-    strategy:
-      fail-fast: false
-      matrix:
-        market: ${{ fromJSON(needs.markets.outputs.list) }}
-    concurrency: walk-${{ matrix.market }}
+    timeout-minutes: 200
+    concurrency: walk
     env:
       SUBSCRIPTION: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
-      MARKET: ${{ matrix.market }}
     permissions:
       contents: write
     steps:
@@ -59,16 +40,18 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ONLY: ${{ inputs.market }}
           CRAWL: ${{ inputs.crawl || '70m' }}
           HISTORY: ${{ inputs.history || '25m' }}
-        run: go run . -config "config/$MARKET.json" -crawl "$CRAWL" -history "$HISTORY"
+        run: go run . -only "$ONLY" -crawl "$CRAWL" -history "$HISTORY" -site ""
       - name: Commit prices
+        if: ${{ !cancelled() }} # one market's trouble must not lose the others' prices
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "data/$MARKET"
+          git add data
           git diff --cached --quiet && exit 0
-          git commit -m "prices $MARKET $(date -u +%F)"
+          git commit -m "prices $(date -u +%F)"
           for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i * 5)); done
           exit 1
 
@@ -98,8 +81,7 @@ jobs:
           mkdir _site && cp site/* _site/
           npm pack -s @sqlite.org/sqlite-wasm@3.55.0-build1 && tar xzf sqlite.org-*.tgz
           mkdir _site/sqlite && cp package/dist/*.mjs package/dist/*.js package/dist/*.wasm _site/sqlite/ && rm _site/sqlite/node.mjs
-          for c in config/*.json; do go run . -config "$c" -crawl 0 -history 0; done
-          ls config | sed 's/\.json$//' | jq -R . | jq -s . > _site/markets.json
+          go run . -crawl 0 -history 0
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

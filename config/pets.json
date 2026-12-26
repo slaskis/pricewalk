@@ -1,0 +1,29 @@
+{
+  "name": "Pet supplies",
+  "topic": "pet food and supplies for dogs, cats and other small pets",
+  "coicop": "09.3.2.2",
+  "regions": {
+    "na": {"name": "North America", "countries": {"US": "USD", "CA": "CAD"}, "tax": "before tax", "target_shops": 12},
+    "eu": {"name": "Europe", "countries": {"SE": "SEK", "DE": "EUR", "GB": "GBP"}, "tax": "including VAT", "target_shops": 15}
+  },
+  "per_shop_category": 12,
+  "contents": true,
+  "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|insurance|t-?shirts?|hoodies?|mugs?|books?|buch|bok)\\b",
+  "traits": {
+    "young": "\\b(puppy|puppies|junior|kitten|valp\\w*|kattung\\w*|welpen?\\w*|katzchen)\\b",
+    "senior": "\\b(senior|mature|ageing|\\d+ ?\\+)",
+    "light": "\\b(light|weight (control|care)|diet)\\b",
+    "neutered": "\\b(steril\\w+|neutered|spayed|kastr\\w+)\\b",
+    "small": "\\b(mini|x-?small|small)\\b",
+    "large": "\\b(maxi|giant|large)\\b"
+  },
+  "categories": [
+    {"name": "Treats", "weight": 1, "match": "\\b(treats?|chews?|biscuits?|jerky|dental sticks?|snacks?|bully sticks?|\\w*godis|tugg\\w*|\\w*leckerlis?|\\w*leckereien|kau\\w+)\\b"},
+    {"name": "Cat litter", "weight": 1, "match": "\\b(litter|kattsand|kattstro|katzenstreu|klumpstreu)\\b"},
+    {"name": "Care", "weight": 1, "match": "\\b(shampoos?|flea|tick|wormers?|dewormer|supplements?|vitamins?|probiotics?|brush(es)?|clippers?|grooming|dental|schampo|fasting\\w*|avmask\\w*|tillskott|palsvard|\\w*burste|borstar?|zecken\\w*|floh\\w*|fellpflege|erganzung\\w*)\\b"},
+    {"name": "Gear", "weight": 1.5, "match": "\\b(collars?|leash(es)?|leads?|harness(es)?|beds?|crates?|carriers?|kennels?|bowls?|feeders?|fountains?|toys?|scratch\\w*|cat trees?|cages?|halsband|koppel|leinen?|\\w*sele|geschirr|\\w*badd\\w*|\\w*bett(en)?|\\w*korb|\\w*bur|\\w*kafig|transport\\w*|\\w*napf|\\w*skal|\\w*leksak(er)?|\\w*spielzeug|klos\\w*|kratz\\w*)\\b"},
+    {"name": "Other pets", "weight": 1, "match": "\\b(aquariums?|akvari\\w*|fish (food|tank|flakes?)|birds?|\\w*vogel\\w*|fagel\\w*|rabbits?|hamsters?|guinea pigs?|kanin\\w*|marsvin\\w*|kaninchen\\w*|nager\\w*|gnagar\\w*|reptiles?|terrari\\w*|fisch\\w*|hay|heu)\\b"},
+    {"name": "Cat food", "weight": 2, "match": "\\b(cats?|kittens?|feline|katt\\w*|katzen\\w*)\\b"},
+    {"name": "Dog food", "weight": 2.5, "match": "\\b(dogs?|puppy|puppies|canine|hund\\w*|valp\\w*|welpen\\w*)\\b"}
+  ]
+}
