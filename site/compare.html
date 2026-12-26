@@ -36,7 +36,7 @@ function show(data) {
     select('Category', [['', 'All categories'], ...[...new Set(items.map(i => i.cat))].filter(c => c != 'unsorted').sort().map(c => [c, c])], 'cat'),
     ...(curs.length > 1 && curs.every(c => rates[c]) ? [select('Show prices in', curs.map(c => [c, 'In ' + c]), 'cur')] : []),
     el('label', {}, box, 'Sold in 2+ shops'));
-  for (const i of items) i.text = [i.name, i.brand, ...i.rows.map(r => r.l)].join(' ').toLowerCase();
+  for (const i of items) i.text = [i.name, i.brand, ...i.rows.map(r => r.l + ' ' + (r.c || ''))].join(' ').toLowerCase();
   function draw() {
     const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     const hits = items.filter(i => (!state.multi || i.shops > 1) && (!state.cat || i.cat == state.cat) && words.every(w => i.text.includes(w)));
@@ -57,7 +57,7 @@ function show(data) {
     return el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Variant'), ...cols.map(s => el('th', {}, shops[s].host.replace(/^www\./, ''))))),
       el('tbody', {}, ...i.rows.map(r => {
         const inStock = r.o.filter(o => !o.o && val(o) != null), low = inStock.length > 1 ? Math.min(...inStock.map(val)) : null;
-        return el('tr', {}, el('td', {}, r.l || 'Standard'), ...cols.map(s => {
+        return el('tr', {}, el('td', {}, r.l || 'Standard', ...(r.c ? [el('small', { className: 'soft' }, r.c)] : [])), ...cols.map(s => {
           const o = r.o.filter(o => o.s == s).sort((a, b) => a.p - b.p)[0];
           if (!o) return el('td', { className: 'soft' }, 'n/a');
           const c = shops[s].currency, v = val(o), best = !o.o && v != null && v == low, notes = [];

@@ -33,6 +33,11 @@ type Config struct {
 	SmallModel      string            `json:"small_model"`
 	SearchModels    []string          `json:"search_models"`
 	Categories      []Category        `json:"categories"`
+	Exclude         string            `json:"exclude"` // names to leave out of this market
+	Traits          map[string]string `json:"traits"`  // name -> pattern; variants must agree on all of them to match
+
+	exclude *regexp.Regexp
+	traits  map[string]*regexp.Regexp
 }
 
 // Rule is a scraper written once by a model, then reused for free.
@@ -61,6 +66,7 @@ type Variant struct {
 	SKU   string `json:"sku,omitempty"`
 	MPN   string `json:"mpn,omitempty"`
 	GTIN  string `json:"gtin,omitempty"`
+	Cond  string `json:"cond,omitempty"` // used, refurbished or open box; empty for new
 	Gone  bool   `json:"gone,omitempty"` // not on the page at the last visit
 }
 
@@ -123,7 +129,30 @@ func loadConfig(path string) (*Config, error) {
 		}
 		c.Categories[i].re = re
 	}
+	if c.Exclude != "" {
+		if c.exclude, err = regexp.Compile("(?i)" + c.Exclude); err != nil {
+			return nil, fmt.Errorf("exclude: %w", err)
+		}
+	}
+	c.traits = map[string]*regexp.Regexp{}
+	for name, p := range c.Traits {
+		if c.traits[name], err = regexp.Compile("(?i)" + p); err != nil {
+			return nil, fmt.Errorf("trait %s: %w", name, err)
+		}
+	}
 	return c, nil
+}
+
+// traitsOf lists what a name says about, say, platform and edition.
+func (c *Config) traitsOf(name string) string {
+	var got []string
+	for t, re := range c.traits {
+		if re.MatchString(name) {
+			got = append(got, t)
+		}
+	}
+	sort.Strings(got)
+	return strings.Join(got, " ")
 }
 
 // classify is first match wins on names. On URLs, where "rods-reels" is

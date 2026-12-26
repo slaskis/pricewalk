@@ -98,6 +98,9 @@ func buildIndex(cfg *Config, products []*Product, obs []Obs, today string) ([]Se
 	byID := map[string]*Product{}
 	for _, p := range products {
 		for _, v := range p.Variants {
+			if v.Cond != "" {
+				continue // used prices follow supply, not the shop's price list
+			}
 			byID[p.VID(v)] = p
 		}
 	}

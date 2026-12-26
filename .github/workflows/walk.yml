@@ -4,6 +4,9 @@ on:
     - cron: "23 9 * * *" # daily, off the busy top of the hour
   workflow_dispatch:
     inputs:
+      market:
+        description: One market, such as games-na, or empty for all
+        default: ""
       crawl:
         description: Time limit for visiting shops
         default: 70m
@@ -11,18 +14,39 @@ on:
         description: Time limit for reading Common Crawl
         default: 25m
 
-concurrency: walk
-
 jobs:
+  markets:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: list
+        env:
+          ONLY: ${{ inputs.market }}
+        run: |
+          list=$(ls config | sed 's/\.json$//' | jq -R . | jq -sc --arg only "$ONLY" 'map(select($only == "" or . == $only))')
+          test "$list" != "[]"
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+
   walk:
+    needs: markets
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        market: ${{ fromJSON(needs.markets.outputs.list) }}
+    concurrency: walk-${{ matrix.market }}
     env:
       SUBSCRIPTION: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+      MARKET: ${{ matrix.market }}
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main # not the commit that queued this, which may lack newer prices
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
@@ -31,39 +55,50 @@ jobs:
       - name: Install Claude Code
         if: env.SUBSCRIPTION == 'true'
         run: npm install -g @anthropic-ai/claude-code@2.1.358
-      - name: Walk every market
+      - name: Walk
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CRAWL: ${{ inputs.crawl || '70m' }}
           HISTORY: ${{ inputs.history || '25m' }}
-        run: |
-          go build -o pricewalk .
-          mkdir -p _site && cp site/* _site/
-          for c in config/*.json; do ./pricewalk -config "$c" -crawl "$CRAWL" -history "$HISTORY" || touch failed; done
-          (cd _site && ls -d */ | tr -d / | jq -R . | jq -s . > markets.json)
+        run: go run . -config "config/$MARKET.json" -crawl "$CRAWL" -history "$HISTORY"
       - name: Commit prices
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet || git commit -m "prices $(date -u +%F)"
-          git pull --rebase && git push
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-      - name: Report a market that failed
-        run: test ! -e failed
+          git add "data/$MARKET"
+          git diff --cached --quiet && exit 0
+          git commit -m "prices $MARKET $(date -u +%F)"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i * 5)); done
+          exit 1
 
+  # Built from what is committed, so one market's bad day keeps the others online.
   publish:
     needs: walk
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    concurrency: publish
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: |
+          mkdir _site && cp site/* _site/
+          for c in config/*.json; do go run . -config "$c" -crawl 0 -history 0; done
+          (cd _site && ls -d */ | tr -d / | jq -R . | jq -s . > markets.json)
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
       - id: deploy
         uses: actions/deploy-pages@v5

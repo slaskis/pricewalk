@@ -120,6 +120,7 @@ func extract(body, path string, rule *Rule) *Page {
 			o.Currency = cur
 		}
 		o.GTIN = cleanGTIN(o.GTIN)
+		o.Cond = condition(o.Label, p.Name, path, o.Cond)
 		if len(p.Offers) == 1 && o.Key == "" {
 			o.Key = "single"
 		}
@@ -135,6 +136,34 @@ func extract(body, path string, rule *Rule) *Page {
 		return nil
 	}
 	return p
+}
+
+var (
+	newRe  = regexp.MustCompile(`(?i)\b(brand new|new|sealed)\b`)
+	condRe = []struct {
+		name string
+		re   *regexp.Regexp
+	}{
+		{"refurbished", regexp.MustCompile(`(?i)\b(refurb\w*|renewed|recertified|reconditioned|RefurbishedCondition)\b`)},
+		{"open box", regexp.MustCompile(`(?i)\bopen[- ]box\b`)},
+		{"used", regexp.MustCompile(`(?i)\b(used|pre[- ]?(owned|played|loved)|second[- ]?hand|loose (cart\w*|disc|disk)|complete in box|cib|(cart|cartridge|disc|disk|game) only|no (box|manual|case)|UsedCondition|DamagedCondition)\b`)},
+	}
+)
+
+// condition reads what is said closest to the variant first. Shops often tag a
+// whole page as new while offering a "Pre-Owned" option on it.
+func condition(label, name, path, schema string) string {
+	for i, s := range []string{label, name, strings.ReplaceAll(path, "/", " "), schema} {
+		for _, c := range condRe {
+			if c.re.MatchString(s) {
+				return c.name
+			}
+		}
+		if i == 0 && newRe.MatchString(s) {
+			return ""
+		}
+	}
+	return ""
 }
 
 // cleanGTIN pads a barcode to 14 digits and drops it if the check digit is wrong.
@@ -226,7 +255,7 @@ func withShopify(p *Page, body string) *Page {
 		for i := range p.Offers { // keep codes and stock from the structured data
 			for _, o := range old.Offers {
 				if o.Key == p.Offers[i].Key || o.SKU != "" && o.SKU == p.Offers[i].SKU {
-					p.Offers[i].GTIN, p.Offers[i].MPN, p.Offers[i].Out = o.GTIN, o.MPN, o.Out
+					p.Offers[i].GTIN, p.Offers[i].MPN, p.Offers[i].Out, p.Offers[i].Cond = o.GTIN, o.MPN, o.Out, o.Cond
 				}
 			}
 		}
@@ -272,7 +301,7 @@ func fromMicrodata(body string) *Page {
 		}
 		m := props(body[x[0]:end])
 		o := Offer{Currency: strings.ToUpper(m["pricecurrency"]), Price: parsePrice(m["price"]),
-			Out: isOut(m["availability"]), Variant: Variant{SKU: m["sku"], MPN: m["mpn"], Label: m["name"]}}
+			Out: isOut(m["availability"]), Variant: Variant{SKU: m["sku"], MPN: m["mpn"], Label: m["name"], Cond: m["itemcondition"]}}
 		for _, k := range []string{"gtin14", "gtin13", "gtin12", "gtin8", "gtin"} {
 			if o.GTIN == "" {
 				o.GTIN = m[k]
@@ -505,6 +534,7 @@ func addOffers(p *Page, v any, base Variant) {
 		}
 		if o.Price > 0 {
 			o.Out = isOut(text(m["availability"]))
+			o.Cond = text(m["itemCondition"])
 			p.Offers = append(p.Offers, o)
 		}
 	}

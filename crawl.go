@@ -162,10 +162,10 @@ func (a *App) miss(p *Product) {
 
 // find pairs an offer with a variant we know, by the best identifier both have.
 func (p *Product) find(o Offer, only bool) *Variant {
-	if only && len(p.Variants) == 1 {
+	if only && len(p.Variants) == 1 && (p.Variants[0].Cond == o.Cond || p.Variants[0].Key == o.Key) {
 		return &p.Variants[0]
 	}
-	for _, get := range []func(Variant) string{
+	for i, get := range []func(Variant) string{
 		func(v Variant) string { return v.Key },
 		func(v Variant) string { return v.SKU },
 		func(v Variant) string { return v.GTIN },
@@ -176,9 +176,10 @@ func (p *Product) find(o Offer, only bool) *Variant {
 		if want == "" {
 			continue
 		}
-		for i := range p.Variants {
-			if get(p.Variants[i]) == want {
-				return &p.Variants[i]
+		for j := range p.Variants {
+			// A used copy shares its barcode with a new one, but never its key.
+			if v := &p.Variants[j]; get(*v) == want && (i == 0 || v.Cond == o.Cond) {
+				return v
 			}
 		}
 	}
@@ -200,6 +201,9 @@ func (a *App) record(p *Product, pg *Page, date, src string) int {
 			continue
 		}
 		v := p.find(o, len(pg.Offers) == 1)
+		if v != nil && src != "" && v.Cond != o.Cond {
+			continue
+		}
 		if v == nil {
 			if src != "" {
 				continue
@@ -213,6 +217,7 @@ func (a *App) record(p *Product, pg *Page, date, src string) int {
 		here[v.Key] = true
 		if src == "" { // pages gain identifiers over time
 			v.Label, v.SKU = cmp.Or(o.Label, v.Label), cmp.Or(o.SKU, v.SKU)
+			v.Cond = o.Cond
 			v.GTIN, v.MPN = cmp.Or(o.GTIN, v.GTIN), cmp.Or(o.MPN, v.MPN)
 		}
 		q, u := packSize(pg.Name, o.Label)
@@ -233,6 +238,9 @@ func (a *App) record(p *Product, pg *Page, date, src string) int {
 func (a *App) consider(s *Shop, b sample) bool {
 	pg := extract(b.body, b.path, s.Rule)
 	if pg == nil || pg.Offers[0].Currency != "" && pg.Offers[0].Currency != s.Currency {
+		return false
+	}
+	if a.cfg.exclude != nil && a.cfg.exclude.MatchString(pg.Name) {
 		return false
 	}
 	p := &Product{Host: s.Host, Path: b.path, Name: pg.Name, Brand: pg.Brand, Country: s.Country, Currency: s.Currency,

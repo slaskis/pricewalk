@@ -453,3 +453,75 @@ var meta = {"product":{"vendor":"Ugly","variants":[{"id":11,"price":5999,"name":
 		t.Errorf("28M is a rod power, got %v %s", q, u)
 	}
 }
+
+func TestCondition(t *testing.T) {
+	for _, c := range []struct{ label, name, path, schema, want string }{
+		{"Pre-Owned", "Mario Kart 8", "/products/mk8", "https://schema.org/NewCondition", "used"},
+		{"New", "Mario Kart 8 (Used)", "/products/mk8", "https://schema.org/UsedCondition", ""},
+		{"", "Mario Kart 8", "/used-games/mk8", "", "used"},
+		{"", "Mario Kart 8", "/mk8", "https://schema.org/UsedCondition", "used"},
+		{"Certified Refurbished", "PS5", "/ps5", "", "refurbished"},
+		{"", "New Super Mario Bros", "/x", "", ""},
+		{"New Penny", "Worm", "/x", "", ""},
+		{"", "Loose Strand Flash", "/x", "", ""},
+	} {
+		if got := condition(c.label, c.name, c.path, c.schema); got != c.want {
+			t.Errorf("%+v: got %q", c, got)
+		}
+	}
+}
+
+func TestGamesMatching(t *testing.T) {
+	cfg, err := loadConfig("config/games-na.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	const code = "00045496590420"
+	page := func(host, name string, vs ...Variant) *Product {
+		return &Product{Host: host, Path: "/p", Name: name, Variants: vs}
+	}
+	st := &Store{Products: []*Product{
+		page("a", "Mario Kart 8", Variant{Key: "new", GTIN: code}, Variant{Key: "old", GTIN: code, Cond: "used"}),
+		page("b", "Mario Kart 8", Variant{Key: "new", GTIN: code}),
+		page("c", "Mario Kart 8 used", Variant{Key: "old", GTIN: code, Cond: "used"}),
+		page("d", "Hades - PS5", Variant{Key: "1"}),
+		page("e", "Hades PlayStation 5", Variant{Key: "1"}),
+		page("f", "Hades PS4", Variant{Key: "1"}),
+		page("g", "Hades Deluxe - PS5", Variant{Key: "1"}),
+	}, Matches: map[string][][2]string{"d/p|e/p": {{"1", "1"}}, "d/p|f/p": {{"1", "1"}}, "e/p|g/p": {{"1", "1"}}}}
+	var got []string
+	for _, g := range groups(cfg, st) {
+		s := ""
+		for _, r := range g {
+			s += r.p.Host + r.v.Cond + " "
+		}
+		got = append(got, strings.TrimSpace(s))
+	}
+	if want := "a b|aused cused|d e|f|g"; strings.Join(got, "|") != want {
+		t.Errorf("got %v want %s", got, want)
+	}
+	for name, want := range map[string]string{"Hades - Nintendo Switch": "Switch", "DualSense Controller PS5": "Accessories",
+		"PlayStation 5 Slim Console": "Consoles", "Halo Infinite (Xbox Series X)": "Xbox"} {
+		if got := cfg.classify(name, ""); got != want {
+			t.Errorf("%s: %s", name, got)
+		}
+		if cfg.exclude.MatchString(name) {
+			t.Errorf("%s excluded", name)
+		}
+	}
+	for _, name := range []string{"Zelda - N64", "Halo 3 Xbox 360", "$50 eShop Gift Card", "God of War PS2", "Nintendo 3DS XL"} {
+		if !cfg.exclude.MatchString(name) {
+			t.Errorf("%s should be left out", name)
+		}
+	}
+	l := newLexicon()
+	l.add(page("a", "Hades"))
+	if l.score("b", "hades") < similar || l.score("a", "hades") != 0 {
+		t.Error("one-word title not found")
+	}
+	// A used offer must not take over the new one that has the same barcode.
+	p := page("a", "X", Variant{Key: "1", GTIN: code})
+	if p.find(Offer{Variant: Variant{Key: "2", GTIN: code, Cond: "used"}}, true) != nil {
+		t.Error("used offer recorded as new")
+	}
+}

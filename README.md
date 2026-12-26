@@ -49,7 +49,14 @@ It follows robots.txt, names itself and links to the repo, and waits at least 10
 
 ## Add a market
 
-Copy `config/fishing-na.json` to, say, `config/coffee-eu.json`, and change the topic, countries, seeds and categories. With a model, `seeds` can be empty. Each config runs one after another, so past two or three markets split them into parallel jobs.
+Copy `config/fishing-na.json` to, say, `config/coffee-eu.json`, and change the topic, countries, seeds and categories. With a model, `seeds` can be empty. Markets run side by side in their own jobs.
+
+Optional config for markets that need it:
+
+- `exclude`: a pattern for product names to leave out.
+- `traits`: named patterns, such as platforms and editions. Two variants only match by a model's say-so when they agree on every trait. A shared barcode still wins.
+
+Used, refurbished and open-box offers are recognised from the option, name, address or page data. They are compared only with each other and stay out of the index. A shop that sells used goods without saying so can't be told apart.
 
 ## Files
 
