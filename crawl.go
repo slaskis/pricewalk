@@ -241,7 +241,7 @@ func (a *App) record(p *Product, pg *Page, date, src string) int {
 // consider adds a page to the panel if it is a product we have room for. A
 // product that another shop also seems to sell gets extra room.
 func (a *App) consider(s *Shop, b sample) bool {
-	if shelfRe.MatchString(b.path) {
+	if shelfRe.MatchString(b.path) || foreign(s.Country, b.path) {
 		return false
 	}
 	pg := extract(b.body, b.path, s.Rule)
@@ -252,7 +252,7 @@ func (a *App) consider(s *Shop, b sample) bool {
 		return false
 	}
 	p := &Product{Host: s.Host, Path: b.path, Name: pg.Name, Brand: pg.Brand, Country: s.Country, Currency: s.Currency,
-		Category: a.cfg.classify(pg.Name, b.foundOn), Added: a.today}
+		Category: a.cfg.classify(pg.Name, b.foundOn), Added: a.today, New: true}
 	a.mu.Lock()
 	n := 0
 	var old *Product
@@ -274,7 +274,7 @@ func (a *App) consider(s *Shop, b sample) bool {
 	}
 	if old != nil {
 		p = old
-		p.Retired, p.Misses = "", 0
+		p.Retired, p.Misses, p.New = "", 0, true
 	} else {
 		a.st.Products = append(a.st.Products, p)
 	}
@@ -370,7 +370,7 @@ func (a *App) explore(ctx context.Context, s *Shop, panel []*Product) (w walk) {
 		}
 		storefronts(body, s.Host, w.stores)
 		for _, to := range links(body, s.Host, path) {
-			if seen[to] {
+			if seen[to] || foreign(s.Country, to) {
 				continue
 			}
 			seen[to] = true
@@ -379,7 +379,11 @@ func (a *App) explore(ctx context.Context, s *Shop, panel []*Product) (w walk) {
 			if strings.Contains(to, "/products/") {
 				x.score += 2
 			}
-			if a.cfg.classify("", to) != unsorted {
+			// Matters most in general stores, where few shelves are ours.
+			if a.cfg.onTopic(to) {
+				x.score += 3
+			}
+			if a.cfg.onTopic(path) {
 				x.score++
 			}
 			a.mu.Lock()

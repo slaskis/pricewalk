@@ -41,7 +41,30 @@ func newFetcher(agent string, delay time.Duration, rt http.RoundTripper) *Fetche
 	}
 }
 
-func bareHost(h string) string { return strings.TrimPrefix(strings.ToLower(h), "www.") }
+func bareHost(h string) string {
+	return strings.TrimSuffix(strings.TrimPrefix(strings.ToLower(h), "www."), ":443")
+}
+
+var localeRe = regexp.MustCompile(`(?i)^/([a-z]{2})(?:[-_]([a-z]{2}))?(?:/|$)`)
+
+const locales = " en fr de sv se no nb nn da dk fi nl be it es pt pl cs cz sk hu at ch uk gb us ca ie eu au nz jp "
+
+// foreign spots the parts of a shop meant for other countries or languages, such
+// as /en/ in a German shop. They repeat the same products.
+func foreign(country, path string) bool {
+	m := localeRe.FindStringSubmatch(path)
+	if m == nil {
+		return false
+	}
+	own := map[string]string{"US": " us en ", "CA": " ca en ", "GB": " gb uk en ", "DE": " de ", "SE": " se sv "}[country]
+	for _, x := range m[1:] {
+		x = " " + strings.ToLower(x) + " "
+		if x != "  " && strings.Contains(locales, x) && !strings.Contains(own, x) {
+			return true
+		}
+	}
+	return false
+}
 
 // wait spaces out requests to one host.
 func (f *Fetcher) wait(ctx context.Context, host string, d time.Duration) error {

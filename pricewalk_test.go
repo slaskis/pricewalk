@@ -768,3 +768,38 @@ func BenchmarkLexicon(b *testing.B) {
 		l.score("x", "/products/brand7-model1207-spinning-reel-size-3")
 	}
 }
+
+func TestForeign(t *testing.T) {
+	for in, want := range map[string]bool{"DE /en/product/1": true, "DE /produkt/1": false, "SE /se/x": false, "SE /no/x": true, "SE /sv-se/x": false, "CA /en-us/x": true,
+		"CA /en-ca/x": false, "CA /fr/x": true, "US /products/x": false, "GB /uk": false, "GB /tv/x": false} {
+		if got := foreign(in[:2], in[3:]); got != want {
+			t.Errorf("%s: %v", in, got)
+		}
+	}
+	if bareHost("www.kjell.com:443") != "kjell.com" {
+		t.Error("a port is not another shop")
+	}
+}
+
+func TestSortProducts(t *testing.T) {
+	cfg, err := loadMarket("games-eu")
+	if err != nil {
+		t.Fatal(err)
+	}
+	asked := 0
+	mux := http.NewServeMux()
+	mux.HandleFunc("/v1/messages", func(rw http.ResponseWriter, r *http.Request) {
+		asked++
+		json.NewEncoder(rw).Encode(map[string]any{"stop_reason": "end_turn", "content": []any{map[string]string{"type": "text", "text": `{"0":"` + excluded + `","1":"Switch","2":"Nonsense"}`}}})
+	})
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+	st := &Store{Products: []*Product{{Name: "Arbeitshandschuhe", Category: "Accessories", New: true}, {Name: "Mario", Category: unsorted, New: true},
+		{Name: "Odd", Category: "Xbox", New: true}, {Name: "Known", Category: "Xbox"}}}
+	a := &App{cfg: cfg, st: st, today: "2026-12-26", llm: &LLM{url: srv.URL, key: "k", client: srv.Client()}}
+	a.sortProducts(context.Background())
+	p := st.Products
+	if asked != 1 || p[0].Retired == "" || p[1].Category != "Switch" || p[1].New || !p[2].New || p[2].Category != "Xbox" || p[3].Category != "Xbox" {
+		t.Errorf("%d %+v %+v %+v", asked, p[0], p[1], p[2])
+	}
+}

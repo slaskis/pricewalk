@@ -100,6 +100,7 @@ type Product struct {
 	Country  string    `json:"country"`
 	Currency string    `json:"currency"`
 	Added    string    `json:"added"`
+	New      bool      `json:"new,omitempty"` // category is a guess that no model has checked
 	Misses   int       `json:"misses,omitempty"`
 	Retired  string    `json:"retired,omitempty"`
 	Variants []Variant `json:"variants"`
@@ -213,6 +214,12 @@ func (c *Config) traitsOf(name string) string {
 
 // classify is first match wins on names. On URLs, where "rods-reels" is
 // common, it only answers when exactly one category matches.
+// onTopic tells whether an address mentions any of the categories.
+func (c *Config) onTopic(path string) bool {
+	path = fold(strings.NewReplacer("-", " ", "/", " ", "_", " ", ".", " ").Replace(path))
+	return slices.ContainsFunc(c.Categories, func(k Category) bool { return k.re.MatchString(path) })
+}
+
 func (c *Config) classify(name, foundOn string) string {
 	for _, k := range c.Categories {
 		if k.re.MatchString(fold(name)) {
