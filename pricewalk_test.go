@@ -1,9 +1,11 @@
 package main
 
 import (
+	"archive/zip"
 	"bytes"
 	"compress/gzip"
 	"context"
+	"encoding/csv"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -602,5 +604,45 @@ func TestSearchDB(t *testing.T) {
 select gap, shops from item; select count(*), sum(old) from price; select topic from meta`).CombinedOutput()
 	if want := "3|5.0|new,used\n100.0|2\n2|1\nit's games\n"; err != nil || string(out) != want {
 		t.Errorf("got %s want %s (%v)", out, want, err)
+	}
+}
+
+func TestDataset(t *testing.T) {
+	cfg, err := loadConfig("config/fishing-na.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	v := []Variant{{Key: "1", Label: `7'0", "blue"`, GTIN: "00043178228289"}}
+	a, b := &Product{Host: "a.com", Path: "/x", Name: "Rod, long", Category: "Rods", Currency: "USD", Variants: v}, &Product{Host: "b.ca", Path: "/y", Name: "Rod", Category: "Rods", Currency: "CAD", Variants: v, Retired: "2026-01-02"}
+	junk := &Product{Host: "b.ca", Path: "/mug", Category: excluded, Variants: v}
+	st := &Store{Products: []*Product{a, b, junk}, last: map[string][2]Obs{}}
+	obs := []Obs{{Date: "2025-01-01", ID: a.VID(v[0]), Price: 9.5, Src: "cc"}, {Date: "2026-01-01", ID: b.VID(v[0]), Price: 12, Qty: 3, Unit: "pc", Out: true}, {Date: "2026-01-01", ID: junk.VID(v[0]), Price: 1}}
+	dir := t.TempDir()
+	if err := writeDataset(dir, "m", "2026-01-02", cfg, st, obs, []Series{{Region: "ALL", Points: []Point{{"2026-01-01", 100, 5}}}}); err != nil {
+		t.Fatal(err)
+	}
+	z, err := zip.OpenReader(dir + "/pricewalk-m.zip")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer z.Close()
+	got := map[string][][]string{}
+	for _, f := range z.File {
+		if strings.HasSuffix(f.Name, ".csv") {
+			r, _ := f.Open()
+			if got[f.Name], err = csv.NewReader(r).ReadAll(); err != nil {
+				t.Fatal(f.Name, err)
+			}
+		}
+	}
+	o, p := got["offers.csv"], got["prices.csv"]
+	if len(o) != 3 || o[1][8] != v[0].Label || o[1][12] != "09.2.2.1" || o[1][15] != "true" || o[2][15] != "false" {
+		t.Errorf("offers: %q", o)
+	}
+	if len(p) != 3 || p[1][0] != o[1][0] || p[1][6] != "commoncrawl" || p[2][3] != "3" || p[2][5] != "false" {
+		t.Errorf("prices: %q", p)
+	}
+	if i := got["index.csv"]; len(i) != 2 || i[1][2] != "ALL" || i[1][3] != "09.2.2.1" {
+		t.Errorf("index: %q", i)
 	}
 }

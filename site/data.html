@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricewalk data</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<nav><a href="index.html">Index</a><a href="compare.html">Compare</a><a href="data.html" aria-current="page">Data</a></nav>
+<h1>Open price data</h1>
+<p>Every price Pricewalk has collected, updated daily. It is free to use for anything, with no conditions (CC0).</p>
+<div id="list"><p class="soft">Loading the downloads.</p></div>
+<h2>What's in the zip</h2>
+<div class="scroll"><table><tbody>
+<tr><td><b>offers.csv</b></td><td class="wrap">Each variant in each shop: name, brand, barcode, category, COICOP code, and which offers are the same item</td></tr>
+<tr><td><b>prices.csv</b></td><td class="wrap">The price history. A row is written when a price changes, or after 30 days without a change</td></tr>
+<tr><td><b>index.csv</b></td><td class="wrap">The price index by date, country and category</td></tr>
+<tr><td><b>datapackage.json</b></td><td class="wrap">A description of every column</td></tr>
+<tr><td><b>METHOD.md</b></td><td class="wrap">How it is measured, and what it gets wrong</td></tr>
+</tbody></table></div>
+<h2>Before you rely on it</h2>
+<p>This is an experiment, not an official statistic. The sample is small, the category weights are guesses, and old prices only cover products that were still on sale when the project began.</p>
+<p><a href="https://github.com/slaskis/pricewalk/blob/main/METHOD.md">Read the full method and its known weaknesses</a>. The code is on <a href="https://github.com/slaskis/pricewalk">GitHub</a> under the MIT licence.</p>
+<script type="module">
+const el = (t, props = {}, ...kids) => { const e = Object.assign(document.createElement(t), props); e.append(...kids); return e };
+const get = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw Error(u + ' ' + r.status); return r.json() };
+const n = v => v.toLocaleString('en'), cap = s => s[0].toUpperCase() + s.slice(1);
+try {
+  const markets = await get('markets.json'), all = await Promise.all(markets.map(m => get(m + '/index.json')));
+  document.querySelector('#list').replaceChildren(...markets.map((m, i) => el('section', { className: 'market' },
+    el('h2', {}, cap(m.replace(/-na$/, ', North America').replace(/-/g, ' '))),
+    el('p', { className: 'soft' }, `${n(all[i].products)} products from ${n(all[i].shops)} shops, ${n(all[i].prices)} prices. COICOP ${all[i].coicop}. Updated ${all[i].updated}.`),
+    el('p', {}, el('a', { href: `${m}/pricewalk-${m}.zip`, download: '' }, 'Everything as CSV (zip)'), ' · ', el('a', { href: `${m}/index.csv`, download: `pricewalk-${m}-index.csv` }, 'Index only (CSV)'), ' · ', el('a', { href: `${m}/search.db`, download: `pricewalk-${m}.db` }, 'SQLite database')))));
+} catch (e) { document.querySelector('#list').textContent = 'The downloads could not be listed. Reload the page.'; console.error(e) }
+</script>
+</html>

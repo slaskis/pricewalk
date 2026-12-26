@@ -1,5 +1,6 @@
 {
   "topic": "new boxed video games for current consoles, plus consoles and accessories (not retro-only, not download codes)",
+  "coicop": "09.2.1.1",
   "countries": {"US": "USD", "CA": "CAD"},
   "seeds": [
     {"host": "www.gamestop.com", "country": "US"},

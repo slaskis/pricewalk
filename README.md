@@ -68,6 +68,16 @@ Used, refurbished and open-box offers are recognised from the option, name, addr
     data/<market>/matches.json    variants a model judged equal, by page pair; edit to correct it
     site/                         the web pages
 
+## Open data
+
+The [Data page](https://slaskis.github.io/pricewalk/data.html) has a daily download per market: offers, price history and index as CSV, with a description of every column. [METHOD.md](METHOD.md) says how it is measured and what it gets wrong.
+
+To add a market, give its config the right COICOP 2018 sub-class in `coicop`. A category can override it.
+
+## Licence
+
+The code is [MIT](LICENSE). The data, meaning everything under `data/` and the published downloads, is [CC0](data/LICENSE): no conditions. CC0 only waives the rights this project holds, not any that shops may have in their own catalogues.
+
 ## Search
 
 After each run, `sqlite3` builds one `search.db` per market, with full-text search. The Compare page downloads it whole and queries it in the browser with SQLite's own WebAssembly build, so there is no server. If a database outgrows that, the next step is fetching only parts of it with range requests.

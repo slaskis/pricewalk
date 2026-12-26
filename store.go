@@ -16,6 +16,7 @@ import (
 
 type Category struct {
 	Name   string  `json:"name"`
+	Coicop string  `json:"coicop"` // only where it differs from the market's
 	Weight float64 `json:"weight"`
 	Match  string  `json:"match"`
 	re     *regexp.Regexp
@@ -23,6 +24,7 @@ type Category struct {
 
 type Config struct {
 	Topic           string            `json:"topic"`
+	Coicop          string            `json:"coicop"`    // COICOP 2018 sub-class
 	Countries       map[string]string `json:"countries"` // country -> currency
 	Seeds           []Shop            `json:"seeds"`
 	TargetShops     int               `json:"target_shops"`

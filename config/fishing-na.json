@@ -1,5 +1,6 @@
 {
   "topic": "fishing gear and tackle",
+  "coicop": "09.2.2.1",
   "countries": {"US": "USD", "CA": "CAD"},
   "seeds": [
     {"host": "www.fishusa.com", "country": "US"},

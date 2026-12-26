@@ -1,0 +1,45 @@
+# How Pricewalk measures prices
+
+Pricewalk is an experimental, open price index for everyday goods, built from prices that shops publish on their own websites. It is not an official statistic.
+
+## Collecting
+
+- A crawler wanders each shop's own links at random, favouring links that mention a category, and follows a limited number of products per shop and category.
+- It returns to those products once a day and reads the price of every variant.
+- It obeys robots.txt, waits at least 10 seconds between pages, names itself, and leaves shops that turn it away.
+- Prices are as listed, in the shop's own currency and for buyers in its own country, before shipping. US prices exclude sales tax and Canadian prices exclude GST, PST and HST.
+- Products that turn out not to belong to the market are left out of the data.
+- Older prices come from copies of the same pages in Common Crawl.
+- A price is stored when it changes, or after 30 days without a change. Between two rows, the earlier price still applies.
+
+## The index
+
+- It is a chained Jevons index. Each product is compared with its own previous price, and the geometric mean of those ratios moves the category.
+- A product's variants are averaged first, so 60 colours of one lure count once.
+- Categories are combined with fixed weights.
+- Every series is 100 on its first date, when the category reached 5 products.
+- A product that isn't seen keeps its last price for 45 days, or 400 days if that price is from Common Crawl.
+- A price that more than triples, or falls below a third, counts only once it has been seen twice.
+- Pack sizes are used where the name states them, so a smaller pack at the same price is a rise.
+- Used, refurbished and open-box offers are in the data but not in the index.
+
+## Matching between shops
+
+Offers are matched by barcode, then by brand and maker's code, then by a language model that compares the remaining likely pairs. New and used are never matched. Editions, platforms and pack sizes must agree too, except that a shared barcode is trusted when only the wording differs and the prices are within 25%. Matching is not used in the index, so a wrong match cannot move it.
+
+## Classification
+
+Each category has a COICOP 2018 code, the classification used for official consumer price statistics. Products are sorted by keywords, and by a language model where those say nothing.
+
+## Known weaknesses
+
+- **The sample is small and not random.** It covers shops that allow crawlers and publish readable prices. Large chains are under-represented.
+- **The weights are guesses.** They are not based on household spending.
+- **History is biased.** Common Crawl prices only cover products still on sale when Pricewalk started, and there are very few from 2026. Changes appear on the date they were next seen, which can be months late.
+- **New models are not linked to old ones.** If a dearer model replaces an old one, that rise is missed. Goods that launch high and get discounted, such as games, will tend to show falling prices.
+- **Listed is not paid.** Coupons, member prices and shipping are not seen.
+- **Past values can change** while old prices are still being added, because the whole index is recalculated every day.
+
+## Licence
+
+The data is released under CC0 1.0: use it for anything, with no conditions. Credit is welcome but not required. CC0 can only waive the rights Pricewalk itself holds. Product names and trademarks belong to their owners, and shops may hold rights of their own in their catalogues.

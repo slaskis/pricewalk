@@ -32,6 +32,7 @@ type Mover struct {
 
 type Output struct {
 	Topic    string   `json:"topic"`
+	Coicop   string   `json:"coicop"`
 	Updated  string   `json:"updated"`
 	Shops    int      `json:"shops"`
 	Products int      `json:"products"`

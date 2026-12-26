@@ -113,7 +113,7 @@ func publish(cfg *Config, st *Store, dir, today string) error {
 	if err != nil {
 		return err
 	}
-	out := Output{Topic: cfg.Topic, Updated: today, Prices: len(obs)}
+	out := Output{Topic: cfg.Topic, Coicop: cfg.Coicop, Updated: today}
 	hosts := map[string]bool{}
 	for _, p := range st.Products {
 		if p.Retired == "" && p.Category != unsorted {
@@ -122,12 +122,26 @@ func publish(cfg *Config, st *Store, dir, today string) error {
 		}
 	}
 	out.Shops = len(hosts)
+	counted := map[string]bool{}
+	for _, p := range st.Products {
+		for _, v := range p.Variants {
+			counted[p.VID(v)] = p.Category != excluded
+		}
+	}
+	for _, o := range obs {
+		if counted[o.ID] {
+			out.Prices++
+		}
+	}
 	out.Series, out.Movers = buildIndex(cfg, st.Products, obs, today)
 	b, err := json.Marshal(out)
 	if err != nil {
 		return err
 	}
 	if err := writeFile(filepath.Join(dir, "index.json"), b); err != nil {
+		return err
+	}
+	if err := writeDataset(dir, filepath.Base(dir), today, cfg, st, obs, out.Series); err != nil {
 		return err
 	}
 	return writeSearch(dir, buildCompare(cfg, st, obs, today), obs)

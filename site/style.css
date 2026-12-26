@@ -31,3 +31,4 @@ input[type=number]{font:inherit;color:inherit;background:var(--bg);border:1px so
 #more{display:none;margin:0}
 @media (max-width:480px){#more{display:block;grid-column:1/-1} form.pick:not(.open)>:not([type=search],#more){display:none} form.pick{display:grid;grid-template-columns:1fr 1fr} form.pick>*{min-width:0} form.pick input[type=search],.range{grid-column:1/-1}}
 details button{margin:0 0 18px} #foot{margin-top:28px}
+td.wrap{text-align:left;white-space:normal} .market h2{margin:26px 0 2px} td b{font-weight:600}
