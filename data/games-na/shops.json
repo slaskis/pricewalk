@@ -3,9 +3,9 @@
   "host": "www.ebgames.ca",
   "country": "CA",
   "currency": "CAD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "beatgoeson.com",
@@ -19,9 +19,9 @@
   "host": "retrododo.com",
   "country": "CA",
   "currency": "CAD",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-26",
-  "dry_runs": 2,
+  "dry_runs": 3,
   "learned": "2026-12-26"
  },
  {
@@ -59,7 +59,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.bestbuy.ca",
