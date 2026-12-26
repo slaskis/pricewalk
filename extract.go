@@ -319,6 +319,9 @@ func fromMicrodata(body string) *Page {
 
 var productRe = regexp.MustCompile(`(?i)itemtype\s*=\s*["']https?://schema\.org/Product["']`)
 
+// shelfRe matches addresses that are shelves, not products, in most shop systems.
+var shelfRe = regexp.MustCompile(`(?i)/(category|categorie|categories|collections?)/`)
+
 // isListing spots category pages: several products, whose names have little to
 // do with the heading.
 func isListing(p *Page, body string) bool {

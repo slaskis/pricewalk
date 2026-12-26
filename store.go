@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -261,6 +262,8 @@ func openStore(dir string, cfg *Config, today string) (*Store, error) {
 	if s.Products, err = readLines[*Product](dir + "/products.jsonl"); err != nil {
 		return nil, err
 	}
+	// Shelves that an earlier version took for products.
+	s.Products = slices.DeleteFunc(s.Products, func(p *Product) bool { return shelfRe.MatchString(p.Path) })
 	for _, seed := range cfg.Seeds {
 		s.addShop(cfg, seed.Host, seed.Country, today)
 	}

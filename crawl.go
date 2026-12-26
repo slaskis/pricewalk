@@ -236,6 +236,9 @@ func (a *App) record(p *Product, pg *Page, date, src string) int {
 // consider adds a page to the panel if it is a product we have room for. A
 // product that another shop also seems to sell gets extra room.
 func (a *App) consider(s *Shop, b sample) bool {
+	if shelfRe.MatchString(b.path) {
+		return false
+	}
 	pg := extract(b.body, b.path, s.Rule)
 	if pg == nil || pg.Offers[0].Currency != "" && pg.Offers[0].Currency != s.Currency {
 		return false
