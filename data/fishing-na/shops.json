@@ -43,7 +43,8 @@
   "country": "US",
   "currency": "USD",
   "status": "active",
-  "added": "2026-12-25"
+  "added": "2026-12-25",
+  "refusals": 1
  },
  {
   "host": "www.basspro.com",
