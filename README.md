@@ -67,3 +67,18 @@ Used, refurbished and open-box offers are recognised from the option, name, addr
     data/<market>/prices/         one line per price change (or 30 quiet days), one file per month
     data/<market>/matches.json    variants a model judged equal, by page pair; edit to correct it
     site/                         the web pages
+
+## Search
+
+After each run, `sqlite3` builds one `search.db` per market, with full-text search. The Compare page downloads it whole and queries it in the browser with SQLite's own WebAssembly build, so there is no server. If a database outgrows that, the next step is fetching only parts of it with range requests.
+
+It is an ordinary SQLite file, so you can download it from the page and ask your own questions:
+
+```sql
+-- the cheapest shop for each variant sold in two or more
+select i.name, o.label, o.shop, o.cur, min(o.eur) as eur
+from offer o join item i on i.id = o.item
+where o.out = 0 group by o.item, o.row having count(distinct o.shop) > 1;
+```
+
+`eur` is the price in euros, for comparing across currencies. The `price` table holds each offer's history; `old = 1` marks prices from Common Crawl.
