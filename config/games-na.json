@@ -1,7 +1,12 @@
 {
   "topic": "new boxed video games for current consoles, plus consoles and accessories (not retro-only, not download codes)",
   "countries": {"US": "USD", "CA": "CAD"},
-  "seeds": [],
+  "seeds": [
+    {"host": "www.gamestop.com", "country": "US"},
+    {"host": "www.jnlgame.com", "country": "US"},
+    {"host": "www.videogamesplus.ca", "country": "CA"},
+    {"host": "pnpgamesonline.com", "country": "CA"}
+  ],
   "target_shops": 12,
   "per_shop_category": 12,
   "explore_pages": 100,
@@ -31,7 +36,7 @@
     "import": "\\b(import|pal|japan(ese)?|asia(n)?|europe(an)?|region free)\\b"
   },
   "categories": [
-    {"name": "Accessories", "weight": 1, "match": "\\b(controllers?|joy-?cons?|gamepads?|dualsense|dualshock|headsets?|docks?|docking|charg(er|ers|ing)|carrying case|travel case|screen protectors?|memory cards?|microsd|racing wheels?|thumb grips?|cables?|adapters?|stands?|skins?)\\b"},
+    {"name": "Accessories", "weight": 1, "match": "\\b(controllers?|joy-?cons?|gamepads?|dualsense|dualshock|headsets?|docks?|docking|charg(er|ers|ing)|(carry|carrying|travel|protective) case|straps?|facial interface|clip|batter(y|ies)|protection|screen protectors?|memory cards?|microsd|racing wheels?|thumb grips?|cables?|adapters?|stands?|skins?)\\b"},
     {"name": "Consoles", "weight": 1.5, "match": "\\b(consoles?|switch (oled|lite)( model)?$|playstation 5 (pro|slim)|ps5 (pro|slim))\\b"},
     {"name": "Switch", "weight": 2, "match": "\\bswitch\\b"},
     {"name": "PlayStation", "weight": 2, "match": "\\b(ps ?[45]|playstation)\\b"},
