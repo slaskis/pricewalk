@@ -94,9 +94,12 @@ jobs:
           go-version-file: go.mod
           cache: false
       - run: |
+          command -v sqlite3 || sudo apt-get install -y sqlite3
           mkdir _site && cp site/* _site/
+          npm pack -s @sqlite.org/sqlite-wasm@3.55.0-build1 && tar xzf sqlite.org-*.tgz
+          mkdir _site/sqlite && cp package/dist/*.mjs package/dist/*.js package/dist/*.wasm _site/sqlite/ && rm _site/sqlite/node.mjs
           for c in config/*.json; do go run . -config "$c" -crawl 0 -history 0; done
-          (cd _site && ls -d */ | tr -d / | jq -R . | jq -s . > markets.json)
+          ls config | sed 's/\.json$//' | jq -R . | jq -s . > _site/markets.json
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

@@ -130,10 +130,7 @@ func publish(cfg *Config, st *Store, dir, today string) error {
 	if err := writeFile(filepath.Join(dir, "index.json"), b); err != nil {
 		return err
 	}
-	if b, err = json.Marshal(buildCompare(cfg, st, obs, today)); err != nil {
-		return err
-	}
-	return writeFile(filepath.Join(dir, "compare.json"), b)
+	return writeSearch(dir, buildCompare(cfg, st, obs, today), obs)
 }
 
 func checkURL(f *Fetcher, raw string) error {

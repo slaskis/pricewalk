@@ -25,3 +25,9 @@ summary span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums} su
 details .scroll{padding-bottom:18px} .low{font-weight:650} .out{color:var(--soft)} td small{display:block;color:var(--soft);font-weight:400}
 button{font:inherit;color:inherit;background:none;border:1px solid var(--rule);border-radius:6px;padding:10px 16px;margin-top:20px;cursor:pointer}
 :focus-visible{outline:2px solid var(--line);outline-offset:2px}
+[hidden]{display:none!important}
+input[type=number]{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;min-height:44px;width:0;flex:1 1 90px;min-width:0}
+.range{display:flex;gap:8px;flex:0 1 220px} form.pick input[type=search]{flex-basis:100%}
+#more{display:none;margin:0}
+@media (max-width:480px){#more{display:block;grid-column:1/-1} form.pick:not(.open)>:not([type=search],#more){display:none} form.pick{display:grid;grid-template-columns:1fr 1fr} form.pick>*{min-width:0} form.pick input[type=search],.range{grid-column:1/-1}}
+details button{margin:0 0 18px} #foot{margin-top:28px}

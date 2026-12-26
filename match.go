@@ -148,13 +148,21 @@ func groups(cfg *Config, st *Store) [][]ref {
 		}
 	}
 	traits := func(i int) string { return cfg.traitsOf(refs[i].p.Name + " " + refs[i].v.Label) }
-	// Shops mistype barcodes too. When the edition and the price both disagree,
-	// believe those instead.
+	price := func(i int) Obs { return st.last[refs[i].p.VID(refs[i].v)][1] }
+	packs := func(i, j int) bool { // both say how many are in the pack, and disagree
+		x, y := price(i), price(j)
+		return x.Qty > 0 && y.Qty > 0 && x.Unit == y.Unit && x.Qty != y.Qty
+	}
+	// Shops mistype barcodes too, or reuse a single's for a three-pack. When the
+	// edition or pack and also the price disagree, believe those instead.
 	doubtful := func(i, j int) bool {
-		if traits(i) == traits(j) {
+		x, y := price(i), price(j)
+		if packs(i, j) {
+			return true
+		}
+		if traits(i) == traits(j) && x.Qty == y.Qty {
 			return false
 		}
-		x, y := st.last[refs[i].p.VID(refs[i].v)][1], st.last[refs[j].p.VID(refs[j].v)][1]
 		fx, fy := st.FX.Rates[x.Currency], st.FX.Rates[y.Currency]
 		if x.Price == 0 || y.Price == 0 || fx == 0 || fy == 0 {
 			return false
@@ -197,7 +205,7 @@ func groups(cfg *Config, st *Store) [][]ref {
 		for _, m := range st.Matches[k] {
 			i, ok1 := at[x+"#"+m[0]]
 			j, ok2 := at[y+"#"+m[1]]
-			if ok1 && ok2 && traits(i) == traits(j) {
+			if ok1 && ok2 && traits(i) == traits(j) && !packs(i, j) {
 				join(i, j)
 			}
 		}
@@ -354,42 +362,43 @@ func (a *App) fx(ctx context.Context) {
 }
 
 type cOffer struct {
-	Shop  int     `json:"s"`
-	Path  string  `json:"u"`
-	Price float64 `json:"p"`
-	Was   float64 `json:"w,omitempty"` // previous price
-	Since string  `json:"d,omitempty"` // when it last changed
-	Out   bool    `json:"o,omitempty"`
+	Shop  int
+	Path  string
+	Price float64
+	Was   float64 // previous price
+	Since string  // when it last changed
+	Out   bool
+	Qty   float64
+	Unit  string
+	vid   string
 }
 
 type cRow struct {
-	Label  string   `json:"l"`
-	Qty    float64  `json:"q,omitempty"`
-	Unit   string   `json:"n,omitempty"`
-	Cond   string   `json:"c,omitempty"`
-	Offers []cOffer `json:"o"`
+	Label  string
+	Cond   string
+	Offers []cOffer
 }
 
 type cItem struct {
-	Name     string `json:"name"`
-	Brand    string `json:"brand,omitempty"`
-	Category string `json:"cat"`
-	Shops    int    `json:"shops"` // shops selling at least one identical variant
-	Rows     []cRow `json:"rows"`
+	Name     string
+	Brand    string
+	Category string
+	Shops    int // shops selling at least one identical variant
+	Rows     []cRow
 }
 
 type cShop struct {
-	Host     string `json:"host"`
-	Country  string `json:"country"`
-	Currency string `json:"currency"`
+	Host     string
+	Country  string
+	Currency string
 }
 
 type Compare struct {
-	Topic   string  `json:"topic"`
-	Updated string  `json:"updated"`
-	FX      FX      `json:"fx"`
-	Shops   []cShop `json:"shops"`
-	Items   []cItem `json:"items"`
+	Topic   string
+	Updated string
+	FX      FX
+	Shops   []cShop
+	Items   []cItem
 }
 
 // buildCompare lines up pages that share a variant, with one row per variant.
@@ -445,18 +454,19 @@ func buildCompare(cfg *Config, st *Store, obs []Obs, today string) Compare {
 				out.Shops = append(out.Shops, cShop{r.p.Host, r.p.Country, r.p.Currency})
 			}
 			now := h[len(h)-1]
-			o := cOffer{Shop: i, Path: r.p.Path, Price: now.Price, Out: now.Out}
+			o := cOffer{Shop: i, Path: r.p.Path, Price: now.Price, Out: now.Out, Qty: now.Qty, Unit: now.Unit, vid: r.p.VID(r.v)}
 			if _, err := strconv.ParseInt(r.v.Key, 10, 64); err == nil && strings.Contains(path.Dir(r.p.Path), "/products") {
 				o.Path += "?variant=" + r.v.Key
 			}
 			if len(h) > 1 {
 				o.Was, o.Since = h[len(h)-2].Price, now.Date
 			}
-			if len(r.v.Label) > len(row.Label) {
-				row.Label = r.v.Label
+			label := r.v.Label
+			if label == "" && len(r.p.Variants) > 1 {
+				label = r.v.SKU // better than three rows that all say nothing
 			}
-			if row.Qty == 0 {
-				row.Qty, row.Unit = now.Qty, now.Unit
+			if len(label) > len(row.Label) {
+				row.Label = label
 			}
 			hosts[r.p.Host] = true
 			row.Offers = append(row.Offers, o)

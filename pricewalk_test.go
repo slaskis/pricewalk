@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"os/exec"
 	"slices"
 	"strings"
 	"sync/atomic"
@@ -32,7 +33,7 @@ func TestParsePrice(t *testing.T) {
 func TestPackSize(t *testing.T) {
 	for in, want := range map[string]string{
 		"Senko 5in 10 Pack": "10pc", "Senko 5in 8pk": "8pc", "PowerPro Braid 20lb 150 yds": "150yd",
-		"Ned Rig 1/4 oz": "0", "Worm 10pk (2 pack)": "0", "Medium rod 7'": "0",
+		"Ned Rig 1/4 oz": "0", "GCX Rod 9ft 2pc": "0", "Hooks 25 pcs": "25pc", "Laguna Rod 3 Pack": "3pc", "Worm 10pk (2 pack)": "0", "Medium rod 7'": "0",
 	} {
 		q, u := packSize(in, "")
 		if got := fmt.Sprint(q) + u; got != want {
@@ -564,5 +565,42 @@ func TestDoubtfulBarcode(t *testing.T) {
 			{Host: "b", Path: "/p", Name: "Fate PS5", Variants: v}, {Host: "c", Path: "/p", Name: "Fate PlayStation 5", Variants: v}}}
 	if g := groups(cfg, st); len(g) != 2 {
 		t.Errorf("%d groups, want the limited edition alone", len(g))
+	}
+	// A three-pack with the single's barcode, then a shop that just omits "10 pk".
+	name := func(host, n string, o Obs) {
+		st.Products = append(st.Products, &Product{Host: host, Path: "/p", Name: n, Variants: v})
+		st.last[host+"/p#1"] = [2]Obs{{}, o}
+	}
+	st.Products = nil
+	name("a", "Laguna Rod", Obs{Price: 40, Currency: "CAD"})
+	name("b", "Laguna Rod 3 Pack", Obs{Price: 100, Currency: "USD", Qty: 3, Unit: "pc"})
+	if g := groups(cfg, st); len(g) != 2 {
+		t.Error("three-pack matched to a single")
+	}
+	st.Products = nil
+	name("a", "Worm", Obs{Price: 8.4, Currency: "CAD"})
+	name("b", "Worm 10 pk", Obs{Price: 6, Currency: "USD", Qty: 10, Unit: "pc"})
+	if g := groups(cfg, st); len(g) != 1 {
+		t.Error("same pack at the same price should match")
+	}
+}
+
+func TestSearchDB(t *testing.T) {
+	if _, err := exec.LookPath("sqlite3"); err != nil {
+		t.Skip("no sqlite3")
+	}
+	c := Compare{Topic: "it's games", FX: FX{Rates: map[string]float64{"USD": 1, "CAD": 1.5}},
+		Shops: []cShop{{"a.com", "US", "USD"}, {"b.ca", "CA", "CAD"}},
+		Items: []cItem{{Name: "Pokémon '); drop table offer;--", Brand: "Nintendo", Category: "Switch", Shops: 2, Rows: []cRow{
+			{Label: "Blue", Offers: []cOffer{{Shop: 0, Path: "/x", Price: 10, vid: "a"}, {Shop: 1, Path: "/y", Price: 30, vid: "b"}}},
+			{Label: "Blue", Cond: "used", Offers: []cOffer{{Shop: 0, Path: "/z", Price: 5, vid: "c"}}}}}}}
+	dir := t.TempDir()
+	if err := writeSearch(dir, c, []Obs{{Date: "2025-01-01", ID: "a", Price: 9, Src: "cc"}, {Date: "2026-01-01", ID: "a", Price: 10}, {Date: "2026-01-01", ID: "zz", Price: 1}}); err != nil {
+		t.Fatal(err)
+	}
+	out, err := exec.Command("sqlite3", dir+"/search.db", `select count(*), min(eur), group_concat(distinct cond) from offer where id in (select rowid from fts where fts match '"pokemon"* "blu"*');
+select gap, shops from item; select count(*), sum(old) from price; select topic from meta`).CombinedOutput()
+	if want := "3|5.0|new,used\n100.0|2\n2|1\nit's games\n"; err != nil || string(out) != want {
+		t.Errorf("got %s want %s (%v)", out, want, err)
 	}
 }

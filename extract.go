@@ -657,6 +657,9 @@ func packSize(name, label string) (float64, string) {
 		return 0, "" // none, or ambiguous
 	}
 	n, _ := strconv.ParseFloat(ms[0][1], 64)
+	if u := strings.ToLower(ms[0][2]); n <= 4 && (u == "pc" || u == "piece") {
+		return 0, "" // a rod that comes apart, not a pack
+	}
 	switch u := strings.ToLower(ms[0][2]); {
 	case n == 0:
 		return 0, ""
