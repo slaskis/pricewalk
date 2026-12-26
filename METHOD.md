@@ -29,7 +29,7 @@ Offers are matched by barcode, then by brand and maker's code, then by a languag
 
 ## Classification
 
-Each category has a COICOP 2018 code (a series that spans several has their common group), the classification used for official consumer price statistics. Products are sorted by keywords, and by a language model where those say nothing.
+Each category has a COICOP 2018 code (a series that spans several has their common group), the classification used for official consumer price statistics. Keywords make a first guess at a product's category, and a language model checks each new product once.
 
 ## Known weaknesses
 

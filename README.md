@@ -8,15 +8,15 @@ It follows fishing gear, video games, pet supplies and small appliances, in Nort
 
 1. Push this to a public GitHub repo. Standard runners are free there.
 2. In Settings > Pages, set the source to **GitHub Actions**.
-3. Optional: give it a model. Either run `claude setup-token` and save the result as the secret `CLAUDE_CODE_OAUTH_TOKEN` to use your Claude subscription, or add an `ANTHROPIC_API_KEY`. If both are there, the subscription wins. Without either, everything runs except finding new shops, writing rules for shops with no structured data, and sorting oddly named products.
+3. Optional: give it a model. Either run `claude setup-token` and save the result as the secret `CLAUDE_CODE_OAUTH_TOKEN` to use your Claude subscription, or add an `ANTHROPIC_API_KEY`. If both are there, the subscription wins. Without either, everything runs except finding new shops, writing rules for shops with no structured data, and checking that new products belong to the topic.
 4. In the Actions tab, run **walk** once by hand. After that it runs daily.
 
 To see what the extractor makes of a page: `go run . -check https://shop.example/some-product`
 
 ## How it works
 
-1. **Find shops.** Some topics have seeds in the config. Once a week, for each country that has fewer than its share of `target_shops`, a model searches the web for more. A shop that turns out to have no readable products is dropped.
-2. **Wander.** In each shop the crawler follows random links, favouring ones that mention a category, and keeps a limited number of products per category (8 to 25). Links that look like products another shop sells jump the queue and get extra room, since a purely random walk gives shops almost nothing in common.
+1. **Find shops.** Some topics have seeds in the config. At most every three days, for each country where fewer shops than its share of `target_shops` gave us products, a model searches the web for more, independent specialists first. A shop that turns out to have no readable products is dropped.
+2. **Wander.** In each shop the crawler follows random links, favouring ones that mention a category, and keeps a limited number of products per category (8 to 25). Links that look like products another shop sells jump the queue and get extra room, since a purely random walk gives shops almost nothing in common. Keywords guess each new product's category, and a small model checks that guess once and throws out what doesn't belong.
 3. **Read prices.** Every variant on a page is recorded, not just one. Sources in order: JSON-LD, microdata, Shopify's own variant list, meta tags. If a shop has none, or a redesign breaks things, a small model writes one regular expression, which must work on at least two pages before it is kept.
 4. **Look back.** The same extractor reads old copies of the same pages from Common Crawl, up to 36 snapshots. This is spread over several runs.
 5. **Match.** The same variant in different shops is joined by barcode, then by brand and part number. For pages that look alike but share no codes, a model is asked once, and its answer is stored in `matches.json`. It can't join two variants whose barcodes differ.
