@@ -10,9 +10,9 @@
   "host": "www.tackledirect.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-25",
-  "dry_runs": 2,
+  "dry_runs": 3,
   "learned": "2026-12-25"
  },
  {
@@ -43,8 +43,7 @@
   "country": "US",
   "currency": "USD",
   "status": "active",
-  "added": "2026-12-25",
-  "refusals": 1
+  "added": "2026-12-25"
  },
  {
   "host": "www.basspro.com",
@@ -55,12 +54,12 @@
   "refusals": 3
  },
  {
-  "host": "www.theflyshop.com",
+  "host": "catalog.theflyshop.com",
   "country": "US",
   "currency": "USD",
   "status": "active",
   "added": "2026-12-25",
-  "refusals": 2
+  "learned": "2026-12-26"
  },
  {
   "host": "shop.flyfishingspecialties.com",
