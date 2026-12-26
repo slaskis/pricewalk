@@ -48,8 +48,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-25",
-  "read": "2026-12-26",
-  "refusals": 2
+  "read": "2026-12-26"
  },
  {
   "host": "www.basspro.com",
@@ -109,7 +108,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "fishtalesflyshop.com",
@@ -118,5 +117,24 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26"
+ },
+ {
+  "host": "myflyshop.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "dry_runs": 1,
+  "learned": "2026-12-26"
+ },
+ {
+  "host": "fishshopcanada.shimano.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "dry_runs": 1
  }
 ]

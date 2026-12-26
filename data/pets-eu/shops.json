@@ -14,7 +14,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "www.dm.de",
@@ -23,7 +23,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "shop.mera-petfood.com",
@@ -72,7 +72,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.sainsburys.co.uk",
@@ -81,7 +81,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.zooplus.se",
@@ -98,7 +98,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.jula.se",
@@ -107,7 +107,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "handla.ica.se",
@@ -116,10 +116,76 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.biltema.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "koi-company.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.vetuk.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "shop.thepethealthclub.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "millbryhill.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.scrumbles.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "tailsnwhiskers.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.pet-shop-online.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.zoo.se",
   "country": "SE",
   "currency": "SEK",
   "status": "active",
