@@ -1,0 +1,104 @@
+[
+ {
+  "host": "www.fishermans-partner.shop",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.decathlon.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.angeln-shop.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.kl-angelsport.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "anglingdirect.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "gerrysfishing.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "tackleuk.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.force4.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.decathlon.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.jula.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.biltema.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "guidelineflyfish.com",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ }
+]

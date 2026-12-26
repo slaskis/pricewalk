@@ -4,7 +4,8 @@
   "country": "US",
   "currency": "USD",
   "status": "active",
-  "added": "2026-12-25"
+  "added": "2026-12-25",
+  "read": "2026-12-26"
  },
  {
   "host": "www.tackledirect.com",
@@ -20,7 +21,8 @@
   "country": "CA",
   "currency": "CAD",
   "status": "active",
-  "added": "2026-12-25"
+  "added": "2026-12-25",
+  "read": "2026-12-26"
  },
  {
   "host": "anglingsports.ca",
@@ -28,6 +30,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-25",
+  "read": "2026-12-26",
   "query": "country=CA"
  },
  {
@@ -36,6 +39,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-25",
+  "read": "2026-12-26",
   "query": "country=CA"
  },
  {
@@ -44,7 +48,8 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-25",
-  "refusals": 1
+  "read": "2026-12-26",
+  "refusals": 2
  },
  {
   "host": "www.basspro.com",
@@ -60,6 +65,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-25",
+  "read": "2026-12-26",
   "learned": "2026-12-26"
  },
  {
@@ -68,6 +74,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-25",
+  "read": "2026-12-26",
   "learned": "2026-12-25"
  },
  {
@@ -76,6 +83,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-25",
+  "read": "2026-12-26",
   "query": "country=CA"
  },
  {
@@ -83,13 +91,32 @@
   "country": "US",
   "currency": "USD",
   "status": "active",
-  "added": "2026-12-25"
+  "added": "2026-12-25",
+  "read": "2026-12-26"
  },
  {
   "host": "shop.flyfishersplace.com",
   "country": "US",
   "currency": "USD",
   "status": "active",
-  "added": "2026-12-25"
+  "added": "2026-12-25",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.canadiantire.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "fishtalesflyshop.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
  }
 ]

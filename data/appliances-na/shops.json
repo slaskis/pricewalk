@@ -1,0 +1,108 @@
+[
+ {
+  "host": "www.bestbuy.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.canadiantire.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.costco.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "dry_runs": 1,
+  "learned": "2026-12-26"
+ },
+ {
+  "host": "www.canadacomputers.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.thebrick.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "vacuumsplus.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.target.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "dry_runs": 1,
+  "learned": "2026-12-26"
+ },
+ {
+  "host": "www.surlatable.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.wholelattelove.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.williams-sonoma.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.everythingkitchens.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.crateandbarrel.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ }
+]

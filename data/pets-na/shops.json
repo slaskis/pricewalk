@@ -1,0 +1,106 @@
+[
+ {
+  "host": "well.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.petmax.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.chewy.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.petvalu.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.brindlepets.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "exoticwings.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.petsmart.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.petfood.express",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "dry_runs": 1,
+  "rule": {
+   "price_re": "\u003cspan data-product-price-without-tax class=\"price price--withoutTax price--main\\s*\"\\s*\u003e\\s*\\$([0-9]{1,3}(?:,[0-9]{3})*\\.[0-9]{2})\\s*\u003c/span\u003e",
+   "url_re": "^/products/[^/?#]+\\.html$"
+  },
+  "learned": "2026-12-26"
+ },
+ {
+  "host": "stellaandchewys.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "rawpawspetfood.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "wefeedraw.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "shop.smallpetselect.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ }
+]

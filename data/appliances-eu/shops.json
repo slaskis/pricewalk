@@ -1,0 +1,131 @@
+[
+ {
+  "host": "www.hoeffner.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.alternate.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.expert-technomarkt.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.rossmann.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "dry_runs": 1
+ },
+ {
+  "host": "www.coolblue.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.dunelm.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.ao.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.editorialist.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.procook.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.lakeland.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "query": "country=GB"
+ },
+ {
+  "host": "www.kjell.com",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.clasohlson.com",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.elgiganten.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "refusals": 1
+ },
+ {
+  "host": "www.biltema.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26"
+ },
+ {
+  "host": "www.breuninger.com",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-26",
+  "read": "2026-12-26",
+  "dry_runs": 1,
+  "learned": "2026-12-26"
+ }
+]
