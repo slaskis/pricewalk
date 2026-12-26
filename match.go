@@ -147,13 +147,30 @@ func groups(cfg *Config, st *Store) [][]ref {
 			code[i] = code[j]
 		}
 	}
-	by := map[string]int{}
-	key := func(i int, k string) {
-		if j, ok := by[k]; ok {
-			join(j, i)
-		} else {
-			by[k] = i
+	traits := func(i int) string { return cfg.traitsOf(refs[i].p.Name + " " + refs[i].v.Label) }
+	// Shops mistype barcodes too. When the edition and the price both disagree,
+	// believe those instead.
+	doubtful := func(i, j int) bool {
+		if traits(i) == traits(j) {
+			return false
 		}
+		x, y := st.last[refs[i].p.VID(refs[i].v)][1], st.last[refs[j].p.VID(refs[j].v)][1]
+		fx, fy := st.FX.Rates[x.Currency], st.FX.Rates[y.Currency]
+		if x.Price == 0 || y.Price == 0 || fx == 0 || fy == 0 {
+			return false
+		}
+		r := x.Price / fx / (y.Price / fy)
+		return r > 1.25 || r < 0.8
+	}
+	by := map[string][]int{}
+	key := func(i int, k string) {
+		for _, j := range by[k] {
+			if !doubtful(i, j) {
+				join(j, i)
+				break
+			}
+		}
+		by[k] = append(by[k], i)
 	}
 	for i, r := range refs {
 		if r.v.GTIN != "" {
@@ -180,7 +197,7 @@ func groups(cfg *Config, st *Store) [][]ref {
 		for _, m := range st.Matches[k] {
 			i, ok1 := at[x+"#"+m[0]]
 			j, ok2 := at[y+"#"+m[1]]
-			if ok1 && ok2 && cfg.traitsOf(refs[i].p.Name+" "+refs[i].v.Label) == cfg.traitsOf(refs[j].p.Name+" "+refs[j].v.Label) {
+			if ok1 && ok2 && traits(i) == traits(j) {
 				join(i, j)
 			}
 		}

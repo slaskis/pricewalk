@@ -551,3 +551,18 @@ func TestIgnoredWords(t *testing.T) {
 		t.Errorf("hades scored %v", s)
 	}
 }
+
+func TestDoubtfulBarcode(t *testing.T) {
+	cfg, err := loadConfig("config/games-na.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	v := []Variant{{Key: "1", GTIN: "00045496590420"}}
+	st := &Store{FX: FX{Rates: map[string]float64{"USD": 1, "CAD": 1.4}}, last: map[string][2]Obs{
+		"a/p#1": {{}, {Price: 120, Currency: "CAD"}}, "b/p#1": {{}, {Price: 55, Currency: "USD"}}, "c/p#1": {{}, {Price: 80, Currency: "CAD"}}},
+		Products: []*Product{{Host: "a", Path: "/p", Name: "Fate Limited Edition PS5", Variants: v},
+			{Host: "b", Path: "/p", Name: "Fate PS5", Variants: v}, {Host: "c", Path: "/p", Name: "Fate PlayStation 5", Variants: v}}}
+	if g := groups(cfg, st); len(g) != 2 {
+		t.Errorf("%d groups, want the limited edition alone", len(g))
+	}
+}

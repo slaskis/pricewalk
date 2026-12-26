@@ -322,7 +322,11 @@ var productRe = regexp.MustCompile(`(?i)itemtype\s*=\s*["']https?://schema\.org/
 // isListing spots category pages: several products, whose names have little to
 // do with the heading.
 func isListing(p *Page, body string) bool {
-	if len(p.Offers) < 2 || len(productRe.FindAllStringIndex(body, 3)) < 2 {
+	coded := false
+	for _, o := range p.Offers {
+		coded = coded || o.SKU != "" || o.MPN != "" || o.GTIN != ""
+	}
+	if len(p.Offers) < 2 || coded && len(productRe.FindAllStringIndex(body, 3)) < 2 {
 		return false
 	}
 	title := map[string]bool{}
