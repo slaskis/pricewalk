@@ -19,10 +19,10 @@
   "host": "www.proshop.de",
   "country": "DE",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.coolblue.de",
@@ -44,55 +44,55 @@
   "host": "www.shop.bt.com",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.very.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.argos.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.currys.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.scan.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.inet.se",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.kjell.com",
@@ -106,10 +106,10 @@
   "host": "www.proshop.se",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.ypc.co.uk",
@@ -118,7 +118,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.thegamecollection.net",
@@ -143,7 +143,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.sportsdirect.com",
@@ -160,7 +160,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.komplett.se",

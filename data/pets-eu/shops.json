@@ -11,19 +11,19 @@
   "host": "www.hornbach.de",
   "country": "DE",
   "currency": "EUR",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "dry_runs": 2
+  "dry_runs": 3
  },
  {
   "host": "www.dm.de",
   "country": "DE",
   "currency": "EUR",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "dry_runs": 2
+  "dry_runs": 3
  },
  {
   "host": "shop.mera-petfood.com",
@@ -69,19 +69,19 @@
   "host": "www.tesco.com",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.sainsburys.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.zooplus.se",
@@ -95,28 +95,28 @@
   "host": "www.apotea.se",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.jula.se",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "handla.ica.se",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.biltema.se",
@@ -141,7 +141,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "shop.thepethealthclub.co.uk",
@@ -150,7 +150,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "millbryhill.co.uk",

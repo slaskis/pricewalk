@@ -19,19 +19,19 @@
   "host": "www.chewy.com",
   "country": "CA",
   "currency": "CAD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.petvalu.ca",
   "country": "CA",
   "currency": "CAD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.brindlepets.ca",

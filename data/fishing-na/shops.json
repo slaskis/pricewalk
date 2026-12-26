@@ -105,10 +105,10 @@
   "host": "www.canadiantire.ca",
   "country": "CA",
   "currency": "CAD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "fishtalesflyshop.com",
@@ -135,6 +135,6 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "dry_runs": 1
+  "dry_runs": 2
  }
 ]

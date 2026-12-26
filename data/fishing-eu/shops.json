@@ -11,10 +11,10 @@
   "host": "www.decathlon.de",
   "country": "DE",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.angeln-shop.de",
@@ -52,37 +52,37 @@
   "host": "tackleuk.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.force4.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.decathlon.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.jula.se",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.biltema.se",
@@ -99,7 +99,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "www.cpstackle.co.uk",
@@ -116,7 +116,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "memoriex.co.uk",
@@ -183,7 +183,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "dry_runs": 1,
+  "dry_runs": 2,
   "learned": "2026-12-26"
  },
  {
@@ -213,7 +213,7 @@
   "status": "active",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 1,
+  "refusals": 2,
   "query": "country=SE"
  }
 ]

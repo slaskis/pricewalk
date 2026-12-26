@@ -82,8 +82,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26",
-  "refusals": 2
+  "read": "2026-12-26"
  },
  {
   "host": "www.costco.ca",
@@ -99,10 +98,10 @@
   "host": "www.staples.ca",
   "country": "CA",
   "currency": "CAD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-26",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.target.com",
