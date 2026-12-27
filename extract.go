@@ -768,7 +768,11 @@ func packSize(name, label string, contents bool) (float64, string) {
 // lb)". Two different ones, or a range, say nothing sure: "for dogs 10-20 kg".
 var rangeRe = regexp.MustCompile(`(?i)(\d\s*(kg|g|lbs?|oz|ml|l)?\s*[-–]|[<>])$`) // "10-" or "10 kg -", but not "Danche -"
 
+// Americans often write .85 oz.
+var bareRe = regexp.MustCompile(`(^|[^\w.,])\.(\d)`)
+
 func massOf(s string) (float64, string, bool) {
+	s = bareRe.ReplaceAllString(s, "${1}0.$2")
 	unit := map[string]struct {
 		f    float64
 		u    string

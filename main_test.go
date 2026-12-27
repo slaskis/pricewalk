@@ -53,6 +53,17 @@ func TestPackSize(t *testing.T) {
 	}
 }
 
+func TestBareDecimals(t *testing.T) {
+	for in, want := range map[string]string{
+		"BRAIDS 3 CT .85 OZ": "0.0241kg", "Shrimp / .65 oz": "0.0184kg", "12 x .5 kg": "6kg", "8.5 oz": "0.241kg", "1.000 g": "1kg", "No.5 kg": "5kg",
+	} {
+		q, u := packSize(in, "", true)
+		if got := fmt.Sprint(q) + u; got != want {
+			t.Errorf("%q: got %s want %s", in, got, want)
+		}
+	}
+}
+
 func TestRobots(t *testing.T) {
 	r := parseRobots("User-agent: GPTBot\nUser-agent: CCBot\nCrawl-delay: 10\nDisallow: /\n\nUser-agent: *\nDisallow: /cart\nDisallow: /*sort_by*\nDisallow: /private/\nAllow: /private/ok$\nCrawl-delay: 3\n", slug)
 	for path, want := range map[string]bool{"/": true, "/cart": false, "/c?sort_by=x": false, "/private/a": false, "/private/ok": true, "/private/ok2": false} {
