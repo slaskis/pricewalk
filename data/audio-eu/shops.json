@@ -5,7 +5,8 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-27",
+  "query": "country=DE"
  },
  {
   "host": "www.av.com",
@@ -46,7 +47,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.av-connection.dk",
@@ -55,7 +56,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "www.avxperten.dk",
@@ -80,7 +81,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.elgiganten.dk",
@@ -89,7 +90,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.richersounds.com",
@@ -106,8 +107,8 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "query": "country=GB",
-  "net": true
+  "net": true,
+  "query": "country=GB"
  },
  {
   "host": "www.smarthomesounds.co.uk",
@@ -116,7 +117,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.bcc.nl",
@@ -133,7 +134,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.paradigit.nl",
@@ -158,7 +159,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.hifihub.no",
@@ -183,6 +184,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
+  "refusals": 1,
   "dry_runs": 1
  },
  {
@@ -192,7 +194,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.gear4music.se",

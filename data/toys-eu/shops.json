@@ -6,7 +6,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "www.expert-technomarkt.de",
@@ -14,8 +14,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27",
-  "refusals": 1
+  "read": "2026-12-27"
  },
  {
   "host": "www.rossmann.de",
@@ -24,7 +23,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "www.office-partner.de",
@@ -57,7 +56,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.magasin.dk",
@@ -139,7 +138,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "smythstoys.com",
@@ -148,7 +147,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "extra-leker.no",
@@ -156,8 +155,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27",
-  "refusals": 1
+  "read": "2026-12-27"
  },
  {
   "host": "lekekassen.no",
@@ -174,7 +172,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "elkjop.no",
@@ -183,7 +181,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.dockbutiken.com",
@@ -221,7 +219,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.biltema.se",
@@ -246,7 +244,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.ahlens.se",

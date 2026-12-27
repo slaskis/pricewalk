@@ -256,6 +256,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
+  "refusals": 1,
   "dry_runs": 1,
   "learned": "2026-12-27"
  },
@@ -282,7 +283,6 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1,
   "learned": "2026-12-27"
  },
  {
@@ -308,7 +308,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.vastsverige.com",

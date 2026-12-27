@@ -48,8 +48,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-25",
-  "read": "2026-12-26",
-  "refusals": 2
+  "read": "2026-12-26"
  },
  {
   "host": "www.basspro.com",
@@ -163,7 +162,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "anglersprotackle.com",
@@ -204,7 +203,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "www.bluemarlinchronicles.com",

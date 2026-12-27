@@ -21,8 +21,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26",
-  "refusals": 1
+  "read": "2026-12-26"
  },
  {
   "host": "www.rossmann.de",
@@ -239,7 +238,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "www.office-partner.de",
@@ -288,7 +287,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.magasin.dk",
@@ -339,7 +338,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.therange.co.uk",
@@ -348,7 +347,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.next.co.uk",
@@ -357,7 +356,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.johnlewis.com",
@@ -366,7 +365,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.deschouwwitgoed.nl",
@@ -375,7 +374,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.coolblue.nl",
@@ -400,7 +399,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.kruidvat.nl",
@@ -409,7 +408,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.action.com",
@@ -417,8 +416,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27",
-  "refusals": 1
+  "read": "2026-12-27"
  },
  {
   "host": "www.elkjop.no",
@@ -427,7 +425,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.komplett.no",

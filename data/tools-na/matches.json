@@ -1,4 +1,6 @@
 {
+ "acmetools.com/milwaukee-m12-subcompact-brushless-1-4-inch-hex-impact-driver-bare-tool-3450-20/S0000000089404.html|thepowertoolstore.com/products/milwaukee-3453-20": [],
+ "acmetools.com/milwaukee-m12-subcompact-brushless-1-4-inch-hex-impact-driver-kit-3450-22/S0000000089405.html|thepowertoolstore.com/products/milwaukee-3453-20": [],
  "canucktools.ca/dewalt-dcb2108-2-20v-max-xr-8ah-2-pack/|www.equipementpolar.com/products/kit-of-2-8ah-powerpack-20v-max-dewalt-batteries": [],
  "canucktools.ca/dewalt-dcb609-2-20v-60v-max-flexvolt-battery-9ah-2-pack/|www.equipementpolar.com/products/batterie-60v-9ah-flexvolt": [],
  "canucktools.ca/dewalt-dcb609-2-20v-60v-max-flexvolt-battery-9ah-2-pack/|www.equipementpolar.com/products/dewalt-flexvolt-9ah-2-pack-battery": [
@@ -47,7 +49,24 @@
    "41812687749312"
   ]
  ],
+ "canucktools.ca/dewalt-dccs620b-20v-max-xr-compact-12-in-cordless-chainsaw-tool-only/|north40.com/dewalt-20v-max-compact-brushless-chainsaw-bare-tool-12-inch": [],
+ "canucktools.ca/dewalt-dccs621p1-20v-max-compact-12-brushless-cordless-chainsaw-kit/|north40.com/dewalt-20v-max-compact-brushless-chainsaw-bare-tool-12-inch": [],
+ "canucktools.ca/dewalt-dcg418b-60v-max-flexvolt-4-1-2-6-small-angle-grinder-tool-only/|www.equipementpolar.com/products/dewalt-dcg412b-meuleuse-4-1-2-a-batterie-20v-outil": [],
+ "canucktools.ca/dewalt-dcg418x1-60v-max-flexvolt-4-1-2-6-small-angle-grinder-kit-w-1-battery-9ah-charger-and-bag/|www.equipementpolar.com/products/dewalt-dcg412b-meuleuse-4-1-2-a-batterie-20v-outil": [],
+ "canucktools.ca/dewalt-dcg418x1-60v-max-flexvolt-4-1-2-6-small-angle-grinder-kit-w-1-battery-9ah-charger-and-bag/|www.equipementpolar.com/products/kit-flexvolt-meuleuse-4-1-2-a-6-1x60v-9ah-chargeur": [
+  [
+   "single",
+   "43501949026496"
+  ]
+ ],
+ "canucktools.ca/dewalt-dcs383b-20v-max-xr-7-1-4-in-metal-cutting-circular-saw-tool-only/|north40.com/dewalt-20v-max-xr-brushless-cordless-7-1-4-in-circular-saw": [],
+ "canucktools.ca/dewalt-dcs383b-20v-max-xr-7-1-4-in-metal-cutting-circular-saw-tool-only/|thepowertoolstore.com/products/dewalt-dcs590b": [],
  "canucktools.ca/dewalt-dcs389x2-flexvolt-60v-max-brushless-cordless-reciprocating-saw-kit/|contractorcave.ca/product/dewalt-60v-gen2-brushless-reciprocating-saw-kit-w-1-9-0ah-battery-and-charger/": [],
+ "canucktools.ca/dewalt-dcs570b-20v-max-xr-7-1-4-circular-saw-tool-only/|north40.com/dewalt-20v-max-xr-brushless-cordless-7-1-4-in-circular-saw": [],
+ "canucktools.ca/dewalt-dcs570b-20v-max-xr-7-1-4-circular-saw-tool-only/|thepowertoolstore.com/products/dewalt-dcs590b": [],
+ "canucktools.ca/dewalt-dcs574b-20v-max-xr-pd-7-1-4-circular-saw-tool-only/|north40.com/dewalt-20v-max-xr-brushless-cordless-7-1-4-in-circular-saw": [],
+ "canucktools.ca/dewalt-dcs574b-20v-max-xr-pd-7-1-4-circular-saw-tool-only/|thepowertoolstore.com/products/dewalt-dcs590b": [],
+ "canucktools.ca/dewalt-dcs590b-20v-max-xr-brushless-cordless-7-1-4-in-circular-saw-tool-only/|north40.com/dewalt-20v-max-xr-brushless-cordless-7-1-4-in-circular-saw": [],
  "canucktools.ca/dewalt-flexvolt-20-60v-max-battery-pack-6-0ah-dual-pack-dcb606-2/|www.equipementpolar.com/products/dewalt-flexvolt-9ah-2-pack-battery": [],
  "canucktools.ca/makita-dua200z-18v-lxt-brushless-5-or-8-8-pole-chainsaw-tool-only/|www.equipementpolar.com/products/kit-de-scie-a-chaine-18v": [],
  "canucktools.ca/makita-duc307zx2-18v-lxt-brushless-cordless-12-rear-handle-chainsaw-w-xpt-tool-only/|www.equipementpolar.com/products/kit-de-scie-a-chaine-18v": [],
@@ -66,6 +85,12 @@
    "48433883971875"
   ]
  ],
+ "contractorcave.ca/product/dewalt20v-flexvolt-advantage-xr-brushless-hammer-drill-bare-tool-1075-watts-out/|toolup.com/products/dewalt-dcd999b-20v-max-flexvolt-1-2-hammer-drill-driver-2": [
+  [
+   "single",
+   "48433743462691"
+  ]
+ ],
  "contractorcave.ca/product/m18-fuel-4-1-2-5-grinder-paddle-switch-no-lock-kit/|www.mississaugahardware.com/products/milwaukee-2880-20-m18-fuel-in-4-1-2-in-5-in-grinder-paddle-switch-no-lock": [],
  "contractorcave.ca/product/makita-cordless-hammerdrill-bare-tool/|thepowertoolstore.com/products/milwaukee-2607-20": [],
  "contractorcave.ca/product/makita-cordless-hammerdrill-bare-tool/|toolup.com/products/makita-xph14z-18v-lxt-brushless-1-2-inch-hammer-driver-drill-tool-only-1": [],
@@ -77,12 +102,69 @@
  "contractorcave.ca/product/milwaukee-m18-fuel-1-2-hammer-drill-driver-kit/|thepowertoolstore.com/products/milwaukee-2904-22": [],
  "contractorcave.ca/product/milwaukee-m18-fuel-1-2-hammer-drill-driver-tool-only/|thepowertoolstore.com/products/milwaukee-2607-20": [],
  "contractorcave.ca/product/milwaukee-m18-fuel-1-2-hammer-drill-driver-tool-only/|thepowertoolstore.com/products/milwaukee-2904-22": [],
+ "contractorcave.ca/product/milwaukee-m18-fuel-1-2-high-torque-impact-wrench-w-friction-ring-kit/|www.mississaugahardware.com/products/milwaukee-2967-20-m18-fuel-1-2in-high-torque-impact-wrench-w-friction-ring": [],
+ "contractorcave.ca/product/milwaukee-m18-fuel-1-2-high-torque-impact-wrench-w-friction-ring-tool-only/|www.mississaugahardware.com/products/milwaukee-2967-20-m18-fuel-1-2in-high-torque-impact-wrench-w-friction-ring": [
+  [
+   "single",
+   "48504725602591"
+  ]
+ ],
  "contractorcave.ca/product/milwaukee-m18-fuel-1-3-4-sds-max-rotary-hammer-12-0-ah-kit/|thepowertoolstore.com/products/milwaukee-2904-22": [],
+ "contractorcave.ca/product/milwaukee-m18-fuel-2-tool-combo-kit/|toolup.com/products/milwaukee-3696-22-m18-fuel-2-tool-combo-kit-w-one-key": [],
+ "contractorcave.ca/product/milwaukee-m18-fuel-2-tool-combo-kit/|toolup.com/products/milwaukee-3697-22-m18-fuel-2-tool-combo-kit": [
+  [
+   "single",
+   "47682278424867"
+  ]
+ ],
+ "contractorcave.ca/product/milwaukee-m18-fuel-2-tool-combo-kit/|toolup.com/products/milwaukee-3697-25-m18-fuel-5-tool-combo-kit": [],
+ "contractorcave.ca/product/milwaukee-m18-fuel-2-tool-combo-kit/|toolup.com/products/milwaukee-3697-27-m18-fuel-7-tool-combo-kit": [],
+ "contractorcave.ca/product/milwaukee-m18-fuel-2-tool-combo-kit/|toolup.com/products/milwaukee-3699-22-m18-fuel-2-tool-combo-kit": [],
+ "contractorcave.ca/product/milwaukee-m18-fuel-2-tool-combo-kit/|toolup.com/products/milwaukee-3799-22-m18-fuel-2-tool-combo-kit": [],
+ "contractorcave.ca/product/milwaukee-m18-fuel-5-tool-combo-kit/|toolup.com/products/milwaukee-3497-25-m12-fuel-12-volt-lithium-ion-cordless-5-tool-combo-kit-w-2-batteries-and-bag": [],
+ "contractorcave.ca/product/milwaukee-m18-fuel-5-tool-combo-kit/|toolup.com/products/milwaukee-3697-22-m18-fuel-2-tool-combo-kit": [],
+ "contractorcave.ca/product/milwaukee-m18-fuel-5-tool-combo-kit/|toolup.com/products/milwaukee-3697-25-m18-fuel-5-tool-combo-kit": [
+  [
+   "single",
+   "47686190203171"
+  ]
+ ],
+ "contractorcave.ca/product/milwaukee-m18-fuel-7-tool-combo-kit/|toolup.com/products/milwaukee-3697-22-m18-fuel-2-tool-combo-kit": [],
+ "contractorcave.ca/product/milwaukee-m18-fuel-7-tool-combo-kit/|toolup.com/products/milwaukee-3697-27-m18-fuel-7-tool-combo-kit": [
+  [
+   "single",
+   "47688132657443"
+  ]
+ ],
+ "contractorcave.ca/product/milwaukee-m18-fuel-coil-roofing-nailer-kit/|www.mississaugahardware.com/products/milwaukee-2909-21-m18-fuel-coil-roofing-nailer-kit": [
+  [
+   "single",
+   "49441598275871"
+  ]
+ ],
+ "contractorcave.ca/product/milwaukee-m18-fuel-hammerdrill-and-gen2-surge-impact-drill-tool-kit-w-2-5ah/|toolup.com/products/milwaukee-3799-22-m18-fuel-2-tool-combo-kit": [
+  [
+   "single",
+   "54271855264035"
+  ]
+ ],
+ "north40.com/dewalt-20v-max-xr-brushless-cordless-4-1-2-5-in-angle-grinder|www.equipementpolar.com/products/dewalt-dcg412b-meuleuse-4-1-2-a-batterie-20v-outil": [],
+ "north40.com/dewalt-20v-max-xr-brushless-cordless-4-1-2-5-in-angle-grinder|www.equipementpolar.com/products/dewalt-dcg426b-meuleuse-a-matrice-a-vitesse-variable-20v-sans-balai-outil-seulement": [],
+ "north40.com/dewalt-20v-max-xr-brushless-cordless-4-1-2-5-in-angle-grinder|www.equipementpolar.com/products/meuleuse-20v-brushless-4-1-2-5-in": [],
+ "north40.com/dewalt-20v-max-xr-brushless-cordless-4-1-2-5-in-angle-grinder|www.equipementpolar.com/products/meuleuse-4-5-20v-outil-seul": [],
+ "north40.com/dewalt-20v-max-xr-brushless-cordless-4-1-2-5-in-angle-grinder|www.equipementpolar.com/products/meuleuse-4-5-20v-outil-seul-1": [],
+ "north40.com/dewalt-20v-max-xr-brushless-cordless-7-1-4-in-circular-saw|thepowertoolstore.com/products/dewalt-dcs590b": [],
  "thepowertoolstore.com/products/bosch-gdx18v-1860cb15|toolup.com/products/bosch-gdx18v-1800b12-18v-two-in-one-1-4-and-1-2-bit-socket-impact-driver-wrench-kit-with-2-ah-standard-power-battery": [],
  "thepowertoolstore.com/products/bosch-gdx18v-1860cb15|toolup.com/products/bosch-gdx18v-1800cb15-18v-connected-ready-two-in-one-1-4-in-and-1-2-in-bit-socket-impact-driver-wrench-kit-with-1-core18v-4-0-ah-compact-battery": [],
  "thepowertoolstore.com/products/bosch-gdx18v-1860cb15|toolup.com/products/bosch-gdx18v-1800cb25-18v-ec-brushless-connected-ready-freak-1-4-in-and-1-2-in-two-in-one-bit-socket-impact-driver-kit-with-2-core18v-4-0-ah-compact-batteries": [],
  "thepowertoolstore.com/products/bosch-gdx18v-1860cb15|toolup.com/products/bosch-gdx18v-1860cb25-18v-connected-ready-two-in-one-1-4-and-1-2-bit-socket-impact-driver-wrench-kit-with-2-core18v-4-0-ah-compact-batteries-and-1-connectivity-module": [],
  "thepowertoolstore.com/products/bosch-gdx18v-1860cb15|toolup.com/products/bosch-gdx18v-285n-18v-brushless-two-in-one-1-4-and-1-2-bit-socket-impact-driver-wrench-bare-tool": [],
+ "thepowertoolstore.com/products/dewalt-dcd794d1|toolup.com/products/dewalt-dcd794d1-atomic-compact-series-20v-max-brushless-cordless-1-2-in-drill-driver-kit-1": [
+  [
+   "45162440949945",
+   "50641661002019"
+  ]
+ ],
  "thepowertoolstore.com/products/dewalt-dcd801b|www.equipementpolar.com/products/dewalt-dcd801b-20v-brushless-drill-driver": [
   [
    "45039443771577",
@@ -91,7 +173,14 @@
  ],
  "thepowertoolstore.com/products/dewalt-dcf850p1|www.equipementpolar.com/products/dewalt-dcf809d1-20v-impact-driver-kit": [],
  "thepowertoolstore.com/products/makita-gt202su1d1|toolup.com/products/makita-gt202su1d1-40v-max-xgt-brushless-cordless-2-pc-combo-kit-with-hammer-driver-drill-and-impact-driver-2-batteries": [],
+ "thepowertoolstore.com/products/makita-xt297t|toolup.com/products/makita-xt288t-18v-lxt%C2%AE-lithium-ion-brushless-cordless-2-pc-combo-kit-1": [],
+ "thepowertoolstore.com/products/milwaukee-2607-20|toolup.com/products/makita-xph03z-18v-lxt-li-ion-cordless-1-2-hammer-driver-drill-bare-tool": [],
+ "thepowertoolstore.com/products/milwaukee-2607-20|toolup.com/products/makita-xph14z-18v-lxt-brushless-1-2-inch-hammer-driver-drill-tool-only-1": [],
+ "thepowertoolstore.com/products/milwaukee-2607-20|toolup.com/products/makita-xph15zb-18v-lxt-1-2-hammer-driver-drill-tool-only": [],
+ "thepowertoolstore.com/products/milwaukee-2607-20|toolup.com/products/makita-xph16z-18v-lxt-lithium-ion-compact-brushless-cordless-1-2-hammer-driver-drill-tool-only-1": [],
+ "thepowertoolstore.com/products/milwaukee-2607-20|toolup.com/products/milwaukee-3601-21ct-m18-18v-compact-brushless-1-2-drill-driver-kit-5-7-length-kit": [],
  "thepowertoolstore.com/products/milwaukee-3601-20|toolup.com/products/makita-xph16z-18v-lxt-lithium-ion-compact-brushless-cordless-1-2-hammer-driver-drill-tool-only-1": [],
+ "thepowertoolstore.com/products/milwaukee-3601-20|toolup.com/products/milwaukee-3601-21ct-m18-18v-compact-brushless-1-2-drill-driver-kit-5-7-length-kit": [],
  "toolup.com/products/dewalt-dcb609-20v-60v-max-flexvolt-9-0ah-battery-1|www.equipementpolar.com/products/batterie-60v-9ah-flexvolt": [
   [
    "47754386866467",
@@ -121,5 +210,9 @@
    "47686424297763",
    "43501948534976"
   ]
- ]
+ ],
+ "toolup.com/products/milwaukee-48-11-1837-m18-redlithium-high-output-cp3-0-battery-2-pack-1|www.mississaugahardware.com/products/milwaukee-48-11-1865-m18-redlithium-high-output-xc6-0-battery-pack": [],
+ "toolup.com/products/milwaukee-48-11-1861-m18-redlithium-forge-xc6-0-battery-pack|www.mississaugahardware.com/products/milwaukee-48-11-1865-m18-redlithium-high-output-xc6-0-battery-pack": [],
+ "toolup.com/products/milwaukee-48-11-1862-m18-redlithium-high-output-xc6-0-battery-2-pack-2|www.mississaugahardware.com/products/milwaukee-48-11-1865-m18-redlithium-high-output-xc6-0-battery-pack": [],
+ "www.equipementpolar.com/products/meuleuse-20v-brushless-4-1-2-5-in|www.mississaugahardware.com/products/milwaukee-2880-20-m18-fuel-in-4-1-2-in-5-in-grinder-paddle-switch-no-lock": []
 }

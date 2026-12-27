@@ -6,7 +6,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "www.rewe.de",
@@ -15,7 +15,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "shop.niederegger.de",
@@ -32,7 +32,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "copenhagencoffeelab.com",
@@ -57,7 +57,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "www.elgiganten.dk",
@@ -66,7 +66,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.proshop.dk",
@@ -75,7 +75,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.magasin.dk",
@@ -142,7 +142,8 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-27",
+  "query": "country=GB"
  },
  {
   "host": "www.maxicoffee.com",
@@ -169,7 +170,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "koffiezone.nl",
@@ -186,7 +187,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.debonenbrander.nl",
@@ -195,7 +196,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "ibua.no",
@@ -212,7 +213,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "www.komplett.no",

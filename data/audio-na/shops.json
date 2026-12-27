@@ -14,7 +14,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "www.audioexcellence.ca",
@@ -30,7 +30,8 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-27",
+  "query": "country=CA"
  },
  {
   "host": "www.audioadvice.com",
@@ -89,7 +90,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  },
  {
   "host": "bloomaudio.com",

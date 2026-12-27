@@ -82,8 +82,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27",
-  "refusals": 1
+  "read": "2026-12-27"
  },
  {
   "host": "www.costco.ca",
@@ -119,7 +118,8 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-27",
+  "refusals": 1
  },
  {
   "host": "gameforceboulder.com",
@@ -128,7 +128,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "videogame-wizards.com",
@@ -137,7 +137,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "lavideogames.com",
@@ -146,7 +146,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "gamestoreandmore.com",
@@ -163,6 +163,6 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1
+  "refusals": 2
  }
 ]

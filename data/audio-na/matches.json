@@ -1,4 +1,7 @@
 {
+ "audioadvisor.com/products/bluesound-pulse-cinema-mini-multi-room-streaming-soundbar-black|www.audioadvice.com/products/bluesound-pulse-cinema-multi-room-streaming-soundbar": [],
+ "audioadvisor.com/products/bluesound-pulse-cinema-mini-multi-room-streaming-soundbar-tan|www.audioadvice.com/products/bluesound-pulse-cinema-multi-room-streaming-soundbar": [],
+ "audioadvisor.com/products/bluesound-pulse-cinema-mini-multi-room-streaming-soundbar|www.audioadvice.com/products/bluesound-pulse-cinema-multi-room-streaming-soundbar": [],
  "audioadvisor.com/products/focal-bathys-deep-black-wireless-noise-cancelling-headphones|houseofstereo.com/products/bathys-wireless-headphones": [],
  "audioadvisor.com/products/focal-bathys-deep-black-wireless-noise-cancelling-headphones|vinylsound.ca/products/focal-bathys-headphone": [
   [
@@ -27,6 +30,7 @@
    "48609085653244"
   ]
  ],
+ "audioadvisor.com/products/focal-bathys-wireless-noise-cancelling-headphones-dune|vinylsound.ca/products/focal-bathys-mg-graphite-grey-wireless-noise-cancelling-headphones": [],
  "audioadvisor.com/products/focal-bathys-wireless-noise-cancelling-headphones-dune|vinylsound.ca/products/focal-bathys-mg-wireless-noise-cancelling-headphones": [],
  "audioadvisor.com/products/focal-bathys-wireless-noise-cancelling-headphones|houseofstereo.com/products/bathys-wireless-headphones": [
   [
@@ -42,6 +46,7 @@
  ],
  "audioadvisor.com/products/focal-bathys-wireless-noise-cancelling-headphones|vinylsound.ca/products/focal-bathys-mg-graphite-grey-wireless-noise-cancelling-headphones": [],
  "audioadvisor.com/products/focal-bathys-wireless-noise-cancelling-headphones|vinylsound.ca/products/focal-bathys-mg-wireless-noise-cancelling-headphones": [],
+ "audioadvisor.com/products/martinlogan-ml-55aw-all-weather-speakers-black-pair|www.audioadvice.com/products/martinlogan-installer-series-6-5-2-way-black-outdoor-speakers-pair-black": [],
  "audioadvisor.com/products/martinlogan-ml-55aw-all-weather-speakers|www.audioadvice.com/products/martinlogan-installer-series-6-5-2-way-black-outdoor-speakers-pair-black": [],
  "bloomaudio.com/products/audio-technica-ath-adx3000|vinylsound.ca/products/audio-technica-ath-adx3000-open-air-dynamic-headphones": [
   [
@@ -53,6 +58,12 @@
   [
    "32943719317579",
    "37023413272744"
+  ]
+ ],
+ "bloomaudio.com/products/audio-technica-ath-awas-asada-zakura-closed-back-dynamic-headphones|vinylsound.ca/products/audio-technica-ath-awas-audiophile-closed-back-dynamic-wooden-headphones": [
+  [
+   "39454329045067",
+   "37023625216168"
   ]
  ],
  "bloomaudio.com/products/audio-technica-ath-awkg-kurogaki|vinylsound.ca/products/audio-technica-ath-awkg-headphones": [
@@ -68,6 +79,7 @@
    "48713538371768"
   ]
  ],
+ "bloomaudio.com/products/meze-105-aer|upscaleaudio.com/products/meze-audio-105-silva-open-back-headphones": [],
  "bloomaudio.com/products/meze-105-aer|www.audioexcellence.ca/products/meze-105-aer-headphones": [
   [
    "41169918918731",
@@ -81,7 +93,20 @@
    "51511415046328"
   ]
  ],
+ "bloomaudio.com/products/meze-105-silva|vinylsound.ca/products/meze-audio-105-silva": [
+  [
+   "41775315451979",
+   "48252566765820"
+  ]
+ ],
+ "bloomaudio.com/products/meze-109-pro|vinylsound.ca/products/meze-audio-109-pro": [
+  [
+   "40918183116875",
+   "48252480454908"
+  ]
+ ],
  "bloomaudio.com/products/meze-audio-99-classics|upscaleaudio.com/products/meze-audio-99-classics-v2-closed-back-headphones": [],
+ "bloomaudio.com/products/meze-audio-elite-aluminum-tungsten|upscaleaudio.com/products/meze-audio-elite-flagship-open-back-headphones-open": [],
  "bloomaudio.com/products/meze-audio-empyrean-2-headphone|upscaleaudio.com/products/meze-audio-empyrean-ii-open-back-headphones": [
   [
    "41509984108619",
@@ -94,13 +119,56 @@
    "48252037955836"
   ]
  ],
+ "bloomaudio.com/products/meze-audio-empyrean-ii-marmura|upscaleaudio.com/products/meze-audio-empyrean-ii-marmura-edition-open-back-headphones": [
+  [
+   "67703354458187",
+   "55090442141880"
+  ]
+ ],
+ "bloomaudio.com/products/meze-audio-empyrean-ii-marmura|upscaleaudio.com/products/meze-audio-empyrean-ii-open-back-headphones": [],
  "bloomaudio.com/products/meze-audio-poet|upscaleaudio.com/products/meze-audio-poet-open-back-headphones": [
   [
    "41352188395595",
    "50893163495608"
   ]
  ],
+ "bloomaudio.com/products/triangle-audio-br03-connect-bluetooth-speaker|houseofstereo.com/products/triangle-borea-br03-bt": [
+  [
+   "40972009308235",
+   "43485542580373"
+  ],
+  [
+   "40972009341003",
+   "43485542547605"
+  ],
+  [
+   "40972009373771",
+   "43485542482069"
+  ],
+  [
+   "40972009406539",
+   "47676323463317"
+  ],
+  [
+   "40972009439307",
+   "43485542645909"
+  ],
+  [
+   "40972009472075",
+   "43485542678677"
+  ]
+ ],
  "elusivedisc.com/audio-technica-at-lp60x-fully-automatic-belt-drive-turntable-black/|www.turntablelab.com/products/audio-technica-at-lp60x-bk-automatic-turntable-black": [],
+ "elusivedisc.com/audio-technica-at-lp60x-fully-automatic-belt-drive-turntable-black/|www.turntablelab.com/products/audio-technica-at-lp70x-automatic-turntable": [],
+ "elusivedisc.com/audio-technica-at-lp60xbt-fully-automatic-wireless-belt-drive-turntable-black/|www.turntablelab.com/products/audio-technica-at-lp70x-automatic-turntable": [],
+ "elusivedisc.com/audio-technica-at-lp70x-fully-automatic-belt-drive-turntable-black-gray/|www.turntablelab.com/products/audio-technica-at-lp70x-automatic-turntable": [],
+ "elusivedisc.com/vpi-avenger-turntable-jmw-12-3d-tonearm/|vinylsound.ca/products/vpi-avenger-reference-turntable-uni-pivot-or-gimbal": [],
+ "houseofstereo.com/products/bathys-wireless-headphones|upscaleaudio.com/products/focal-bathys-wireless-bluetooth-anc-headphones": [
+  [
+   "44840765522069",
+   "48658647154872"
+  ]
+ ],
  "houseofstereo.com/products/bathys-wireless-headphones|vinylsound.ca/products/focal-bathys-headphone": [
   [
    "44840765522069",
@@ -150,10 +218,23 @@
    "43044150509820"
   ]
  ],
+ "houseofstereo.com/products/rega-planar-3-turntable|www.turntablelab.com/products/rega-planar-3-turntable-ortofon-2m-blue-bundle": [],
  "upscaleaudio.com/products/meze-audio-105-aer-open-back-headphones|www.audioexcellence.ca/products/meze-105-aer-headphones": [
   [
    "48713538371768",
    "46177821393154"
+  ]
+ ],
+ "upscaleaudio.com/products/meze-audio-105-silva-open-back-headphones|vinylsound.ca/products/meze-audio-105-silva": [
+  [
+   "51511415046328",
+   "48252566765820"
+  ]
+ ],
+ "upscaleaudio.com/products/meze-audio-109-pro-open-back-headphones|vinylsound.ca/products/meze-audio-109-pro": [
+  [
+   "41948594241720",
+   "48252480454908"
   ]
  ],
  "upscaleaudio.com/products/rega-planar-10-turntable|vinylsound.ca/products/rega-planar-10-turntable": [
@@ -174,12 +255,54 @@
  "upscaleaudio.com/products/rega-planar-3-rs-edtion-turntable|vinylsound.ca/products/rega-planar-3-turntable": [],
  "upscaleaudio.com/products/rega-planar-3-turntable|vinylsound.ca/products/rega-planar-3-rs-edition-turntable": [],
  "upscaleaudio.com/products/rega-planar-3-turntable|vinylsound.ca/products/rega-planar-3-turntable": [],
+ "upscaleaudio.com/products/rega-planar-3-turntable|www.turntablelab.com/products/rega-planar-3-turntable-ortofon-2m-blue-bundle": [],
  "upscaleaudio.com/products/rega-planar-6-turntable-rs-afc-edition|vinylsound.ca/products/rega-planar-3-rs-edition-turntable": [],
  "upscaleaudio.com/products/rega-planar-8-turntable-w-neo-psu|www.audioadvice.com/products/rega-planar-8-turntable-ania": [],
+ "upscaleaudio.com/products/technics-sl-1000re-s-reference-direct-drive-turntable|www.turntablelab.com/products/technics-sl-50c-direct-drive-turntable": [],
+ "upscaleaudio.com/products/technics-sl-1200gme-master-edition-direct-drive-turntable-system|vinylsound.ca/products/technics-sl-1000rs-direct-drive-turntable-system": [],
+ "upscaleaudio.com/products/technics-sl-1200gme-master-edition-direct-drive-turntable-system|vinylsound.ca/products/technics-sl-1200gr2-direct-drive-turntable-system": [],
+ "upscaleaudio.com/products/technics-sl-1200gme-master-edition-direct-drive-turntable-system|www.turntablelab.com/products/technics-sl-50c-direct-drive-turntable": [],
+ "upscaleaudio.com/products/technics-sl-1200gr2-direct-drive-turntable|vinylsound.ca/products/technics-sl-1000rs-direct-drive-turntable-system": [],
+ "upscaleaudio.com/products/technics-sl-1200gr2-direct-drive-turntable|vinylsound.ca/products/technics-sl-1200gr2-direct-drive-turntable-system": [],
+ "upscaleaudio.com/products/technics-sl-1200gr2-direct-drive-turntable|vinylsound.ca/products/technics-sl-1500-premium-class-direct-drive-turntable-system": [],
+ "upscaleaudio.com/products/technics-sl-1200gr2-direct-drive-turntable|vinylsound.ca/products/technics-sl-1500cs-direct-drive-turntable-with-ortofon-2m-red": [],
+ "upscaleaudio.com/products/technics-sl-1200gr2-direct-drive-turntable|www.turntablelab.com/products/technics-sl-1500c-turntable-silver": [],
+ "upscaleaudio.com/products/technics-sl-1200gr2-direct-drive-turntable|www.turntablelab.com/products/technics-sl-1500c-w-direct-drive-turntable-white": [],
+ "upscaleaudio.com/products/technics-sl-1200gr2-direct-drive-turntable|www.turntablelab.com/products/technics-sl-1500cs-direct-drive-turntable-metallic-grey": [],
+ "upscaleaudio.com/products/technics-sl-1200gr2-direct-drive-turntable|www.turntablelab.com/products/technics-sl-50c-direct-drive-turntable": [],
+ "upscaleaudio.com/products/technics-sl-1210gme-master-edition-direct-drive-turntable-system|vinylsound.ca/products/technics-sl-1000rs-direct-drive-turntable-system": [],
+ "upscaleaudio.com/products/technics-sl-1210gme-master-edition-direct-drive-turntable-system|vinylsound.ca/products/technics-sl-1200gr2-direct-drive-turntable-system": [],
+ "upscaleaudio.com/products/technics-sl-1210gme-master-edition-direct-drive-turntable-system|www.turntablelab.com/products/technics-sl-50c-direct-drive-turntable": [],
+ "upscaleaudio.com/products/technics-sl-1210gr2-direct-drive-turntable|www.turntablelab.com/products/technics-sl-50c-direct-drive-turntable": [],
+ "upscaleaudio.com/products/technics-sl-1300g-drive-direct-drive-turntable|www.turntablelab.com/products/technics-sl-50c-direct-drive-turntable": [],
+ "upscaleaudio.com/products/technics-sl-1500c-direct-drive-turntable-w-ortofon-2m-red|vinylsound.ca/products/technics-sl-1500cs-direct-drive-turntable-with-ortofon-2m-red": [],
+ "upscaleaudio.com/products/technics-sl-1500c-direct-drive-turntable-w-ortofon-2m-red|www.turntablelab.com/products/technics-sl-1500c-turntable-silver": [],
+ "upscaleaudio.com/products/technics-sl-1500cs-delta-sigma-drive-turntable-w-ortofon-2m-red|vinylsound.ca/products/technics-sl-1500cs-direct-drive-turntable-with-ortofon-2m-red": [],
+ "upscaleaudio.com/products/technics-sl-50c-direct-drive-turntable-w-phonostage-ortofon-2m-red|vinylsound.ca/products/technics-sl-1500cs-direct-drive-turntable-with-ortofon-2m-red": [],
+ "upscaleaudio.com/products/technics-sl-50c-direct-drive-turntable-w-phonostage-ortofon-2m-red|www.turntablelab.com/products/technics-sl-50c-direct-drive-turntable": [],
  "vinylsound.ca/products/meze-audio-105-aer|www.audioexcellence.ca/products/meze-105-aer-headphones": [
   [
    "48252630434044",
    "46177821393154"
+  ]
+ ],
+ "vinylsound.ca/products/meze-audio-109-pro|www.audioadvice.com/products/meze-109-pro-on-ear-headphones": [
+  [
+   "48252480454908",
+   "41587097862228"
+  ]
+ ],
+ "vinylsound.ca/products/rega-planar-3-turntable|www.turntablelab.com/products/rega-planar-3-turntable-ortofon-2m-blue-bundle": [],
+ "vinylsound.ca/products/technics-sl-1500-premium-class-direct-drive-turntable-system|www.turntablelab.com/products/technics-sl-1500c-turntable-silver": [
+  [
+   "36876305498280",
+   "31353914556506"
+  ]
+ ],
+ "vinylsound.ca/products/technics-sl-1500-premium-class-direct-drive-turntable-system|www.turntablelab.com/products/technics-sl-1500c-w-direct-drive-turntable-white": [
+  [
+   "48477884678396",
+   "40255411978330"
   ]
  ]
 }
