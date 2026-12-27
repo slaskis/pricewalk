@@ -133,22 +133,28 @@ func run(config, only, data, site, check string, crawl, hist time.Duration) erro
 		type entry struct {
 			ID       string `json:"id"`
 			Name     string `json:"name"`
+			Topic    string `json:"topic"`
+			Region   string `json:"region"`
 			Products int    `json:"products"`
+			Shops    int    `json:"shops,omitempty"`
+			Prices   int    `json:"prices,omitempty"`
+			Coicop   string `json:"coicop,omitempty"`
+			Tax      string `json:"tax,omitempty"`
+			Updated  string `json:"updated,omitempty"`
 			World    bool   `json:"world,omitempty"` // compares regions, and has no index
 		}
 		var list []entry
 		for _, a := range apps {
-			if err := publish(a.cfg, a.st, filepath.Join(site, a.cfg.Market), today); err != nil {
+			out, err := publish(a.cfg, a.st, filepath.Join(site, a.cfg.Market), today)
+			if err != nil {
 				errs = append(errs, fmt.Errorf("publishing %s: %w", a.cfg.Market, err))
 				continue
 			}
-			n := 0
-			for _, p := range a.st.Products {
-				if p.Retired == "" {
-					n++
-				}
-			}
-			list = append(list, entry{a.cfg.Market, a.cfg.title(), n, false})
+			list = append(list, entry{
+				ID: a.cfg.Market, Name: a.cfg.title(), Topic: a.cfg.Name, Region: a.cfg.Region.Name,
+				Products: out.Products, Shops: out.Shops, Prices: out.Prices,
+				Coicop: out.Coicop, Tax: out.Tax, Updated: out.Updated,
+			})
 		}
 		worlds, err := bridge(apps, data)
 		errs = append(errs, err)
@@ -157,7 +163,10 @@ func run(config, only, data, site, check string, crawl, hist time.Duration) erro
 				errs = append(errs, fmt.Errorf("publishing %s: %w", w.cfg.Market, err))
 				continue
 			}
-			list = append(list, entry{w.cfg.Market, w.cfg.title(), 0, true})
+			list = append(list, entry{
+				ID: w.cfg.Market, Name: w.cfg.title(), Topic: w.cfg.Name, Region: w.cfg.Region.Name,
+				Coicop: w.cfg.Coicop, Updated: today, World: true,
+			})
 		}
 		slices.SortFunc(list, func(a, b entry) int { return strings.Compare(a.Name, b.Name) })
 		b, err := json.Marshal(list)
@@ -206,10 +215,10 @@ func seeded(today string) func(string) *rand.Rand {
 	}
 }
 
-func publish(cfg *Config, st *Store, dir, today string) error {
+func publish(cfg *Config, st *Store, dir, today string) (Output, error) {
 	obs, err := st.observations()
 	if err != nil {
-		return err
+		return Output{}, err
 	}
 	obs = st.withTax(cfg, obs, today)
 	out := Output{Name: cfg.title(), Topic: cfg.Topic, Tax: cfg.Tax, Coicop: cfg.Coicop, Updated: today}
@@ -243,15 +252,15 @@ func publish(cfg *Config, st *Store, dir, today string) error {
 	}
 	b, err := json.Marshal(out)
 	if err != nil {
-		return err
+		return Output{}, err
 	}
 	if err := writeFile(filepath.Join(dir, "index.json"), b); err != nil {
-		return err
+		return Output{}, err
 	}
 	if err := writeDataset(dir, filepath.Base(dir), today, cfg, st, obs, out.Series, net); err != nil {
-		return err
+		return Output{}, err
 	}
-	return writeSearch(dir, buildCompare(cfg, st, obs, today), obs)
+	return out, writeSearch(dir, buildCompare(cfg, st, obs, today), obs)
 }
 
 func checkURL(f *Fetcher, raw string) error {

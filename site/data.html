@@ -8,6 +8,7 @@
 <nav><a href="index.html">Index</a><a href="compare.html">Compare</a><a href="data.html" aria-current="page">Data</a></nav>
 <h1>Open price data</h1>
 <p>Every price the Open Price Index has collected, updated daily. It is free to use for anything, with no conditions (CC0).</p>
+<div id="pick" class="pick" hidden></div>
 <div id="list"><p class="soft">Loading the downloads.</p></div>
 <h2>What's in the zip</h2>
 <div class="scroll"><table><tbody>
@@ -21,17 +22,52 @@
 <p>This is an experiment, not an official statistic. The sample is small, the category weights are guesses, and old prices only cover products that were still on sale when the project began.</p>
 <p><a href="https://github.com/slaskis/pricewalk/blob/main/METHOD.md">Read the full method and its known weaknesses</a>. The code is on <a href="https://github.com/slaskis/pricewalk">GitHub</a> under the MIT licence.</p>
 <script type="module">
+const $ = s => document.querySelector(s);
 const el = (t, props = {}, ...kids) => { const e = Object.assign(document.createElement(t), props); e.append(...kids); return e };
 const get = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw Error(u + ' ' + r.status); return r.json() };
 const n = v => v.toLocaleString('en');
+const topicOf = m => m.topic || m.name.split(', ')[0], regionOf = m => m.region || m.name.split(', ').slice(1).join(', ');
 try {
-  const list = await get('markets.json'), markets = list.filter(m => !m.world), worlds = list.filter(m => m.world), all = await Promise.all(markets.map(m => get(m.id + '/index.json')));
-  document.querySelector('#list').replaceChildren(...markets.map(({ id: m, name }, i) => el('section', { className: 'market' },
-    el('h2', {}, name),
-    el('p', { className: 'soft' }, `${n(all[i].products)} products from ${n(all[i].shops)} shops, ${n(all[i].prices)} prices. COICOP ${all[i].coicop}. Prices ${all[i].tax}. Updated ${all[i].updated}.`),
-    el('p', {}, el('a', { href: `${m}/openpriceindex-${m}.zip`, download: '' }, 'Everything as CSV (zip)'), ' · ', el('a', { href: `${m}/index.csv`, download: `openpriceindex-${m}-index.csv` }, 'Index only (CSV)'), ' · ', el('a', { href: `${m}/search.db`, download: `openpriceindex-${m}.db` }, 'SQLite database')))),
-    ...(worlds.length ? [el('section', { className: 'market' }, el('h2', {}, 'Europe and North America together'), el('p', { className: 'soft' }, 'Products matched between the two, with prices with and without tax. SQLite databases.'),
-      el('p', {}, ...worlds.flatMap(({ id: m, name }, i) => [i ? ' · ' : '', el('a', { href: `${m}/search.db`, download: `openpriceindex-${m}.db` }, name.split(',')[0])])))] : []));
-} catch (e) { document.querySelector('#list').textContent = 'The downloads could not be listed. Reload the page.'; console.error(e) }
+  const list = await get('markets.json');
+  const regions = [...new Set(list.filter(m => !m.world).map(regionOf))].sort();
+  let filter = '';
+  const draw = () => {
+    const byTopic = new Map();
+    for (const m of list) {
+      if (filter && !m.world && regionOf(m) != filter) continue;
+      if (filter && m.world) continue;
+      const t = topicOf(m);
+      if (!byTopic.has(t)) byTopic.set(t, []);
+      byTopic.get(t).push(m);
+    }
+    const sections = [...byTopic.entries()].map(([topic, items]) => {
+      items.sort((a, b) => Number(!!a.world) - Number(!!b.world) || regionOf(a).localeCompare(regionOf(b)));
+      const coicop = items.find(m => m.coicop)?.coicop, updated = items.find(m => m.updated)?.updated;
+      const meta = [coicop && `COICOP ${coicop}`, updated && `Updated ${updated}`].filter(Boolean).join(' · ');
+      const rows = items.map(m => {
+        const info = m.world ? 'Matched across regions, with and without tax.' :
+          m.shops != null ? `${n(m.products)} products, ${n(m.shops)} shops, ${n(m.prices)} prices · ${m.tax}` :
+          `${n(m.products)} products`;
+        const links = m.world ? [el('a', { href: `${m.id}/search.db`, download: `openpriceindex-${m.id}.db` }, 'SQLite')] : [
+          el('a', { href: `${m.id}/openpriceindex-${m.id}.zip`, download: '' }, 'CSV (zip)'), ' · ',
+          el('a', { href: `${m.id}/index.csv`, download: `openpriceindex-${m.id}-index.csv` }, 'Index'), ' · ',
+          el('a', { href: `${m.id}/search.db`, download: `openpriceindex-${m.id}.db` }, 'SQLite'),
+        ];
+        return el('tr', {}, el('td', {}, el('b', {}, m.world ? 'All regions' : regionOf(m)), el('small', {}, info)), el('td', {}, ...links));
+      });
+      return el('section', { className: 'market' },
+        el('h2', {}, topic, ...(meta ? [el('span', { className: 'soft meta' }, ' ' + meta)] : [])),
+        el('div', { className: 'scroll' }, el('table', {}, el('tbody', {}, ...rows))));
+    });
+    $('#list').replaceChildren(...sections);
+  };
+  if (regions.length > 1) {
+    const sel = el('select', { ariaLabel: 'Region', onchange: () => { filter = sel.value; draw() } },
+      el('option', { value: '' }, 'All regions'), ...regions.map(r => el('option', { value: r }, r)));
+    $('#pick').replaceChildren(sel);
+    $('#pick').hidden = false;
+  }
+  draw();
+} catch (e) { $('#list').textContent = 'The downloads could not be listed. Reload the page.'; console.error(e) }
 </script>
 </html>
