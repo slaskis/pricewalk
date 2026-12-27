@@ -54,6 +54,31 @@ func TestLockstep(t *testing.T) {
 	if got := lockstep(ps, day(20, func(i int) float64 { return 1 + float64(i-90)/100 })); len(got) != 0 {
 		t.Errorf("each its own way: %v", got)
 	}
+
+	// Archived prices from a sale, against the first live ones.
+	archived := func(n int, live string) []Obs {
+		var out []Obs
+		for i, o := range obs {
+			if o.Src, o.Date = "cc", "2025-11-28"; i < n {
+				o.Price *= .4
+			}
+			out = append(out, o)
+		}
+		for _, o := range obs {
+			o.Date = live
+			out = append(out, o)
+		}
+		return append(out, Obs{Date: "2026-01-10", ID: "elsewhere", Price: 1})
+	}
+	if got := lockstep(ps, archived(8, "2026-01-08")); len(got) != 1 || !strings.Contains(got[0], "s: 8 of 20 products with an archived price are now about +150%") {
+		t.Errorf("an old sale: %v", got)
+	}
+	if got := lockstep(ps, archived(7, "2026-01-08")); len(got) != 0 {
+		t.Errorf("a few on sale long ago: %v", got)
+	}
+	if got := lockstep(ps, archived(20, "2026-01-01")); len(got) != 0 {
+		t.Errorf("said more than a week ago: %v", got)
+	}
 }
 
 func TestMarketHealth(t *testing.T) {
