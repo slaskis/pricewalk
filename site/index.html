@@ -28,7 +28,7 @@ function change(pts, days) { // against the last point at least that long ago
     const markets = (await get('markets.json')).filter(m => !m.world);
     const want = new URLSearchParams(location.search).get('m');
     const m = (markets.find(x => x.id == want) || markets.reduce((a, b) => b.products > a.products ? b : a)).id;
-    document.querySelector('nav a:last-child').search = '?m=' + encodeURIComponent(m);
+    $('nav a[href="compare.html"]').search = '?m=' + encodeURIComponent(m);
     show(await get(m + '/index.json'), markets, m);
   } catch (e) { app.replaceChildren(el('p', {}, 'The prices could not be loaded. Reload the page, or check the latest run in the repo.')); console.error(e) }
 })();
@@ -37,9 +37,19 @@ function show(data, markets, market) {
   document.title = $('#title').textContent + ', Open Price Index';
   const series = data.series.map((s, i) => ({ ...s, points: s.points || [], net: data.net && data.net[i].points }));
   const select = (label, opts, val, on) => { const s = el('select', { ariaLabel: label, onchange: () => on(s.value) }); for (const [v, t] of opts) s.append(el('option', { value: v, selected: v == val }, t)); return s };
-  const choose = () => select('Market', markets.map(m => [m.id, m.name]), market, v => location.search = '?m=' + encodeURIComponent(v));
+  const topicOf = x => x.topic || x.name.split(', ')[0], regionOf = x => x.region || x.name.split(', ').slice(1).join(', ');
+  const cur = markets.find(x => x.id == market) || markets[0], suffix = cur.id.slice(cur.id.lastIndexOf('-'));
+  const topics = [...new Set(markets.map(topicOf))], sameTopic = markets.filter(x => topicOf(x) == topicOf(cur));
+  const choose = () => [
+    ...(topics.length > 1 ? [select('Topic', topics.map(t => [t, t]), topicOf(cur), t => {
+      const list = markets.filter(x => topicOf(x) == t);
+      const next = list.find(x => x.id.endsWith(suffix)) || list.reduce((a, b) => b.products > a.products ? b : a);
+      location.search = '?m=' + encodeURIComponent(next.id);
+    })] : []),
+    ...(sameTopic.length > 1 ? [select('Region', sameTopic.map(x => [x.id, regionOf(x)]), market, v => location.search = '?m=' + encodeURIComponent(v))] : []),
+  ];
   if (!series.some(s => s.points.length)) {
-    app.replaceChildren(el('div', { className: 'pick' }, choose()), el('p', {}, `Still gathering. ${data.products} products followed so far; a category starts once it has enough of them.`));
+    app.replaceChildren(el('div', { className: 'pick' }, ...choose()), el('p', {}, `Still gathering. ${data.products} products followed so far; a category starts once it has enough of them.`));
     return;
   }
   const regions = [...new Set(series.map(s => s.region))].filter(r => series.some(s => s.region == r && s.points.length));
@@ -51,7 +61,7 @@ function show(data, markets, market) {
     if (!at(cat).length) cat = cats.find(c => at(c).length);
     const pts = at(cat), end = pts.at(-1), net = one(cat).net?.some((p, i) => Math.abs(p.v - pts[i].v) > .02) && one(cat).net;
     const pick = el('div', { className: 'pick' });
-    pick.append(choose());
+    pick.append(...choose());
     pick.append(select('Country', regions.map(r => [r, countryName(r)]), region, v => { region = v; draw() }),
       select('Category', cats.filter(c => at(c).length).map(c => [c, c || 'All categories']), cat, v => { cat = v; draw() }));
     const plot = el('div', { id: 'plot' });

@@ -10,7 +10,8 @@
 <form id="pick" class="pick" role="search" onsubmit="return false" hidden>
   <input type="search" name="q" placeholder="Product, brand, size or colour" aria-label="Search products" autocomplete="off">
   <button type="button" id="more" aria-expanded="false">Filters</button>
-  <select name="m" aria-label="Market"></select>
+  <select id="topic" aria-label="Topic"></select>
+  <select name="m" aria-label="Region"></select>
   <select name="cat" aria-label="Category"></select>
   <select name="shop" aria-label="Shop"></select>
   <select name="cond" aria-label="Condition"></select>
@@ -58,7 +59,7 @@ async function open() {
   usual = markets.find(x => x.id == m).world ? 'ex' : 'listed';
   f.tax.value = url.get('tax') || usual;
   if (!markets.find(x => x.id == m).world) $('nav a').search = '?m=' + encodeURIComponent(m);
-  foot = () => $('#foot').replaceChildren(`Updated ${nice(meta.updated)}. ` + (ex() ? 'Prices without tax, before shipping. For European shops we take off VAT at the country\u2019s official rate, so small errors are possible.' : `Prices ${meta.tax}, before shipping.`) + (f.cur.hidden ? ' ' : ` Converted at the ECB rate of ${nice(meta.fx_date)}. `),
+  foot = () => $('#foot').replaceChildren(`Updated ${nice(meta.updated)}. ` + (ex() ? 'Prices without tax, before shipping. Where prices include VAT, we take it off at the country\u2019s official rate, so small errors are possible.' : `Prices ${meta.tax}, before shipping.`) + (f.cur.hidden ? ' ' : ` Converted at the ECB rate of ${nice(meta.fx_date)}. `),
     el('a', { href: m + '/search.db', download: m + '.db' }, `Download the SQLite database (${(n / 1e6).toFixed(1)} MB)`), '.');
   for (const k of ['cat', 'shop', 'cond']) options(f[k], [[url.get(k) || '', '']], url.get(k) || ''); // draw() fills these in
   form.hidden = false;
@@ -161,8 +162,17 @@ function table(offers) {
     }))));
 }
 
+const topicSel = $('#topic');
+const topicOf = m => m.topic || m.name.split(', ')[0], regionOf = m => m.region || m.name.split(', ').slice(1).join(', ');
 $('#more').onclick = e => e.target.setAttribute('aria-expanded', form.classList.toggle('open'));
 form.addEventListener('input', e => {
+  if (e.target == topicSel) {
+    const suffix = f.m.value.slice(f.m.value.lastIndexOf('-'));
+    const list = markets.filter(m => topicOf(m) == topicSel.value);
+    const next = list.find(m => m.id.endsWith(suffix)) || list.find(m => !m.world) || list[0];
+    location.search = '?m=' + encodeURIComponent(next.id);
+    return;
+  }
   if (e.target == f.m) { location.search = '?m=' + encodeURIComponent(f.m.value); return }
   shown = 40;
   clearTimeout(timer);
@@ -170,8 +180,13 @@ form.addEventListener('input', e => {
 });
 try {
   markets = await (await get('markets.json')).json();
-  options(f.m, markets.map(m => [m.id, m.name]), url.get('m') || markets.reduce((a, b) => b.products > a.products ? b : a).id);
-  f.m.hidden = markets.length < 2;
+  const cur = markets.find(m => m.id == url.get('m')) || markets.reduce((a, b) => b.products > a.products ? b : a);
+  const topics = [...new Set(markets.map(topicOf))];
+  const sameTopic = markets.filter(m => topicOf(m) == topicOf(cur)).sort((a, b) => Number(!!a.world) - Number(!!b.world) || regionOf(a).localeCompare(regionOf(b)));
+  options(topicSel, topics.map(t => [t, t]), topicOf(cur));
+  topicSel.hidden = topics.length < 2;
+  options(f.m, sameTopic.map(m => [m.id, m.world ? 'All regions' : regionOf(m)]), cur.id);
+  f.m.hidden = sameTopic.length < 2;
   for (const k of ['q', 'sort', 'min', 'max']) if (url.has(k)) f[k].value = url.get(k);
   for (const k of ['multi', 'stock']) f[k].checked = url.has(k);
   await open();
