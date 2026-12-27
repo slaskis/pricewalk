@@ -56,7 +56,7 @@ func foreign(country, path string) bool {
 	if m == nil {
 		return false
 	}
-	own := map[string]string{"US": " us en ", "CA": " ca en ", "GB": " gb uk en ", "DE": " de ", "SE": " se sv ", "NO": " no nb nn ", "DK": " dk da ", "NL": " nl "}[country]
+	own := countries[country].Locales
 	for _, x := range m[1:] {
 		x = " " + strings.ToLower(x) + " "
 		if x != "  " && strings.Contains(locales, x) && !strings.Contains(own, x) {
@@ -163,17 +163,8 @@ func (f *Fetcher) page(ctx context.Context, s *Shop, path string) (string, strin
 
 // language asks for what a local shopper would read.
 func language(country string) string {
-	switch country {
-	case "NO":
-		return "nb-NO,nb;q=0.9,no;q=0.8,en;q=0.5"
-	case "DK":
-		return "da-DK,da;q=0.9,en;q=0.5"
-	case "NL":
-		return "nl-NL,nl;q=0.9,en;q=0.5"
-	case "SE":
-		return "sv-SE,sv;q=0.9,en;q=0.5"
-	case "DE":
-		return "de-DE,de;q=0.9,en;q=0.5"
+	if l := countries[country].Language; l != "" {
+		return l
 	}
 	return "en-" + country + ",en;q=0.8"
 }

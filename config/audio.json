@@ -3,8 +3,8 @@
   "topic": "headphones, earbuds, wireless speakers, soundbars, hi-fi speakers and turntables for the home (not spare ear pads, cables, stands or professional PA systems)",
   "coicop": "08.1.4",
   "regions": {
-    "na": {"name": "North America", "countries": {"US": "USD", "CA": "CAD"}, "tax": "before tax", "target_shops": 24},
-    "eu": {"name": "Europe", "countries": {"DE": "EUR", "DK": "DKK", "GB": "GBP", "NL": "EUR", "NO": "NOK", "SE": "SEK"}, "tax": "including VAT", "target_shops": 48}
+    "na": {},
+    "eu": {}
   },
   "per_shop_category": 12,
   "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|gavekort|cadeau(bon|kaart)|replacement|spare parts?|ear ?pads?|ear ?tips?|ohrpolster|oronkuddar|oreputer|orepuder|oorkussens?|cables?|\\w*kabel|kablar|stands?|stander|wall ?mounts?|wandhalter\\w*|vaggfaste|cases?|covers?|vinyl records?|lp|t-?shirts?|styl(us|i)|cartridges?|tonabnehmer|gaming chairs?)\\b",

@@ -3,8 +3,8 @@
   "topic": "new boxed video games for current consoles, plus consoles and accessories (not retro-only, not download codes)",
   "coicop": "09.2.1.1",
   "regions": {
-    "na": {"name": "North America", "countries": {"US": "USD", "CA": "CAD"}, "tax": "before tax", "target_shops": 24, "seeds": [{"host": "www.gamestop.com", "country": "US"}, {"host": "www.jnlgame.com", "country": "US"}, {"host": "www.videogamesplus.ca", "country": "CA"}, {"host": "pnpgamesonline.com", "country": "CA"}]},
-    "eu": {"name": "Europe", "countries": {"DE": "EUR", "DK": "DKK", "GB": "GBP", "NL": "EUR", "NO": "NOK", "SE": "SEK"}, "tax": "including VAT", "target_shops": 48}
+    "na": {"seeds": [{"host": "www.gamestop.com", "country": "US"}, {"host": "www.jnlgame.com", "country": "US"}, {"host": "www.videogamesplus.ca", "country": "CA"}, {"host": "pnpgamesonline.com", "country": "CA"}]},
+    "eu": {}
   },
   "per_shop_category": 25,
   "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|guthaben\\w*|nedladdning|sammelfigur\\w*|e-?shop|download|digital (code|edition|copy)|dlc|season pass|nintendo 64|n64|s?nes|super nintendo|famicom|game ?cube|wii( u)?|(3|2)?ds(i| lite)?|game ?boy|gba|ps ?[123]|playstation ?[123]|psp|ps ?vita|xbox 360|original xbox|sega|genesis|dreamcast|atari|funko|plush|amiibo|figures?|t-?shirts?|hoodies?|mugs?|posters?|trading cards?|booster|board games?|strategy guide|gavekort|cadeau(bon|kaart))\\b",

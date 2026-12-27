@@ -3,8 +3,8 @@
   "topic": "toys, building sets, board games, puzzles, dolls, model cars and outdoor play for children (not video games, clothing, books or collectible trading cards)",
   "coicop": "09.2.1.2",
   "regions": {
-    "na": {"name": "North America", "countries": {"US": "USD", "CA": "CAD"}, "tax": "before tax", "target_shops": 24},
-    "eu": {"name": "Europe", "countries": {"DE": "EUR", "DK": "DKK", "GB": "GBP", "NL": "EUR", "NO": "NOK", "SE": "SEK"}, "tax": "including VAT", "target_shops": 48}
+    "na": {},
+    "eu": {}
   },
   "per_shop_category": 12,
   "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|gavekort|cadeau(bon|kaart)|t-?shirts?|pyjamas?|hoodies?|backpacks?|lunch ?box(es)?|books?|buch|bok|boek|video games?|ps[45]|xbox|nintendo|booster|trading cards?|sleeves|pushchairs?|strollers?|car seats?|kinderwagen|barnvagn\\w*)\\b",

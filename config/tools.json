@@ -3,8 +3,8 @@
   "topic": "power tools for home and garden workshops: drills, saws, sanders, grinders, rotary hammers, nailers, multi-tools and their batteries and chargers (not hand tools, drill bits, blades or spare parts)",
   "coicop": "05.5.1",
   "regions": {
-    "na": {"name": "North America", "countries": {"US": "USD", "CA": "CAD"}, "tax": "before tax", "target_shops": 24},
-    "eu": {"name": "Europe", "countries": {"DE": "EUR", "DK": "DKK", "GB": "GBP", "NL": "EUR", "NO": "NOK", "SE": "SEK"}, "tax": "including VAT", "target_shops": 48}
+    "na": {},
+    "eu": {}
   },
   "per_shop_category": 12,
   "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|gavekort|cadeau(bon|kaart)|drill bits?|bit sets?|saw blades?|blades?|sanding (sheets?|discs?|belts?)|abrasives?|replacement|spare parts?|ersatzteil\\w*|sageblatt\\w*|sagblad\\w*|savklinge\\w*|zaagblad\\w*|bohrer(set|satz)|borrsats|borrset|borsett|schleifpapier|slippapper|sandpapir|schuurpapier|t-?shirts?|gloves?|jackets?|screwdriver set|hand ?saws?)\\b",

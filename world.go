@@ -26,7 +26,7 @@ func bridge(apps []*App, data string) ([]*App, error) {
 		cfg := *parts[0].cfg
 		cfg.Market = topic + "-world"
 		cfg.regionOf = map[string]string{}
-		cfg.Region = Region{Countries: map[string]string{}, Tax: "as each shop lists them: with VAT in Europe, before tax in North America"}
+		cfg.Region = Region{Countries: map[string]string{}, Tax: worldTax(parts)}
 		st := &Store{Dir: filepath.Join(data, cfg.Market), Matches: map[string][][2]string{}, FX: FX{Rates: map[string]float64{}}, last: map[string][2]Obs{}}
 		if err := readJSON(st.Dir+"/matches.json", &st.Matches); err != nil {
 			return nil, fmt.Errorf("%s: %w", cfg.Market, err)
@@ -50,10 +50,36 @@ func bridge(apps []*App, data string) ([]*App, error) {
 			maps.Copy(st.FX.Rates, a.st.FX.Rates)
 			st.FX.Date = max(st.FX.Date, a.st.FX.Date)
 		}
-		cfg.Region.Name = strings.Join(names, " and ")
+		cfg.Region.Name = joinList(names)
 		out = append(out, &App{cfg: &cfg, st: st, f: parts[0].f, llm: parts[0].llm, today: parts[0].today, parts: parts})
 	}
 	return out, nil
+}
+
+func joinList(names []string) string {
+	switch len(names) {
+	case 0:
+		return ""
+	case 1:
+		return names[0]
+	default:
+		return strings.Join(names[:len(names)-1], ", ") + " and " + names[len(names)-1]
+	}
+}
+
+func worldTax(parts []*App) string {
+	var bits []string
+	for _, a := range parts {
+		if a.cfg.Tax == "" {
+			continue
+		}
+		t := strings.Replace(a.cfg.Tax, "including VAT", "with VAT", 1)
+		bits = append(bits, t+" in "+a.cfg.Region.Name)
+	}
+	if len(bits) == 0 {
+		return ""
+	}
+	return "as each shop lists them: " + strings.Join(bits, ", ")
 }
 
 // saveMatches keeps what the regions don't know already.

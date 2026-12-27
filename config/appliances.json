@@ -3,8 +3,8 @@
   "topic": "small household appliances: coffee machines, kettles, toasters, blenders, mixers, air fryers, irons, fans and vacuum cleaners (the appliances themselves, not spare parts, filters or coffee)",
   "coicop": "05.3",
   "regions": {
-    "na": {"name": "North America", "countries": {"US": "USD", "CA": "CAD"}, "tax": "before tax", "target_shops": 24},
-    "eu": {"name": "Europe", "countries": {"DE": "EUR", "DK": "DKK", "GB": "GBP", "NL": "EUR", "NO": "NOK", "SE": "SEK"}, "tax": "including VAT", "target_shops": 48}
+    "na": {},
+    "eu": {}
   },
   "per_shop_category": 12,
   "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|replacement|spare parts?|ersatz\\w*|reservdel\\w*|dammsugarpas\\w*|staubsaugerbeutel|vacuum bags?|filters|filter (kit|set|pack)|capsules?|kapslar|kaffeekapseln|coffee (beans?|pods?)|kaffeebohnen|kaffebonor|descal\\w*|entkalk\\w*|avkalk\\w*|washing machines?|waschmaschinen?|tvattmaskin\\w*|dishwashers?|geschirrspuler|diskmaskin\\w*|refrigerators?|fridges?|freezers?|kuhlschrank\\w*|kylskap\\w*|dryers?|trockner|microwaves?|mikrowellen?|mikrovags\\w*|shavers?|toothbrush\\w*|ceiling fans?|gavekort|cadeau(bon|kaart)|reservedel\\w*|onderde(el|len)|stovsugerpose\\w*|stofzuigerzak\\w*|kaffekapsler|koffie(capsules|bonen|pads)|vaskemaskin\\w*|wasmachines?|vaatwassers?|oppvaskmaskin\\w*|opvaskemaskin\\w*|kjoleskap|koleskab\\w*|koelkast\\w*|torketrom\\w*|torretumbler\\w*|drogers?|magnetrons?|mikrobolge\\w*|mikroovn\\w*)\\b",
