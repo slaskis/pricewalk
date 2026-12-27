@@ -9,7 +9,7 @@ The Open Price Index is an experimental price index for everyday goods, built fr
 - It obeys robots.txt, waits at least 10 seconds between pages, names itself, and leaves shops that turn it away.
 - Prices are as listed, in the shop's own currency and for buyers in its own country, before shipping. US prices exclude sales tax and Canadian prices exclude GST, PST and HST. Prices in Europe include VAT, and a VAT change moves the index.
 - **Prices without tax are our calculation.** European shops must show the price with VAT, but not the rate. We take VAT off at the country's official rate for that kind of goods on that date. Coffee and pet food have their own rates in some countries. The rates are in [vat.go](https://github.com/slaskis/pricewalk/blob/main/vat.go). Products with an unusual rate will be slightly off, such as fresh meat for dogs in the UK, which has no VAT.
-- A few European shops show prices without VAT. We recognise them by odd prices that become even with VAT added, such as 832.50 plus 20%, and add it. `vat_added` marks them in the data.
+- A few European shops show prices without VAT. We recognise them by odd prices that become even with VAT added, such as 832.50 plus 20%, and add it. Where VAT is 25% that would mistake a 20% sale for a missing tax, so there we only do it for shops we have checked by hand. `vat_added` marks them in the data.
 - The index without tax only parts from the normal one when a rate changes. The gap then shows how much of the change shops passed on.
 - Europe and North America are compared without tax. American and Canadian prices are already listed that way.
 - Products that turn out not to belong to the market are left out of the data.
@@ -21,7 +21,7 @@ The Open Price Index is an experimental price index for everyday goods, built fr
 - It is a chained Jevons index. Each product is compared with its own previous price, and the geometric mean of those ratios moves the category.
 - A product's variants are averaged first, so 60 colours of one lure count once.
 - Categories are combined with fixed weights.
-- Every series is 100 on its first date, when the category reached 5 products.
+- Every series is 100 on its first date, when the category reached 30 products.
 - A product that isn't seen keeps its last price for 45 days, or 400 days if that price is from Common Crawl.
 - A price that more than triples, or falls below a third, counts only once it has been seen twice.
 - Pack sizes are used where the name states them, so a smaller pack at the same price is a rise. For pet supplies that includes weight and volume.

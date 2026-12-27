@@ -66,7 +66,14 @@ func (s *Store) netShops() map[string]bool {
 
 // tax fills in what a price is with and without tax. Files keep what the shop
 // showed; this is only done to copies, when publishing or comparing.
+//
+// Shops where VAT is 25% can mix the two: dyrebutikk.no gives 247.20 for one page
+// that says 309, and 669 for another that says 669. Their prices are whole kroner
+// with VAT, so there a whole price has it already.
 func (o Obs) tax(rate float64, shopShowsNet bool) Obs {
+	if rate == 25 && o.Price == math.Trunc(o.Price) {
+		shopShowsNet = false
+	}
 	o.Tax, o.Calc = rate, shopShowsNet && rate > 0
 	if shopShowsNet {
 		o.Net, o.Price = o.Price, math.Round(o.Price*(100+rate))/100
@@ -140,7 +147,9 @@ func untaxed(obs []Obs) []Obs {
 }
 
 // markNetShops finds shops whose pages carry prices without VAT. They give
-// themselves away: 832.50 is an odd price, but with 20% VAT it is 999.
+// themselves away: 832.50 is an odd price, but with 20% VAT it is 999. Not at
+// 25%, where 20% off looks just the same: 159.20 is 199 without VAT, or on sale.
+// There a person has to look at a page, and set "net" in shops.json.
 func (a *App) markNetShops() {
 	even := func(p float64, currency string) bool {
 		cents := int(math.Round(p*100)) % 100
@@ -158,7 +167,7 @@ func (a *App) markNetShops() {
 			if o := a.st.last[p.VID(p.Variants[0])][1]; o.Price > 0 {
 				n++
 				rate := vatRate(s.Country, a.cfg.vatKind(p.Category), a.today)
-				if !even(o.Price, s.Currency) && even(o.Price*(1+rate/100), s.Currency) {
+				if rate != 25 && !even(o.Price, s.Currency) && even(o.Price*(1+rate/100), s.Currency) {
 					net++
 				}
 			}

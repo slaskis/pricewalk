@@ -42,7 +42,7 @@ var (
 		{"condition", "string", "new, used, refurbished or open box. new also means not stated"},
 		{"added", "date", "When we began to follow it"},
 		{"active", "boolean", "false once it has disappeared from the shop"},
-		{"vat_added", "boolean", "true if the shop shows prices without VAT, so that we added it"},
+		{"vat_added", "boolean", "true if the shop's page data has the price without VAT, so that we added it"},
 	}
 	priceCols = []column{
 		{"offer_id", "string", ""},
@@ -99,7 +99,10 @@ func (c *Config) coicop(category string) string {
 // writeDataset publishes everything a market knows as plain CSV, zipped with its
 // method, licence and column descriptions.
 func writeDataset(dir, market, today string, cfg *Config, st *Store, obs []Obs, series, net []Series) error {
-	bare := st.netShops()
+	added := map[string]bool{} // by the newest price
+	for _, o := range obs {
+		added[o.ID] = o.Calc
+	}
 	match := map[string]string{}
 	for _, g := range groups(cfg, st) {
 		id := ""
@@ -122,7 +125,7 @@ func writeDataset(dir, market, today string, cfg *Config, st *Store, obs []Obs, 
 			known[vid] = true
 			offers = append(offers, []string{offerID(vid), cmp.Or(match[vid], offerID(vid)), p.Host, p.Country, p.Currency,
 				"https://" + p.Host + p.Path, p.Name, p.Brand, v.Label, v.GTIN, v.MPN, p.Category, cfg.coicop(p.Category),
-				cmp.Or(v.Cond, "new"), p.Added, strconv.FormatBool(p.Retired == "" && !v.Gone), strconv.FormatBool(bare[p.Host])})
+				cmp.Or(v.Cond, "new"), p.Added, strconv.FormatBool(p.Retired == "" && !v.Gone), strconv.FormatBool(added[vid])})
 		}
 	}
 	slices.SortFunc(offers[1:], func(a, b []string) int { return cmp.Or(cmp.Compare(a[5], b[5]), cmp.Compare(a[0], b[0])) })
