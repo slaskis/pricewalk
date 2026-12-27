@@ -268,6 +268,7 @@ func TestEndToEnd(t *testing.T) {
 	web, dir := newFakeWeb(t), t.TempDir()
 	day := func(today string) *Store {
 		t.Helper()
+		cfg.MinProducts = 5 // the fake shops are small
 		st, err := openStore(dir, cfg, today)
 		if err != nil {
 			t.Fatal(err)
@@ -801,5 +802,35 @@ func TestSortProducts(t *testing.T) {
 	p := st.Products
 	if asked != 1 || p[0].Retired == "" || p[1].Category != "Switch" || p[1].New || !p[2].New || p[2].Category != "Xbox" || p[3].Category != "Xbox" {
 		t.Errorf("%d %+v %+v %+v", asked, p[0], p[1], p[2])
+	}
+}
+
+func TestNewTopics(t *testing.T) {
+	for _, c := range [][3]string{
+		{"tools-eu", "Bosch GSR 18V-55 Akku-Bohrschrauber", "Drills and drivers"}, {"tools-eu", "Makita Skruvdragare DDF484Z", "Drills and drivers"}, {"tools-eu", "DeWalt Cirkelzaag DCS570N", "Saws"},
+		{"tools-eu", "Milwaukee Vinkelsliber M18", "Sanders and grinders"}, {"tools-na", "DEWALT 20V MAX Circular Saw", "Saws"}, {"tools-na", "Makita 18V LXT Battery", "Batteries and chargers"},
+		{"tools-eu", "Makita Stikksag DJV182Z", "Saws"}, {"audio-eu", "Sony WH-1000XM5 Kopfhörer", "Headphones"}, {"audio-eu", "JBL Bluetooth-høyttaler Flip 6", "Wireless speakers"}, {"audio-na", "Sennheiser HD 600 Headphones", "Headphones"},
+		{"audio-eu", "Sonos Beam Soundbar", "Soundbars"}, {"audio-na", "KEF LS50 Meta Bookshelf Speakers", "Hi-fi speakers"}, {"toys-eu", "LEGO City Politistation", "Building sets"}, {"toys-eu", "Ravensburger Puslespill 1000", "Puzzles"},
+		{"toys-eu", "Ticket to Ride Bordspel", "Board games"}, {"toys-na", "Jellycat Bashful Bunny", "Dolls and soft toys"}, {"coffee-eu", "Zoégas Skånerost Kaffebönor 450g", "Beans and ground"}, {"coffee-eu", "Lavazza Koffiebonen 1 kg", "Beans and ground"},
+		{"coffee-na", "Ethiopia Yirgacheffe Whole Bean Coffee 12 oz", "Beans and ground"}, {"coffee-eu", "Espresso Kapseln 10 Stück", "Capsules"},
+		{"fishing-eu", "Abu Garcia Haspelsnelle", "Reels"}, {"fishing-eu", "Shimano Werphengel", "Rods"}, {"pets-eu", "Hundeseng Grå", "Gear"}, {"pets-eu", "Kattenbakvulling 20 l", "Cat litter"}, {"pets-eu", "Hondenvoer Kip 12 kg", "Dog food"},
+		{"appliances-eu", "Philips Stofzuiger", "Vacuum cleaners"}, {"appliances-eu", "Moccamaster Kaffetrakter", "Coffee and tea"}, {"appliances-eu", "Bodum Vannkoker", "Coffee and tea"},
+	} {
+		cfg, err := loadMarket(c[0])
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := cfg.classify(c[1], ""); got != c[2] {
+			t.Errorf("%s %s: got %s want %s", c[0], c[1], got, c[2])
+		}
+		if cfg.exclude != nil && cfg.exclude.MatchString(fold(c[1])) {
+			t.Errorf("%s %s: excluded", c[0], c[1])
+		}
+	}
+	if q, u := packSize("Espresso 10 Kapseln", "", true); q != 10 || u != "pc" {
+		t.Error(q, u)
+	}
+	if !foreign("NO", "/sv/x") || foreign("NO", "/no/x") || !foreign("NL", "/en/x") || foreign("DK", "/da/x") {
+		t.Error("languages")
 	}
 }

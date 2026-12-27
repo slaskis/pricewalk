@@ -155,7 +155,7 @@ func loadMarkets(dir, only string) ([]*Config, error) {
 			if only != "" && only != topic+"-"+id {
 				continue
 			}
-			c := &Config{PerShopCategory: 8, ExplorePages: 100, DelaySeconds: 10, MinProducts: 5, BackfillCrawls: 36,
+			c := &Config{PerShopCategory: 8, ExplorePages: 100, DelaySeconds: 10, MinProducts: 30, BackfillCrawls: 36,
 				SmallModel: "claude-haiku-5-5", SearchModels: []string{"claude-haiku-5-5", "claude-opus-5-6"}}
 			if err := json.Unmarshal(b, c); err != nil {
 				return nil, fmt.Errorf("%s: %w", f, err)

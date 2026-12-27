@@ -2,7 +2,7 @@
 
 A price index built by wandering web shops. One Go binary, no dependencies, no server, no database. A daily GitHub Actions run does the work, and git keeps the history.
 
-It follows fishing gear, video games, pet supplies and small appliances, in North America (US, Canada) and Europe (Sweden, Germany, UK).
+It follows fishing gear, video games, pet supplies, small appliances, power tools, headphones and speakers, toys, and coffee, in North America (US, Canada) and Europe (Denmark, Germany, the Netherlands, Norway, Sweden, UK).
 
 ## Start it
 
@@ -77,7 +77,7 @@ Used, refurbished and open-box offers are recognised from the option, name, addr
 
 ## Open data
 
-The [Data page](https://openpriceindex.org/data.html) has a daily download per market: offers, price history and index as CSV, with a description of every column. [METHOD.md](METHOD.md) says how it is measured and what it gets wrong.
+The [Data page](https://slaskis.github.io/pricewalk/data.html) has a daily download per market: offers, price history and index as CSV, with a description of every column. [METHOD.md](METHOD.md) says how it is measured and what it gets wrong.
 
 To add a market, give its config the right COICOP 2018 sub-class in `coicop`. A category can override it.
 

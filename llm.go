@@ -253,7 +253,7 @@ Categories:`, a.cfg.Topic, excluded)
 }
 
 // Countries we know how to read shops in.
-var countryNames = map[string]string{"US": "the United States", "CA": "Canada", "GB": "the United Kingdom", "DE": "Germany", "SE": "Sweden"}
+var countryNames = map[string]string{"US": "the United States", "CA": "Canada", "GB": "the United Kingdom", "DE": "Germany", "SE": "Sweden", "NO": "Norway", "DK": "Denmark", "NL": "the Netherlands"}
 
 func like(hosts []string) string {
 	if len(hosts) == 0 {

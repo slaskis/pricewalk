@@ -44,7 +44,8 @@ func (l *Lexicon) words(s string) []string {
 }
 
 var fillers = map[string]bool{"the": true, "and": true, "with": true, "for": true, "html": true, "products": true,
-	"och": true, "med": true, "till": true, "und": true, "fur": true, "mit": true, "der": true, "die": true, "das": true}
+	"och": true, "med": true, "till": true, "und": true, "fur": true, "mit": true, "der": true, "die": true, "das": true,
+	"og": true, "til": true, "av": true, "af": true, "het": true, "een": true, "van": true, "voor": true, "met": true}
 
 func words(s string) []string {
 	f := strings.FieldsFunc(strings.ToLower(fold(s)), func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) })

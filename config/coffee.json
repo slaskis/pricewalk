@@ -1,0 +1,23 @@
+{
+  "name": "Coffee",
+  "topic": "coffee to brew at home: whole beans, ground coffee, capsules and instant (not machines, equipment, cups, tea or subscriptions)",
+  "coicop": "01.2.2.0",
+  "regions": {
+    "na": {"name": "North America", "countries": {"US": "USD", "CA": "CAD"}, "tax": "before tax", "target_shops": 24},
+    "eu": {"name": "Europe", "countries": {"DE": "EUR", "DK": "DKK", "GB": "GBP", "NL": "EUR", "NO": "NOK", "SE": "SEK"}, "tax": "including VAT", "target_shops": 48}
+  },
+  "per_shop_category": 12,
+  "contents": true,
+  "exclude": "\\b(gift ?(cards?|sets?|box(es)?)|presentkort|gutschein\\w*|gavekort|cadeau(bon|kaart|pakket)|subscriptions?|\\w*abo(nnement\\w*)?|prenumeration\\w*|abonnement\\w*|mugs?|cups?|tumblers?|grinders?|machines?|makers?|brewers?|kettles?|filters?|drippers?|scales?|courses?|class|workshops?|kurs|cursus|t-?shirts?|totes?|syrups?|sirup|teas?|chai|matcha|chocolate|schokolade|choklad|muhle|kvarn|kvern|kvaern|molen|maschinen?|maskin\\w*|becher|tasse|mugg|krus|green beans?|unroasted|rohkaffee|descal\\w*)\\b",
+  "traits": {
+    "decaf": "\\b(decaf\\w*|entkoffeiniert\\w*|koffeinfri\\w*|cafeinevrij\\w*|koffeinfrei\\w*)\\b",
+    "organic": "\\b(organic|bio|eko\\w*|okologisk\\w*|biologisch\\w*)\\b",
+    "ground": "\\b(ground|gemahlen\\w*|malt|bryggmalet|formalet|malet|filtermalt|gemalen)\\b"
+  },
+  "categories": [
+    {"name": "Capsules", "weight": 1.5, "match": "\\b(capsules?|pods?|k-?cups?|nespresso|dolce gusto|tassimo|senseo|\\w*kapseln?|\\w*kapslar|\\w*kapsler|kaffeepads?|koffiepads?|kaffeputer|kaffepuder|\\w*cups)\\b"},
+    {"name": "Instant", "weight": 1, "match": "\\b(instant\\w*|freeze[- ]dried|loslicher|loslichkaffee|snabbkaffe|pulverkaffe|instantkaffe|oploskoffie)\\b"},
+    {"name": "Decaf", "weight": 0.5, "match": "\\b(decaf\\w*|entkoffeiniert\\w*|koffeinfri\\w*|koffeinfrei\\w*|cafeinevrij\\w*)\\b"},
+    {"name": "Beans and ground", "weight": 3, "match": "\\b(coffees?|espresso|beans?|roast(ed)?|blend|single origin|filter|\\w*kaffee|\\w*bohnen?|\\w*kaffe|\\w*bonor|\\w*bonner|koffie|koffiebonen|ethiopia|colombia|brazil|kenya|guatemala)\\b"}
+  ]
+}

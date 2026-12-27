@@ -164,7 +164,7 @@ func findLLM() *LLM {
 	if token := os.Getenv("CLAUDE_CODE_OAUTH_TOKEN"); token != "" {
 		if cli, err := exec.LookPath("claude"); err == nil {
 			log.Print("models: Claude Code with a subscription token")
-			return &LLM{cli: cli, token: token, slots: make(chan struct{}, 4)}
+			return &LLM{cli: cli, token: token, slots: make(chan struct{}, 6)}
 		}
 		log.Print("CLAUDE_CODE_OAUTH_TOKEN is set but claude is not installed")
 	}

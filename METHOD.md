@@ -7,7 +7,7 @@ The Open Price Index is an experimental price index for everyday goods, built fr
 - A crawler wanders each shop's own links at random, favouring links that mention a category, and follows a limited number of products per shop and category.
 - It returns to those products once a day and reads the price of every variant.
 - It obeys robots.txt, waits at least 10 seconds between pages, names itself, and leaves shops that turn it away.
-- Prices are as listed, in the shop's own currency and for buyers in its own country, before shipping. US prices exclude sales tax and Canadian prices exclude GST, PST and HST. Prices in Sweden, Germany and the UK include VAT, so they can't be compared directly with those in North America, and a VAT change moves the index.
+- Prices are as listed, in the shop's own currency and for buyers in its own country, before shipping. US prices exclude sales tax and Canadian prices exclude GST, PST and HST. Prices in Europe include VAT, so they can't be compared directly with those in North America, and a VAT change moves the index.
 - Products that turn out not to belong to the market are left out of the data.
 - Older prices come from copies of the same pages in Common Crawl.
 - A price is stored when it changes, or after 30 days without a change. Between two rows, the earlier price still applies.
@@ -35,6 +35,7 @@ Each category has a COICOP 2018 code (a series that spans several has their comm
 
 - **The sample is small and not random.** It covers shops that allow crawlers and publish readable prices. Large chains are under-represented.
 - **The weights are guesses.** They are not based on household spending.
+- **Series start late on purpose.** A category gets an index once 30 of its products have prices. Before that, a few clearance sales could double it.
 - **History is biased.** Common Crawl prices only cover products still on sale when this project started, and there are very few from 2026. Changes appear on the date they were next seen, which can be months late.
 - **New models are not linked to old ones.** If a dearer model replaces an old one, that rise is missed. Goods that launch high and get discounted, such as games, will tend to show falling prices.
 - **Listed is not paid.** Coupons, member prices and shipping are not seen.
