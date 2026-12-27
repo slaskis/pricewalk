@@ -1128,3 +1128,17 @@ func TestAmbiguousPrices(t *testing.T) {
 		t.Errorf("999 to 1.299: %+v", p)
 	}
 }
+
+func TestThin(t *testing.T) {
+	a := &App{cfg: &Config{MinProducts: 2, Categories: []Category{{Name: "Rods"}, {Name: "Reels"}, {Name: "Line"}}}, st: &Store{}}
+	if got := a.thin("US"); got != "" {
+		t.Errorf("all are thin: %q", got)
+	}
+	for _, p := range []Product{{Country: "US", Category: "Rods"}, {Country: "US", Category: "Rods"}, {Country: "US", Category: "Line"},
+		{Country: "US", Category: "Line", Retired: "2026-01-01"}, {Country: "CA", Category: "Reels"}, {Country: "CA", Category: "Reels"}} {
+		a.st.Products = append(a.st.Products, &p)
+	}
+	if got := a.thin("US"); !strings.HasSuffix(got, "first: Reels, Line.") {
+		t.Errorf("US: %q", got)
+	}
+}

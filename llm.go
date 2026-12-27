@@ -259,6 +259,27 @@ func like(hosts []string) string {
 	return ", as these did: " + strings.Join(hosts, ", ")
 }
 
+// thin asks for the categories that have too few products in a country to get an
+// index there. When that goes for all of them, the topic says enough.
+func (a *App) thin(country string) string {
+	n := map[string]int{}
+	for _, p := range a.st.Products {
+		if p.Country == country && p.Retired == "" {
+			n[p.Category]++
+		}
+	}
+	var few []string
+	for _, c := range a.cfg.Categories {
+		if n[c.Name] < a.cfg.MinProducts {
+			few = append(few, c.Name)
+		}
+	}
+	if len(few) == 0 || len(few) == len(a.cfg.Categories) {
+		return ""
+	}
+	return " We have too little of these kinds, so look for shops strong in them first: " + strings.Join(few, ", ") + "."
+}
+
 // discover has a model search the web for shops, at most every three days for
 // each country where fewer shops than its share of the target gave us products.
 func (a *App) discover(ctx context.Context) {
@@ -284,10 +305,10 @@ func (a *App) discover(ctx context.Context) {
 		if active >= want || daysSince(a.st.Meta["discovered "+c], a.today) < 3 {
 			continue
 		}
-		prompt := fmt.Sprintf(`Search the web for online shops in %s that sell %s to consumers. Search in the local language.
+		prompt := fmt.Sprintf(`Search the web for online shops in %s that sell %s to consumers. Search in the local language.%s
 Prefer independent shops that specialise in this, big and small, from different regions. Large chains usually turn crawlers away%s. Only shops with their own stock and visible prices in %s. Skip marketplaces and price comparison sites, and stores like Amazon, eBay and Walmart. Only list shops you saw in the results. Also skip these: %s.
 Reply with JSON only, up to 8 shops, using the domain that sells in that country:
-{"shops": [{"host": "www.example.com", "country": %q}]}`, countries[c].Name, a.cfg.Topic, like(closed), a.cfg.Countries[c], strings.Join(known, ", "), c)
+{"shops": [{"host": "www.example.com", "country": %q}]}`, countries[c].Name, a.cfg.Topic, a.thin(c), like(closed), a.cfg.Countries[c], strings.Join(known, ", "), c)
 		var got struct{ Shops []Shop }
 		for _, m := range a.cfg.SearchModels {
 			err := a.llm.ask(ctx, m, prompt, 4, &got)
