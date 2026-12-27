@@ -34,17 +34,18 @@ type Mover struct {
 }
 
 type Output struct {
-	Name     string   `json:"name"`
-	Topic    string   `json:"topic"`
-	Tax      string   `json:"tax"`
-	Coicop   string   `json:"coicop"`
-	Updated  string   `json:"updated"`
-	Shops    int      `json:"shops"`
-	Products int      `json:"products"`
-	Prices   int      `json:"prices"`
-	Series   []Series `json:"series"`
-	Net      []Series `json:"net,omitempty"` // without tax, where that differs
-	Movers   []Mover  `json:"movers"`
+	Name     string           `json:"name"`
+	Topic    string           `json:"topic"`
+	Tax      string           `json:"tax"`
+	Coicop   string           `json:"coicop"`
+	Updated  string           `json:"updated"`
+	Shops    int              `json:"shops"`
+	Products int              `json:"products"`
+	Prices   int              `json:"prices"`
+	Series   []Series         `json:"series"`
+	Net      []Series         `json:"net,omitempty"` // without tax, where that differs
+	Movers   []Mover          `json:"movers"`
+	Official []OfficialSeries `json:"official,omitempty"`
 }
 
 const (
