@@ -941,3 +941,35 @@ func TestWorld(t *testing.T) {
 		t.Error("one region needs no bridge")
 	}
 }
+
+// In Sweden, Norway and Denmark, 20% off gives the same prices as leaving out VAT.
+func TestSaleIsNotMissingVAT(t *testing.T) {
+	cfg, err := loadMarket("pets-eu")
+	if err != nil {
+		t.Fatal(err)
+	}
+	st, err := openStore(t.TempDir(), cfg, "2026-12-27")
+	if err != nil {
+		t.Fatal(err)
+	}
+	a := &App{cfg: cfg, st: st, today: "2026-12-27"}
+	st.addShop(cfg, "sale.example", "SE", a.today)
+	for i := range 30 {
+		p := &Product{Host: "sale.example", Path: fmt.Sprint("/", i), Currency: "SEK", Variants: []Variant{{Key: "single"}}}
+		st.Products = append(st.Products, p)
+		st.observe(Obs{Date: a.today, ID: p.VID(p.Variants[0]), Price: math.Round(float64(99+i*10)*80) / 100, Currency: "SEK"})
+	}
+	a.markNetShops()
+	if st.Shops[len(st.Shops)-1].Net {
+		t.Error("a sale was taken for missing VAT")
+	}
+	if o := (Obs{Price: 247.2}).tax(25, true); o.Price != 309 || !o.Calc {
+		t.Errorf("without VAT: %+v", o)
+	}
+	if o := (Obs{Price: 669}).tax(25, true); o.Price != 669 || o.Net != 535.2 || o.Calc {
+		t.Errorf("already with VAT: %+v", o)
+	}
+	if o := (Obs{Price: 75}).tax(20, true); o.Price != 90 {
+		t.Errorf("a British shop without VAT: %+v", o)
+	}
+}
