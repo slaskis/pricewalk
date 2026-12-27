@@ -14,6 +14,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"os/exec"
+	"regexp"
 	"slices"
 	"strings"
 	"sync/atomic"
@@ -717,15 +718,112 @@ func TestMarkets(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, c := range all {
-		if c.title() == ", " || c.Topic == "" || c.Tax == "" || c.Coicop == "" || c.TargetShops == 0 || len(c.Countries) == 0 {
-			t.Errorf("%s is incomplete: %+v", c.Market, c.Region)
+	coicopRe := regexp.MustCompile(`^\d{2}(\.\d+){1,3}$`)
+	validVAT := map[string]bool{"": true, "food": true, "petfood": true}
+	for code, info := range countries {
+		if info.Name == "" || len(info.Currency) != 3 || info.Language == "" || strings.TrimSpace(info.Locales) == "" {
+			t.Errorf("country %s is incomplete: %+v", code, info)
 		}
-		for country := range c.Countries {
-			if countryNames[country] == "" {
-				t.Errorf("%s: no name for %s", c.Market, country)
+		for _, tok := range strings.Fields(info.Locales) {
+			if !strings.Contains(locales, " "+tok+" ") {
+				t.Errorf("country %s locale %q missing from fetch.go locales", code, tok)
 			}
 		}
+		for kind, steps := range info.VAT {
+			if !validVAT[kind] {
+				t.Errorf("country %s: unknown VAT kind %q", code, kind)
+			}
+			prev := ""
+			for i, s := range steps {
+				if s.Pct < 0 || s.Pct > 50 {
+					t.Errorf("country %s %q: odd VAT rate %v", code, kind, s.Pct)
+				}
+				if s.From != "" {
+					if _, err := time.Parse(time.DateOnly, s.From); err != nil {
+						t.Errorf("country %s %q: bad date %q", code, kind, s.From)
+					}
+				}
+				if i > 0 && s.From <= prev {
+					t.Errorf("country %s %q: VAT steps out of order (%q after %q)", code, kind, s.From, prev)
+				}
+				prev = s.From
+			}
+		}
+	}
+	for _, c := range all {
+		if c.title() == ", " || c.Topic == "" || c.Tax == "" || !coicopRe.MatchString(c.Coicop) || c.TargetShops <= 0 || len(c.Countries) == 0 || len(c.Categories) == 0 {
+			t.Errorf("%s is incomplete: %+v", c.Market, c.Region)
+		}
+		for country, cur := range c.Countries {
+			info, ok := countries[country]
+			if !ok {
+				t.Errorf("%s: unknown country %s", c.Market, country)
+				continue
+			}
+			if cur != info.Currency {
+				t.Errorf("%s: %s currency %s != %s", c.Market, country, cur, info.Currency)
+			}
+			if c.Tax == "including VAT" && info.VAT[""] == nil {
+				t.Errorf("%s: %s lacks standard VAT rate", c.Market, country)
+			}
+			if c.Tax == "before tax" && info.VAT != nil {
+				t.Errorf("%s: %s has VAT rates in a before-tax region", c.Market, country)
+			}
+		}
+		seenCat := map[string]bool{}
+		for _, k := range c.Categories {
+			if k.Name == "" || k.Weight <= 0 || k.Match == "" {
+				t.Errorf("%s: incomplete category %+v", c.Market, k)
+			}
+			if seenCat[k.Name] {
+				t.Errorf("%s: duplicate category %q", c.Market, k.Name)
+			}
+			seenCat[k.Name] = true
+			if k.Coicop != "" && !coicopRe.MatchString(k.Coicop) {
+				t.Errorf("%s %s: bad coicop %q", c.Market, k.Name, k.Coicop)
+			}
+			if !validVAT[k.VAT] {
+				t.Errorf("%s %s: unknown VAT kind %q", c.Market, k.Name, k.VAT)
+			}
+		}
+		for _, s := range c.Seeds {
+			if !hostRe.MatchString(s.Host) || c.Countries[s.Country] == "" {
+				t.Errorf("%s: bad seed %+v", c.Market, s)
+			}
+		}
+	}
+}
+
+func TestRegionsAndFold(t *testing.T) {
+	dir := t.TempDir()
+	os.WriteFile(dir+"/regions.json", []byte(`{"eu":{"name":"Europe","countries":["DE","SE"],"tax":"including VAT","target_shops":20}}`), 0o644)
+	os.WriteFile(dir+"/tea.json", []byte(`{"name":"Tea","topic":"tea","coicop":"01.2.3","regions":{"eu":{"target_shops":12}},"categories":[{"name":"Green","weight":1,"match":"green"}]}`), 0o644)
+	all, err := loadMarkets(dir, "")
+	if err != nil || len(all) != 1 {
+		t.Fatalf("loadMarkets: %v (%d)", err, len(all))
+	}
+	if r := all[0].Region; r.Name != "Europe" || r.Tax != "including VAT" || r.TargetShops != 12 || r.Countries["DE"] != "EUR" || r.Countries["SE"] != "SEK" {
+		t.Errorf("merged region: %+v", r)
+	}
+	// Unknown country code in a region list must fail cleanly.
+	bad := t.TempDir()
+	os.WriteFile(bad+"/regions.json", []byte(`{"xx":{"name":"Nowhere","countries":["ZZ"],"tax":"before tax","target_shops":5}}`), 0o644)
+	if _, err := loadMarkets(bad, ""); err == nil {
+		t.Error("expected error for unknown country ZZ")
+	}
+	if got := fold("Café crème, garçon, cœur, Łódź, Štěpán"); got != "Cafe creme, garcon, coeur, Lodz, Stepan" {
+		t.Errorf("fold: %q", got)
+	}
+	if got := joinList([]string{"Asia-Pacific", "Europe", "North America"}); got != "Asia-Pacific, Europe and North America" {
+		t.Errorf("joinList: %q", got)
+	}
+	parts := []*App{
+		{cfg: &Config{Region: Region{Name: "Asia-Pacific", Tax: "including GST"}}},
+		{cfg: &Config{Region: Region{Name: "Europe", Tax: "including VAT"}}},
+		{cfg: &Config{Region: Region{Name: "North America", Tax: "before tax"}}},
+	}
+	if got := worldTax(parts); got != "as each shop lists them: including GST in Asia-Pacific, with VAT in Europe, before tax in North America" {
+		t.Errorf("worldTax: %q", got)
 	}
 }
 

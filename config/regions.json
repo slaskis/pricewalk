@@ -1,0 +1,14 @@
+{
+  "na": {
+    "name": "North America",
+    "countries": ["US", "CA"],
+    "tax": "before tax",
+    "target_shops": 24
+  },
+  "eu": {
+    "name": "Europe",
+    "countries": ["DE", "DK", "GB", "NL", "NO", "SE"],
+    "tax": "including VAT",
+    "target_shops": 48
+  }
+}

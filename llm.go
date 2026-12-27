@@ -252,9 +252,6 @@ Categories:`, a.cfg.Topic, excluded)
 	}
 }
 
-// Countries we know how to read shops in.
-var countryNames = map[string]string{"US": "the United States", "CA": "Canada", "GB": "the United Kingdom", "DE": "Germany", "SE": "Sweden", "NO": "Norway", "DK": "Denmark", "NL": "the Netherlands"}
-
 func like(hosts []string) string {
 	if len(hosts) == 0 {
 		return ""
@@ -290,7 +287,7 @@ func (a *App) discover(ctx context.Context) {
 		prompt := fmt.Sprintf(`Search the web for online shops in %s that sell %s to consumers. Search in the local language.
 Prefer independent shops that specialise in this, big and small, from different regions. Large chains usually turn crawlers away%s. Only shops with their own stock and visible prices in %s. Skip marketplaces and price comparison sites, and stores like Amazon, eBay and Walmart. Only list shops you saw in the results. Also skip these: %s.
 Reply with JSON only, up to 8 shops, using the domain that sells in that country:
-{"shops": [{"host": "www.example.com", "country": %q}]}`, countryNames[c], a.cfg.Topic, like(closed), a.cfg.Countries[c], strings.Join(known, ", "), c)
+{"shops": [{"host": "www.example.com", "country": %q}]}`, countries[c].Name, a.cfg.Topic, like(closed), a.cfg.Countries[c], strings.Join(known, ", "), c)
 		var got struct{ Shops []Shop }
 		for _, m := range a.cfg.SearchModels {
 			err := a.llm.ask(ctx, m, prompt, 4, &got)

@@ -3,8 +3,8 @@
   "topic": "fishing gear and tackle",
   "coicop": "09.2.2.1",
   "regions": {
-    "na": {"name": "North America", "countries": {"US": "USD", "CA": "CAD"}, "tax": "before tax", "target_shops": 24, "seeds": [{"host": "www.fishusa.com", "country": "US"}, {"host": "www.tackledirect.com", "country": "US"}, {"host": "fishingworld.ca", "country": "CA"}, {"host": "anglingsports.ca", "country": "CA"}, {"host": "www.fishingtacklestore.ca", "country": "CA"}]},
-    "eu": {"name": "Europe", "countries": {"DE": "EUR", "DK": "DKK", "GB": "GBP", "NL": "EUR", "NO": "NOK", "SE": "SEK"}, "tax": "including VAT", "target_shops": 48}
+    "na": {"seeds": [{"host": "www.fishusa.com", "country": "US"}, {"host": "www.tackledirect.com", "country": "US"}, {"host": "fishingworld.ca", "country": "CA"}, {"host": "anglingsports.ca", "country": "CA"}, {"host": "www.fishingtacklestore.ca", "country": "CA"}]},
+    "eu": {}
   },
   "per_shop_category": 8,
   "categories": [

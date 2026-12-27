@@ -653,8 +653,7 @@ func fromRule(body, path string, r *Rule) *Page {
 // sign. Some shops on the continent still write 1.299 for 1299. A last zero may
 // be padding, as in 149.000, so those stay as they are.
 func priceIn(s, currency string) float64 {
-	switch strings.ToUpper(currency) {
-	case "EUR", "SEK", "NOK", "DKK":
+	if dottedCurrency(currency) {
 		if t := strings.TrimSpace(s); dotted.MatchString(t) && !strings.HasSuffix(t, "0") {
 			s = strings.ReplaceAll(t, ".", "")
 		}

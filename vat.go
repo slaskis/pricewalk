@@ -12,26 +12,12 @@ type vatStep struct {
 	Pct  float64
 }
 
-// vatRates holds the VAT a shop charges consumers, by country and kind of goods.
-// The empty kind is the standard rate, which also covers kinds not listed.
-// Countries that aren't here show prices before tax. Sources: Your Europe (EU
-// rates), gesetze-im-internet.de UStG Anlage 2 (coffee 12, prepared feed 37),
-// Belastingdienst, Skatteetaten, Skatteverket, and HMRC VFOOD7720 and notice
-// 701/15. When a rate changes, add a step and leave the old one.
-var vatRates = map[string]map[string][]vatStep{
-	"DE": {"": {{"", 19}}, "food": {{"", 7}}, "petfood": {{"", 7}}},
-	"DK": {"": {{"", 25}}},
-	"GB": {"": {{"", 20}}, "food": {{"", 0}}}, // food here means what we follow: coffee
-	"NL": {"": {{"", 21}}, "food": {{"", 9}}},
-	"NO": {"": {{"", 25}}, "food": {{"", 15}}},
-	"SE": {"": {{"", 25}}, "food": {{"", 12}, {"2026-04-01", 6}, {"2028-01-01", 12}}},
-}
-
 func vatSteps(country, kind string) []vatStep {
-	if s := vatRates[country][kind]; s != nil {
+	v := countries[country].VAT
+	if s := v[kind]; s != nil {
 		return s
 	}
-	return vatRates[country][""]
+	return v[""]
 }
 
 func vatRate(country, kind, date string) float64 {
@@ -156,7 +142,7 @@ func (a *App) markNetShops() {
 		return cents == 0 || (currency == "EUR" || currency == "GBP") && slices.Contains([]int{50, 90, 95, 98, 99}, cents)
 	}
 	for _, s := range a.st.Shops {
-		if vatRates[s.Country] == nil || s.Status != "active" || s.Net {
+		if countries[s.Country].VAT == nil || s.Status != "active" || s.Net {
 			continue
 		}
 		n, net := 0, 0
