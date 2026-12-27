@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -20,18 +21,19 @@ var errGone = errors.New("page gone")
 var errRobots = errors.New("disallowed by robots.txt")
 
 type Fetcher struct {
-	client *http.Client
-	agent  string
-	delay  time.Duration
-	mu     sync.Mutex
-	next   map[string]time.Time
-	robots map[string]*Robots
-	closed map[string]bool // hosts that turned us away in this run
+	client   *http.Client
+	agent    string
+	delay    time.Duration
+	mu       sync.Mutex
+	next     map[string]time.Time
+	robots   map[string]*Robots
+	closed   map[string]bool // hosts that turned us away in this run
+	sitemaps map[string]*sitemap
 }
 
 func newFetcher(agent string, delay time.Duration, rt http.RoundTripper) *Fetcher {
 	return &Fetcher{
-		agent: agent, delay: delay, next: map[string]time.Time{}, robots: map[string]*Robots{}, closed: map[string]bool{},
+		agent: agent, delay: delay, next: map[string]time.Time{}, robots: map[string]*Robots{}, closed: map[string]bool{}, sitemaps: map[string]*sitemap{},
 		client: &http.Client{Transport: rt, Timeout: 40 * time.Second, CheckRedirect: func(r *http.Request, via []*http.Request) error {
 			if len(via) > 5 || bareHost(r.URL.Host) != bareHost(via[0].URL.Host) {
 				return errors.New("redirected off site")
@@ -213,8 +215,9 @@ type robotRule struct {
 }
 
 type Robots struct {
-	rules []robotRule
-	delay time.Duration
+	rules    []robotRule
+	sitemaps []string
+	delay    time.Duration
 }
 
 // parseRobots merges the groups naming us, or else the * groups.
@@ -222,6 +225,7 @@ func parseRobots(txt, agent string) *Robots {
 	groups := map[string]*Robots{}
 	var cur []string
 	inRules := false
+	var maps []string // these belong to no group
 	sc := bufio.NewScanner(strings.NewReader(txt))
 	sc.Buffer(nil, 1<<20)
 	for sc.Scan() {
@@ -240,6 +244,10 @@ func parseRobots(txt, agent string) *Robots {
 			if groups[name] == nil {
 				groups[name] = &Robots{}
 			}
+			continue
+		}
+		if k == "sitemap" {
+			maps = append(maps, v)
 			continue
 		}
 		if k != "allow" && k != "disallow" && k != "crawl-delay" {
@@ -263,13 +271,9 @@ func parseRobots(txt, agent string) *Robots {
 			}
 		}
 	}
-	if g := groups[agent]; g != nil {
-		return g
-	}
-	if g := groups["*"]; g != nil {
-		return g
-	}
-	return &Robots{}
+	g := cmp.Or(groups[agent], groups["*"], &Robots{})
+	g.sitemaps = maps
+	return g
 }
 
 // allowed applies the longest matching rule; ties go to allow.
