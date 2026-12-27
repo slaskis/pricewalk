@@ -78,7 +78,8 @@ func TestMarketHealth(t *testing.T) {
 			{Host: "b.com", Path: "/2", Country: "US", Category: "Rods", Variants: []Variant{{MPN: "X1"}}},
 			{Host: "a.com", Path: "/3", Country: "US", Category: "Reels", Variants: []Variant{{}}},
 			{Host: "a.com", Path: "/4", Country: "US", Category: "Reels", Variants: []Variant{{}}},
-			{Host: "b.com", Path: "/5", Country: "US", Category: "Reels", Variants: []Variant{{}}}, // sold out
+			{Host: "b.com", Path: "/5", Country: "US", Category: "Reels", Variants: []Variant{{}}},              // sold out
+			{Host: "b.com", Path: "/5u", Country: "US", Category: "Reels", Variants: []Variant{{Cond: "used"}}}, // used stays out
 			{Host: "d.ca", Path: "/6", Country: "CA", Category: "Rods", Variants: []Variant{{Gone: true, GTIN: "999"}}},
 			{Host: "d.ca", Path: "/7", Country: "CA", Category: "excluded", Variants: []Variant{{GTIN: "888"}}},
 		},
@@ -89,6 +90,7 @@ func TestMarketHealth(t *testing.T) {
 		{Date: "2026-01-01", ID: "a.com/3#", Price: 10},
 		{Date: "2026-01-01", ID: "a.com/4#", Price: 10},
 		{Date: "2026-01-01", ID: "b.com/5#", Price: 10, Out: true},
+		{Date: "2026-01-01", ID: "b.com/5u#", Price: 10},
 		{Date: "2026-01-01", ID: "d.ca/6#", Price: 10},
 	}
 	series := []Series{
@@ -96,7 +98,7 @@ func TestMarketHealth(t *testing.T) {
 		{Region: "US", Category: "Rods", Points: []Point{{Date: "2026-01-01", Value: 100}}},
 	}
 	h := marketHealth(cfg, st, obs, series, "2026-01-01")
-	if h.Live != 1 || h.Total != 2 || h.CodedPct != 33 {
+	if h.Live != 1 || h.Total != 2 || h.CodedPct != 29 {
 		t.Errorf("market summary: %+v", h)
 	}
 	if len(h.Countries) != 2 || h.Countries[0].Country != "CA" || h.Countries[1].Country != "US" {

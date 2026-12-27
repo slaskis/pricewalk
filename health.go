@@ -177,6 +177,9 @@ func marketHealth(cfg *Config, st *Store, obs []Obs, series []Series, today stri
 	}
 	alive := func(p *Product) bool {
 		for _, v := range p.Variants {
+			if v.Cond != "" {
+				continue // used/refurbished variants stay outside the index
+			}
 			o, ok := last[p.VID(v)]
 			if !ok || o.Out {
 				continue
