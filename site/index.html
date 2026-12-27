@@ -63,6 +63,7 @@ function show(data, markets, market) {
       el('div', { className: 'big' }, end.v.toFixed(1)),
       el('p', { className: 'soft' }, `${nice(pts[0].d)} = 100. Last price ${nice(end.d)}.`),
       pick, plot, ...(net ? [el('p', { className: 'soft' }, `The dashed line leaves out VAT, and stands at ${net.at(-1).v.toFixed(1)}. Where the two part, a VAT rate changed.`)] : []),
+      ...(pts.some(p => p.lo) ? [el('p', { className: 'soft' }, `The shaded area is how far the line could move had we found other shops and products like these: now ${(end.lo || end.v).toFixed(1)} to ${(end.hi || end.v).toFixed(1)}.`)] : []),
       el('h2', {}, 'By category'), table(['Category', 'Index', '30 days', '1 year', 'Products'], rows),
       ...(moves.length ? [el('h2', {}, 'Biggest moves, last 30 days or so'), table(['Product', 'Change per unit'], moves.map(m =>
         el('tr', {}, el('td', {}, el('a', { href: m.url, rel: 'nofollow noopener' }, m.name), el('div', { className: 'soft' }, `${money(m.from, m.currency)} to ${money(m.to, m.currency)}, ${m.host}`)), el('td', {}, pct(m.pct)))))] : []),
@@ -76,7 +77,8 @@ function show(data, markets, market) {
 }
 function chart(box, pts, net) {
   const W = box.clientWidth, H = Math.min(340, Math.max(220, W * .45)), L = 38, R = 10, T = 34, B = 26;
-  const xs = pts.map(p => +day(p.d)), vs = pts.map(p => p.v), all = net ? [...vs, ...net.map(p => p.v)] : vs;
+  const xs = pts.map(p => +day(p.d)), vs = pts.map(p => p.v), all = net ? [...vs, ...net.map(p => p.v)] : [...vs];
+  const band = pts.some(p => p.lo); if (band) all.push(...pts.flatMap(p => p.lo ? [p.lo, p.hi] : []));
   const x0 = xs[0], x1 = xs.at(-1);
   const mid = (Math.max(...all) + Math.min(...all)) / 2, half = Math.max(2, (Math.max(...all) - Math.min(...all)) / 2 * 1.1); // small wobbles stay small
   const x = t => x1 == x0 ? (L + W - R) / 2 : L + (t - x0) / (x1 - x0) * (W - L - R);
@@ -92,6 +94,7 @@ function chart(box, pts, net) {
     const t = x0 + (n ? (x1 - x0) * i / n : 0);
     svg.append(s('text', { x: x(t), y: H - 6, 'text-anchor': !n ? 'middle' : i == 0 ? 'start' : i == n ? 'end' : 'middle' }, new Date(t).toLocaleDateString('en', long ? { month: 'short', year: 'numeric', timeZone: 'UTC' } : { day: 'numeric', month: 'short', timeZone: 'UTC' })));
   }
+  if (band) svg.append(s('path', { d: 'M' + [...pts.map((p, i) => [xs[i], p.hi || p.v]), ...pts.map((p, i) => [xs[i], p.lo || p.v]).reverse()].map(([t, v]) => x(t).toFixed(1) + ' ' + y(v).toFixed(1)).join('L') + 'Z', fill: 'var(--line)', opacity: .15 }));
   if (net) svg.append(s('path', { d: 'M' + net.map((p, i) => x(xs[i]).toFixed(1) + ' ' + y(p.v).toFixed(1)).join('L'), fill: 'none', stroke: 'var(--soft)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4', 'stroke-linejoin': 'round' }));
   svg.append(s('path', { d: 'M' + pts.map((p, i) => x(xs[i]).toFixed(1) + ' ' + y(p.v).toFixed(1)).join('L'), fill: 'none', stroke: 'var(--line)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
   const hair = s('line', { y1: T, y2: H - B, stroke: 'var(--soft)', visibility: 'hidden' }), dot = s('circle', { r: 4.5, fill: 'var(--line)', stroke: 'var(--bg)', 'stroke-width': 2 });
@@ -100,7 +103,7 @@ function chart(box, pts, net) {
   const at = (i, hover) => {
     dot.setAttribute('cx', x(xs[i])); dot.setAttribute('cy', y(vs[i])); hair.setAttribute('x1', x(xs[i])); hair.setAttribute('x2', x(xs[i]));
     hair.setAttribute('visibility', hover ? 'visible' : 'hidden'); tip.hidden = !hover;
-    if (hover) { tip.textContent = `${nice(pts[i].d)}: ${vs[i].toFixed(1)}${net ? `, ${net[i].v.toFixed(1)} without VAT` : ''} (${pts[i].n} products)`; tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, x(xs[i]) - tip.offsetWidth / 2)) + 'px' }
+    if (hover) { tip.textContent = `${nice(pts[i].d)}: ${vs[i].toFixed(1)}${pts[i].lo ? `, likely ${pts[i].lo.toFixed(1)}–${pts[i].hi.toFixed(1)}` : ''}${net ? `, ${net[i].v.toFixed(1)} without VAT` : ''} (${pts[i].n} products)`; tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, x(xs[i]) - tip.offsetWidth / 2)) + 'px' }
   };
   const move = e => { const px = e.clientX - box.getBoundingClientRect().left; let b = 0; xs.forEach((t, i) => { if (Math.abs(x(t) - px) < Math.abs(x(xs[b]) - px)) b = i }); at(b, true) };
   box.onpointermove = box.onpointerdown = move; box.onpointerleave = () => at(pts.length - 1, false);

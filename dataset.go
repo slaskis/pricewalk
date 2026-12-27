@@ -63,6 +63,8 @@ var (
 		{"index", "number", "100 on the first date of the series"},
 		{"products", "integer", "Products behind the value"},
 		{"index_without_tax", "number", "The same index from prices without tax. It only differs once a rate has changed"},
+		{"low", "number", "Lower end of the 90% band"},
+		{"high", "number", "Upper end of the 90% band"},
 	}
 )
 
@@ -148,7 +150,7 @@ func writeDataset(dir, market, today string, cfg *Config, st *Store, obs []Obs, 
 	index := [][]string{header(indexCols)}
 	for i, s := range series {
 		for j, p := range s.Points {
-			index = append(index, []string{p.Date, s.Region, cmp.Or(s.Category, "ALL"), cfg.coicop(s.Category), num(p.Value), strconv.Itoa(p.N), num(net[i].Points[j].Value)})
+			index = append(index, []string{p.Date, s.Region, cmp.Or(s.Category, "ALL"), cfg.coicop(s.Category), num(p.Value), strconv.Itoa(p.N), num(net[i].Points[j].Value), num(cmp.Or(p.Low, p.Value)), num(cmp.Or(p.High, p.Value))})
 		}
 	}
 

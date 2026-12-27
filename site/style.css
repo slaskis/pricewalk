@@ -8,7 +8,7 @@ h2{font-size:1.05rem;margin:44px 0 6px}
 .big{font-size:3.4rem;font-weight:650;line-height:1.1;letter-spacing:-.02em;margin:10px 0 2px}
 .soft{color:var(--soft)} p{margin:0 0 8px;max-width:62ch}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
-.pick select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;min-height:44px}
+.pick select{max-width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;min-height:44px}
 #plot{position:relative;touch-action:pan-y} svg{display:block;width:100%;height:auto;overflow:visible}
 svg text{fill:var(--soft);font-size:12px;font-variant-numeric:tabular-nums}
 #tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:5px 9px;font-size:.85rem;white-space:nowrap}
