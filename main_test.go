@@ -130,6 +130,11 @@ func TestIndexGuards(t *testing.T) {
 	if got := last(s[0]); got != 125 || len(mv) != 2 || mv[0].Pct != 25 {
 		t.Errorf("shrinkflation: %v %+v", got, mv)
 	}
+	// One can becomes twelve at the same price: the size was read wrong before.
+	s, mv = buildIndex(cfg, ps, []Obs{o("01", "/a", 10, 1), o("01", "/b", 10, 1), o("02", "/a", 10, 12), o("03", "/a", 10, 12), o("04", "/a", 11, 12)}, "2026-01-04")
+	if got := last(s[0]); got != 104.88 || len(mv) != 1 || mv[0].Pct != 10 {
+		t.Errorf("pack size read anew: %v %+v", got, mv)
+	}
 	// A real big jump counts once it is confirmed.
 	s, _ = buildIndex(cfg, ps, []Obs{o("01", "/a", 10, 0), o("01", "/b", 10, 0), o("02", "/a", 40, 0), o("03", "/a", 40, 0)}, "2026-01-04")
 	if got := last(s[0]); got != 200 {

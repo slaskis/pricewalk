@@ -88,6 +88,12 @@ func (t *tracker) step(o Obs) (float64, bool) {
 		return 0, false
 	}
 	r := unitPrice(o) / unitPrice(t.last)
+	if isJump(r) && !isJump(o.Price/t.last.Price) {
+		// The pack jumped, not the price. Shops don't sell twelve for the price of
+		// one: we read the size differently, or it is another item now.
+		t.last, t.pending = o, nil
+		return 0, false
+	}
 	if isJump(r) {
 		if t.pending == nil || !near(unitPrice(*t.pending), unitPrice(o)) {
 			t.pending = &o // could be a parse error: hold it
