@@ -32,7 +32,7 @@ The Open Price Index is an experimental price index for everyday goods, built fr
 
 ## Next to official statistics
 
-For Germany, Denmark, the Netherlands, Norway and Sweden, the site shows Eurostat's price index (HICP, dataset [prc_hicp_minr](https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr)) for the same COICOP class. It rests on much better samples, so where the two part for long, ours is probably wrong. Its classes are often wider than our topics: sporting equipment is more than fishing gear. It is only shown beside our index, never mixed into it.
+For Austria, Denmark, Germany, Ireland, the Netherlands, Norway and Sweden, the site shows Eurostat's price index (HICP, dataset [prc_hicp_minr](https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr)) for the same COICOP class. It rests on much better samples, so where the two part for long, ours is probably wrong. Its classes are often wider than our topics: sporting equipment is more than fishing gear. It is only shown beside our index, never mixed into it.
 
 ## Matching between shops
 

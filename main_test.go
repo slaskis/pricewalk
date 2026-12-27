@@ -886,7 +886,9 @@ func BenchmarkLexicon(b *testing.B) {
 
 func TestForeign(t *testing.T) {
 	for in, want := range map[string]bool{"DE /en/product/1": true, "DE /produkt/1": false, "SE /se/x": false, "SE /no/x": true, "SE /sv-se/x": false, "CA /en-us/x": true,
-		"CA /en-ca/x": false, "CA /fr/x": true, "US /products/x": false, "GB /uk": false, "GB /tv/x": false} {
+		"CA /en-ca/x": false, "CA /fr/x": true, "US /products/x": false, "US /co-op/x": false, "GB /uk": false, "GB /en-uk/x": false, "GB /tv/x": false,
+		"AT /at/x": false, "AT /de-at/x": false, "AT /at-de/x": false, "AT /de/x": false, "AT /de-de/x": true, "AT /en/x": true,
+		"IE /ie/x": false, "IE /en-ie/x": false, "IE /en-gb/x": true, "IE /de/x": true} {
 		if got := foreign(in[:2], in[3:]); got != want {
 			t.Errorf("%s: %v", in, got)
 		}
@@ -995,7 +997,9 @@ func TestTax(t *testing.T) {
 		country, kind, date string
 		want                float64
 	}{{"SE", "", "2026-12-27", 25}, {"SE", "food", "2026-03-31", 12}, {"SE", "food", "2026-04-01", 6}, {"DK", "food", "2026-12-27", 25}, {"GB", "food", "2026-12-27", 0},
-		{"DE", "petfood", "2026-12-27", 7}, {"NL", "petfood", "2026-12-27", 21}, {"US", "food", "2026-12-27", 0}} {
+		{"DE", "petfood", "2026-12-27", 7}, {"NL", "petfood", "2026-12-27", 21}, {"US", "food", "2026-12-27", 0},
+		{"AT", "", "2026-12-27", 20}, {"AT", "food", "2026-12-27", 20}, {"AT", "petfood", "2026-12-27", 13},
+		{"IE", "", "2026-12-27", 23}, {"IE", "food", "2026-12-27", 0}, {"IE", "petfood", "2026-12-27", 23}} {
 		if got := vatRate(c.country, c.kind, c.date); got != c.want {
 			t.Errorf("%+v: %v", c, got)
 		}

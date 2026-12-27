@@ -52,16 +52,25 @@ var localeRe = regexp.MustCompile(`(?i)^/([a-z]{2})(?:[-_]([a-z]{2}))?(?:/|$)`)
 const locales = " en fr de sv se no nb nn da dk fi nl be it es pt pl cs cz sk hu at ch uk gb us ca ie eu au nz jp "
 
 // foreign spots the parts of a shop meant for other countries or languages, such
-// as /en/ in a German shop. They repeat the same products.
+// as /en/ in a German shop, or /de-de/ in an Austrian one. They repeat the same
+// products, or show another country's prices and VAT.
 func foreign(country, path string) bool {
 	m := localeRe.FindStringSubmatch(path)
 	if m == nil {
 		return false
 	}
 	own := countries[country].Locales
-	for _, x := range m[1:] {
-		x = " " + strings.ToLower(x) + " "
+	a, b := strings.ToLower(m[1]), strings.ToLower(m[2])
+	for _, x := range []string{a, b} {
+		x = " " + x + " "
 		if x != "  " && strings.Contains(locales, x) && !strings.Contains(own, x) {
+			return true
+		}
+	}
+	if b != "" && strings.Contains(locales, " "+a+" ") && strings.Contains(locales, " "+b+" ") {
+		code := strings.ToLower(country)
+		isOwn := func(s string) bool { return s == code || country == "GB" && s == "uk" }
+		if !isOwn(a) && !isOwn(b) {
 			return true
 		}
 	}
