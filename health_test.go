@@ -55,3 +55,64 @@ func TestLockstep(t *testing.T) {
 		t.Errorf("each its own way: %v", got)
 	}
 }
+
+func TestMarketHealth(t *testing.T) {
+	cfg := &Config{
+		Market:      "fishing-na",
+		Name:        "Fishing",
+		Region:      Region{Name: "North America", Countries: map[string]string{"US": "USD", "CA": "CAD"}},
+		MinProducts: 2,
+		MinShops:    2,
+		Categories:  []Category{{Name: "Rods"}, {Name: "Reels"}},
+	}
+	st := &Store{
+		Shops: []*Shop{
+			{Host: "a.com", Country: "US", Status: "active"},
+			{Host: "b.com", Country: "US", Status: "active"},
+			{Host: "c.com", Country: "US", Status: "refused", Refusals: 3},
+			{Host: "d.ca", Country: "CA", Status: "active"},
+			{Host: "dry.ca", Country: "CA", Status: "active"},
+		},
+		Products: []*Product{
+			{Host: "a.com", Path: "/1", Country: "US", Category: "Rods", Variants: []Variant{{GTIN: "123"}}},
+			{Host: "b.com", Path: "/2", Country: "US", Category: "Rods", Variants: []Variant{{MPN: "X1"}}},
+			{Host: "a.com", Path: "/3", Country: "US", Category: "Reels", Variants: []Variant{{}}},
+			{Host: "a.com", Path: "/4", Country: "US", Category: "Reels", Variants: []Variant{{}}},
+			{Host: "b.com", Path: "/5", Country: "US", Category: "Reels", Variants: []Variant{{}}}, // sold out
+			{Host: "d.ca", Path: "/6", Country: "CA", Category: "Rods", Variants: []Variant{{Gone: true, GTIN: "999"}}},
+			{Host: "d.ca", Path: "/7", Country: "CA", Category: "excluded", Variants: []Variant{{GTIN: "888"}}},
+		},
+	}
+	obs := []Obs{
+		{Date: "2026-01-01", ID: "a.com/1#", Price: 10},
+		{Date: "2026-01-01", ID: "b.com/2#", Price: 10},
+		{Date: "2026-01-01", ID: "a.com/3#", Price: 10},
+		{Date: "2026-01-01", ID: "a.com/4#", Price: 10},
+		{Date: "2026-01-01", ID: "b.com/5#", Price: 10, Out: true},
+		{Date: "2026-01-01", ID: "d.ca/6#", Price: 10},
+	}
+	series := []Series{
+		{Region: "ALL", Category: "Rods", Points: []Point{{Date: "2026-01-01", Value: 100}}},
+		{Region: "US", Category: "Rods", Points: []Point{{Date: "2026-01-01", Value: 100}}},
+	}
+	h := marketHealth(cfg, st, obs, series, "2026-01-01")
+	if h.Live != 1 || h.Total != 2 || h.CodedPct != 33 {
+		t.Errorf("market summary: %+v", h)
+	}
+	if len(h.Countries) != 2 || h.Countries[0].Country != "CA" || h.Countries[1].Country != "US" {
+		t.Fatalf("countries: %+v", h.Countries)
+	}
+	ca, us := h.Countries[0], h.Countries[1]
+	if ca.Active != 1 || ca.Dry != 1 || ca.Refused != 0 || ca.Products != 1 || ca.Live != 0 {
+		t.Errorf("CA: %+v", ca)
+	}
+	if us.Active != 2 || us.Refused != 1 || us.Dry != 0 || us.Products != 4 || us.Live != 1 {
+		t.Errorf("US: %+v", us)
+	}
+	md := formatHealth([]MarketHealth{h}, "2026-01-01")
+	if !strings.Contains(md, "Region lines: **1/2** live") ||
+		!strings.Contains(md, "Country lines: **1/4** live (**1** waiting on shops, **2** on products)") ||
+		!strings.Contains(md, "US Reels (2p/1s), CA Rods (1p/1s)") {
+		t.Errorf("unexpected markdown:\n%s", md)
+	}
+}

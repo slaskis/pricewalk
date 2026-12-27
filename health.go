@@ -1,10 +1,14 @@
 package main
 
 import (
+	"cmp"
+	"errors"
 	"fmt"
+	"maps"
 	"math"
 	"os"
 	"slices"
+	"strings"
 	"time"
 )
 
@@ -122,4 +126,245 @@ func lockstep(products []*Product, obs []Obs) (out []string) {
 	}
 	slices.Sort(out)
 	return out
+}
+
+// HealthReport is written to health.json at publish time so thin countries,
+// shop attrition, and identifier coverage are easy to track without extra runs.
+type HealthReport struct {
+	Updated string         `json:"updated"`
+	Markets []MarketHealth `json:"markets"`
+}
+
+type MarketHealth struct {
+	Market      string          `json:"market"`
+	Name        string          `json:"name"`
+	MinProducts int             `json:"min_products"`
+	MinShops    int             `json:"min_shops"`
+	Live        int             `json:"live"`      // region-level categories with a live index
+	Total       int             `json:"total"`     // total categories in this market
+	CodedPct    int             `json:"coded_pct"` // % of active products with a GTIN or MPN
+	Countries   []CountryHealth `json:"countries"`
+}
+
+type CountryHealth struct {
+	Country    string      `json:"country"`
+	Active     int         `json:"active_shops"`
+	Refused    int         `json:"refused_shops,omitempty"`
+	Dry        int         `json:"dry_shops,omitempty"`
+	Products   int         `json:"products"`
+	Live       int         `json:"live"`
+	Total      int         `json:"total"`
+	Categories []CatHealth `json:"categories"`
+}
+
+type CatHealth struct {
+	Category string `json:"category"`
+	Products int    `json:"products"`
+	Shops    int    `json:"shops"`
+	Live     bool   `json:"live"`
+}
+
+func marketHealth(cfg *Config, st *Store, obs []Obs, series []Series, today string) MarketHealth {
+	live := map[string]bool{}
+	for _, s := range series {
+		if s.Category != "" && len(s.Points) > 0 {
+			live[s.Region+"\x00"+s.Category] = true
+		}
+	}
+	last := map[string]Obs{}
+	for _, o := range obs {
+		last[o.ID] = o
+	}
+	alive := func(p *Product) bool {
+		for _, v := range p.Variants {
+			o, ok := last[p.VID(v)]
+			if !ok || o.Out {
+				continue
+			}
+			carry := liveCarry
+			if o.Src == "cc" {
+				carry = histCarry
+			}
+			if daysSince(o.Date, today) <= carry {
+				return true
+			}
+		}
+		return false
+	}
+	activeHost := map[string]bool{}
+	countryProd := map[string]int{}
+	catProd := map[string]int{}
+	catShops := map[string]map[string]bool{}
+	totalActive, coded := 0, 0
+	for _, p := range st.Products {
+		if p.Retired != "" || p.Category == excluded || p.Category == unsorted {
+			continue
+		}
+		totalActive++
+		activeHost[p.Host] = true
+		for _, v := range p.Variants {
+			if !v.Gone && (v.GTIN != "" || v.MPN != "") {
+				coded++
+				break
+			}
+		}
+		if !alive(p) {
+			continue
+		}
+		countryProd[p.Country]++
+		key := p.Country + "\x00" + p.Category
+		catProd[key]++
+		if catShops[key] == nil {
+			catShops[key] = map[string]bool{}
+		}
+		catShops[key][p.Host] = true
+	}
+	mh := MarketHealth{
+		Market:      cfg.Market,
+		Name:        cfg.title(),
+		MinProducts: cfg.MinProducts,
+		MinShops:    cfg.MinShops,
+		Total:       len(cfg.Categories),
+	}
+	if totalActive > 0 {
+		mh.CodedPct = (coded*100 + totalActive/2) / totalActive
+	}
+	for _, c := range cfg.Categories {
+		if live["ALL\x00"+c.Name] {
+			mh.Live++
+		}
+	}
+	for _, code := range slices.Sorted(maps.Keys(cfg.Countries)) {
+		ch := CountryHealth{
+			Country:  code,
+			Products: countryProd[code],
+			Total:    len(cfg.Categories),
+		}
+		for _, s := range st.Shops {
+			if s.Country != code {
+				continue
+			}
+			switch {
+			case activeHost[s.Host]:
+				ch.Active++
+			case s.Status == "refused" || s.Refusals > 0:
+				ch.Refused++
+			case s.Status != "rejected":
+				ch.Dry++
+			}
+		}
+		for _, c := range cfg.Categories {
+			key := code + "\x00" + c.Name
+			isLive := live[key]
+			if isLive {
+				ch.Live++
+			}
+			ch.Categories = append(ch.Categories, CatHealth{
+				Category: c.Name,
+				Products: catProd[key],
+				Shops:    len(catShops[key]),
+				Live:     isLive,
+			})
+		}
+		mh.Countries = append(mh.Countries, ch)
+	}
+	return mh
+}
+
+// formatHealth renders a compact Markdown summary of line depth and shop health
+// for the GitHub Actions run page.
+func formatHealth(markets []MarketHealth, today string) string {
+	var regLive, regTotal, ctyLive, ctyTotal, needShops, needProds int
+	for _, m := range markets {
+		regLive += m.Live
+		regTotal += m.Total
+		for _, co := range m.Countries {
+			ctyLive += co.Live
+			ctyTotal += co.Total
+			for _, cat := range co.Categories {
+				if cat.Live {
+					continue
+				}
+				if cat.Products >= m.MinProducts && cat.Shops < m.MinShops {
+					needShops++
+				} else {
+					needProds++
+				}
+			}
+		}
+	}
+	var b strings.Builder
+	fmt.Fprintf(&b, "### Market depth (%s)\n\n", today)
+	fmt.Fprintf(&b, "Region lines: **%d/%d** live · Country lines: **%d/%d** live (**%d** waiting on shops, **%d** on products)\n\n",
+		regLive, regTotal, ctyLive, ctyTotal, needShops, needProds)
+	b.WriteString("| Market | Region | Countries | Shops (active / refused / dry) | Coded | Closest waiting country lines |\n")
+	b.WriteString("|---|---:|---:|---:|---:|---|\n")
+	for _, m := range markets {
+		var cLive, cTotal, act, ref, dry int
+		type spot struct {
+			country, cat    string
+			products, shops int
+			onlyShops       bool
+		}
+		var waiting []spot
+		for _, co := range m.Countries {
+			cLive += co.Live
+			cTotal += co.Total
+			act += co.Active
+			ref += co.Refused
+			dry += co.Dry
+			for _, cat := range co.Categories {
+				if cat.Live || cat.Products == 0 {
+					continue
+				}
+				waiting = append(waiting, spot{
+					country:   co.Country,
+					cat:       cat.Category,
+					products:  cat.Products,
+					shops:     cat.Shops,
+					onlyShops: cat.Products >= m.MinProducts && cat.Shops < m.MinShops,
+				})
+			}
+		}
+		slices.SortFunc(waiting, func(a, b spot) int {
+			if a.onlyShops != b.onlyShops {
+				if a.onlyShops {
+					return -1
+				}
+				return 1
+			}
+			if a.onlyShops {
+				if c := cmp.Compare(b.shops, a.shops); c != 0 {
+					return c
+				}
+			}
+			if c := cmp.Compare(b.products, a.products); c != 0 {
+				return c
+			}
+			if c := cmp.Compare(b.shops, a.shops); c != 0 {
+				return c
+			}
+			return cmp.Compare(a.country+a.cat, b.country+b.cat)
+		})
+		var closest []string
+		for _, w := range waiting[:min(3, len(waiting))] {
+			closest = append(closest, fmt.Sprintf("%s %s (%dp/%ds)", w.country, w.cat, w.products, w.shops))
+		}
+		fmt.Fprintf(&b, "| %s | %d/%d | %d/%d | %d / %d / %d | %d%% | %s |\n",
+			m.Name, m.Live, m.Total, cLive, cTotal, act, ref, dry, m.CodedPct, strings.Join(closest, ", "))
+	}
+	return b.String()
+}
+
+func writeStepSummary(md string) error {
+	path := os.Getenv("GITHUB_STEP_SUMMARY")
+	if path == "" || md == "" {
+		return nil
+	}
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	if err != nil {
+		return err
+	}
+	_, werr := f.WriteString(md)
+	return errors.Join(werr, f.Close())
 }

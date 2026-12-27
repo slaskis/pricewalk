@@ -22,7 +22,7 @@ To see what the extractor makes of a page: `go run . -check https://shop.example
 5. **Match.** The same variant in different shops is joined by barcode, then by brand and part number. For pages that look alike but share no codes, a model is asked once, and its answer is stored in `matches.json`. It can't join two variants whose barcodes differ.
 6. **Publish.** An index page and a comparison page.
 
-Each publish also checks two things and shows a warning on the page of the run: whether the index would move tomorrow with no price changed, and whether a large part of one shop moved by the same ratio. A person has to look; nothing is blocked.
+Each publish also checks two things and shows a warning on the page of the run: whether the index would move tomorrow with no price changed, and whether a large part of one shop moved by the same ratio. A person has to look; nothing is blocked. It also writes `health.json` (and a Markdown table on the GitHub Actions run page) showing which country and category lines are live, which are waiting for more shops or products, shop status counts, and barcode/part-number coverage.
 
 ## The index
 
