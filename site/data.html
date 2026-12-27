@@ -10,6 +10,7 @@
 <p>Every price the Open Price Index has collected, updated daily. It is free to use for anything, with no conditions (CC0).</p>
 <div id="pick" class="pick" hidden></div>
 <div id="list"><p class="soft">Loading the downloads.</p></div>
+<div id="coverage"></div>
 <h2>What's in the zip</h2>
 <div class="scroll"><table><tbody>
 <tr><td><b>offers.csv</b></td><td class="wrap">Each variant in each shop: name, brand, barcode, category, COICOP code, and which offers are the same item</td></tr>
@@ -26,16 +27,63 @@ const $ = s => document.querySelector(s);
 const el = (t, props = {}, ...kids) => { const e = Object.assign(document.createElement(t), props); e.append(...kids); return e };
 const get = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw Error(u + ' ' + r.status); return r.json() };
 const n = v => v.toLocaleString('en');
+const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+const countryName = c => regionNames.of(c) || c;
 const topicOf = m => m.topic || m.name.split(', ')[0], regionOf = m => m.region || m.name.split(', ').slice(1).join(', ');
 try {
-  const list = await get('markets.json');
+  const [list, health] = await Promise.all([get('markets.json'), get('health.json').catch(() => null)]);
+  const byId = new Map((health?.markets || []).map(h => [h.market, h]));
   const regions = [...new Set(list.filter(m => !m.world).map(regionOf))].sort();
   let filter = '';
+  const drawCoverage = visible => {
+    const hs = visible.map(m => byId.get(m.id)).filter(Boolean);
+    if (!hs.length) { $('#coverage').replaceChildren(); return }
+    let regLive = 0, regTotal = 0, ctyLive = 0, ctyTotal = 0, needShops = 0;
+    const byCountry = new Map();
+    for (const h of hs) {
+      regLive += h.live; regTotal += h.total;
+      for (const co of h.countries || []) {
+        ctyLive += co.live; ctyTotal += co.total;
+        let agg = byCountry.get(co.country);
+        if (!agg) byCountry.set(co.country, agg = { country: co.country, live: 0, total: 0, needShops: 0, active: 0, products: 0 });
+        agg.live += co.live; agg.total += co.total; agg.active += co.active_shops; agg.products += co.products;
+        for (const cat of co.categories || []) {
+          if (!cat.live && cat.products >= h.min_products && cat.shops < h.min_shops) { needShops++; agg.needShops++ }
+        }
+      }
+    }
+    const table = (heads, rows) => el('div', { className: 'scroll' },
+      el('table', {}, el('thead', {}, el('tr', {}, ...heads.map(h => el('th', {}, h)))), el('tbody', {}, ...rows)));
+    const countries = [...byCountry.values()].sort((a, b) => b.live - a.live || b.products - a.products || countryName(a.country).localeCompare(countryName(b.country)));
+    const countryRows = countries.map(c => el('tr', {},
+      el('td', {}, countryName(c.country)),
+      el('td', {}, `${c.live}/${c.total}`),
+      el('td', {}, c.needShops ? String(c.needShops) : '—'),
+      el('td', {}, n(c.active)),
+      el('td', {}, n(c.products))));
+    const marketRows = hs.map(h => {
+      const cLive = (h.countries || []).reduce((s, c) => s + c.live, 0);
+      const cTotal = (h.countries || []).reduce((s, c) => s + c.total, 0);
+      const act = (h.countries || []).reduce((s, c) => s + c.active_shops, 0);
+      return el('tr', {}, el('td', {}, h.name), el('td', {}, `${h.live}/${h.total}`), el('td', {}, `${cLive}/${cTotal}`), el('td', {}, n(act)), el('td', {}, `${h.coded_pct}%`));
+    });
+    const minP = hs[0].min_products, minS = hs[0].min_shops;
+    const summary = `${regLive} of ${regTotal} region lines and ${ctyLive} of ${ctyTotal} country lines have an index (at least ${minP} products from ${minS} shops).` +
+      (needShops ? ` ${needShops} country ${needShops == 1 ? 'line has' : 'lines have'} enough products and ${needShops == 1 ? 'waits' : 'wait'} for more shops.` : '');
+    $('#coverage').replaceChildren(
+      el('h2', {}, 'Coverage'),
+      el('p', {}, summary, ' ', el('a', { href: 'health.json', download: 'openpriceindex-health.json' }, 'health.json')),
+      table(['Country', 'Live lines', 'Need shops', 'Shop listings', 'Priced products'], countryRows),
+      el('details', {},
+        el('summary', {}, el('span', {}, 'By market'), el('span', { className: 'soft' }, `${hs.length} markets`)),
+        table(['Market', 'Region', 'Countries', 'Active shops', 'With barcode/MPN'], marketRows)));
+  };
   const draw = () => {
-    const byTopic = new Map();
+    const byTopic = new Map(), visible = [];
     for (const m of list) {
       if (filter && !m.world && regionOf(m) != filter) continue;
       if (filter && m.world) continue;
+      if (!m.world) visible.push(m);
       const t = topicOf(m);
       if (!byTopic.has(t)) byTopic.set(t, []);
       byTopic.get(t).push(m);
@@ -45,8 +93,10 @@ try {
       const coicop = items.find(m => m.coicop)?.coicop, updated = items.find(m => m.updated)?.updated;
       const meta = [coicop && `COICOP ${coicop}`, updated && `Updated ${updated}`].filter(Boolean).join(' · ');
       const rows = items.map(m => {
+        const h = byId.get(m.id);
+        const liveNote = h ? ` · ${h.live}/${h.total} categories live` : '';
         const info = m.world ? 'Matched across regions, with and without tax.' :
-          m.shops != null ? `${n(m.products)} products, ${n(m.shops)} shops, ${n(m.prices)} prices · ${m.tax}` :
+          m.shops != null ? `${n(m.products)} products, ${n(m.shops)} shops, ${n(m.prices)} prices · ${m.tax}${liveNote}` :
           `${n(m.products)} products`;
         const links = m.world ? [el('a', { href: `${m.id}/search.db`, download: `openpriceindex-${m.id}.db` }, 'SQLite')] : [
           el('a', { href: `${m.id}/openpriceindex-${m.id}.zip`, download: '' }, 'CSV (zip)'), ' · ',
@@ -60,6 +110,7 @@ try {
         el('div', { className: 'scroll' }, el('table', {}, el('tbody', {}, ...rows))));
     });
     $('#list').replaceChildren(...sections);
+    drawCoverage(visible);
   };
   if (regions.length > 1) {
     const sel = el('select', { ariaLabel: 'Region', onchange: () => { filter = sel.value; draw() } },
