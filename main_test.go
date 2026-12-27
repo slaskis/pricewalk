@@ -973,3 +973,26 @@ func TestSaleIsNotMissingVAT(t *testing.T) {
 		t.Errorf("a British shop without VAT: %+v", o)
 	}
 }
+
+// Clearing out the last few at half price is no fall in what the product
+// costs, but a price that changed while it was away does count.
+func TestSoldOutWaits(t *testing.T) {
+	cfg, ps := indexFixture()
+	o := func(d, p string, v float64, out bool) Obs {
+		return Obs{Date: "2026-01-" + d, ID: "s" + p + "#", Price: v, Currency: "USD", Out: out}
+	}
+	start := []Obs{o("01", "/a", 100, false), o("01", "/b", 100, false)}
+	s, mv := buildIndex(cfg, ps, append(start, o("02", "/a", 50, true)), "2026-01-03")
+	if got := last(s[0]); got != 100 || len(mv) != 0 {
+		t.Errorf("clearance moved the index to %v, movers %+v", got, mv)
+	}
+	s, _ = buildIndex(cfg, ps, append(start, o("02", "/a", 50, true), o("03", "/a", 121, false)), "2026-01-03")
+	if got := last(s[0]); got != 110 {
+		t.Errorf("back in stock: %v, want 110", got)
+	}
+	// Away for longer than a price keeps, it starts over.
+	s, _ = buildIndex(cfg, ps, append(start, o("02", "/a", 50, true), Obs{Date: "2026-03-20", ID: "s/a#", Price: 200, Currency: "USD"}), "2026-03-20")
+	if got := last(s[0]); got != 100 {
+		t.Errorf("long gone: %v", got)
+	}
+}
