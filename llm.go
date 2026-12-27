@@ -264,13 +264,17 @@ func like(hosts []string) string {
 func (a *App) thin(country string) string {
 	n, shops := map[string]int{}, map[string]map[string]bool{}
 	for _, p := range a.st.Products {
-		if p.Country == country && p.Retired == "" {
-			n[p.Category]++
-			if shops[p.Category] == nil {
-				shops[p.Category] = map[string]bool{}
-			}
-			shops[p.Category][p.Host] = true
+		if p.Country != country || p.Retired != "" {
+			continue
 		}
+		if len(p.Variants) > 0 && !slices.ContainsFunc(p.Variants, func(v Variant) bool { return v.Cond == "" }) {
+			continue
+		}
+		n[p.Category]++
+		if shops[p.Category] == nil {
+			shops[p.Category] = map[string]bool{}
+		}
+		shops[p.Category][p.Host] = true
 	}
 	var few []string
 	for _, c := range a.cfg.Categories {

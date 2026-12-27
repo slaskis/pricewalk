@@ -1153,9 +1153,10 @@ func TestThin(t *testing.T) {
 		t.Errorf("US: %q", got)
 	}
 	a.cfg.MinShops = 2
-	a.st.Products = append(a.st.Products, &Product{Host: "a", Country: "US", Category: "Reels"}, &Product{Host: "b", Country: "US", Category: "Reels"})
+	a.st.Products = append(a.st.Products, &Product{Host: "a", Country: "US", Category: "Reels"}, &Product{Host: "b", Country: "US", Category: "Reels"},
+		&Product{Host: "c", Country: "US", Category: "Line", Variants: []Variant{{Cond: "used"}}})
 	if got := a.thin("US"); !strings.HasSuffix(got, "first: Rods, Line.") {
-		t.Errorf("enough rods, but from one shop: %q", got)
+		t.Errorf("enough rods, but from one shop (and used line ignored): %q", got)
 	}
 }
 
