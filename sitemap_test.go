@@ -15,7 +15,8 @@ import (
 func TestSitemap(t *testing.T) {
 	for u, want := range map[string]int{"https://x.com/sitemap.xml": 1, "https://x.com/sitemap_products_1.xml?from=1&to=9": 0, "https://x.com/sitemap.xml?page=2": 1,
 		"https://productshop.com/sitemap-blog.xml": 2, "https://x.com/product-images.xml": 2, "https://x.de/sitemap/artikel-3.xml.gz": 0, "https://x.com/store/sitemap.xml": 1,
-		"https://x.com/product-categories.xml": 2, "https://x.com/product_cat-sitemap.xml": 2, "https://x.com/product-tags.xml": 2, "https://x.com/product-reviews.xml": 2, "https://x.com/products-page-1.xml": 0} {
+		"https://x.com/product-categories.xml": 2, "https://x.com/product_cat-sitemap.xml": 2, "https://x.com/product-tags.xml": 2, "https://x.com/product-reviews.xml": 2, "https://x.com/products-page-1.xml": 0,
+		"https://x.fr/sitemap-produits-1.xml": 0, "https://x.fr/sitemap-marques.xml": 2, "https://x.fr/produits-avis.xml": 2} {
 		if got := fileRank(u); got != want {
 			t.Errorf("%s: %d, want %d", u, got, want)
 		}

@@ -7,8 +7,8 @@
     "eu": {}
   },
   "per_shop_category": 25,
-  "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|guthaben\\w*|nedladdning|sammelfigur\\w*|e-?shop|download|digital (code|edition|copy)|dlc|season pass|nintendo 64|n64|s?nes|super nintendo|famicom|game ?cube|wii( u)?|(3|2)?ds(i| lite)?|game ?boy|gba|ps ?[123]|playstation ?[123]|psp|ps ?vita|xbox 360|original xbox|sega|genesis|dreamcast|atari|funko|plush|amiibo|figures?|t-?shirts?|hoodies?|mugs?|posters?|trading cards?|booster|board games?|strategy guide|gavekort|cadeau(bon|kaart))\\b",
-  "ignore": ["nintendo", "switch", "nsw", "ns2", "playstation", "ps4", "ps5", "sony", "xbox", "xsx", "one", "series", "microsoft", "edition", "standard", "game", "games", "video", "key", "card", "collections", "product", "brand", "new", "used", "pegi", "usk", "spiel", "spiele", "spel", "konsole", "konsol", "spill", "spil", "konsoll", "game"],
+  "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|guthaben\\w*|nedladdning|sammelfigur\\w*|e-?shop|download|telechargement|digital (code|edition|copy)|dlc|season pass|nintendo 64|n64|s?nes|super nintendo|famicom|game ?cube|wii( u)?|(3|2)?ds(i| lite)?|game ?boy|gba|ps ?[123]|playstation ?[123]|psp|ps ?vita|xbox 360|original xbox|sega|genesis|dreamcast|atari|funko|plush|amiibo|figures?|figurines?|t-?shirts?|hoodies?|mugs?|posters?|trading cards?|booster|board games?|jeux? de societe|strategy guide|gavekort|cadeau(bon|kaart)|carte-?cadeau)\\b",
+  "ignore": ["nintendo", "switch", "nsw", "ns2", "playstation", "ps4", "ps5", "sony", "xbox", "xsx", "one", "series", "microsoft", "edition", "standard", "game", "games", "video", "key", "card", "collections", "product", "brand", "new", "used", "pegi", "usk", "spiel", "spiele", "spel", "konsole", "konsol", "spill", "spil", "konsoll", "jeu", "jeux", "console"],
   "traits": {
     "ps4": "\\b(ps ?4|playstation ?4)\\b",
     "ps5": "\\b(ps ?5|playstation ?5)\\b",
@@ -29,7 +29,7 @@
     "import": "\\b(import|pal|japan(ese)?|asia(n)?|europe(an)?|region free)\\b"
   },
   "categories": [
-    {"name": "Accessories", "weight": 1, "match": "\\b(controllers?|joy-?cons?|gamepads?|dualsense|dualshock|headsets?|docks?|docking|charg(er|ers|ing)|(carry|carrying|travel|protective) case|straps?|facial interface|clip|batter(y|ies)|protection|screen protectors?|memory cards?|microsd|racing wheels?|thumb grips?|cables?|adapters?|stands?|skins?|(hand)?kontroll(er)?|\\w*lade(gerat|station|kabel)|ladd(are|station)|\\w*(tasche|hulle)|fodral|vaska|lenkrad|ratt|schutzfolie|skarmskydd|zubehor|tillbehor|kontroller(e)?|ladere?|taske|deksel|opladers?|beschermhoes|stuur|ratt)\\b"},
+    {"name": "Accessories", "weight": 1, "match": "\\b(controllers?|manettes?|joy-?cons?|gamepads?|dualsense|dualshock|headsets?|docks?|docking|charg(er|ers|ing)|chargeurs?|(carry|carrying|travel|protective) case|etuis?|housses?|straps?|facial interface|clip|batter(y|ies)|protection|screen protectors?|memory cards?|microsd|racing wheels?|volants?|thumb grips?|cables?|adapters?|stands?|skins?|(hand)?kontroll(er)?|\\w*lade(gerat|station|kabel)|ladd(are|station)|\\w*(tasche|hulle)|fodral|vaska|lenkrad|ratt|schutzfolie|skarmskydd|zubehor|tillbehor|accessoires?|kontroller(e)?|ladere?|taske|deksel|opladers?|beschermhoes|stuur|ratt)\\b"},
     {"name": "Consoles", "weight": 1.5, "match": "\\b(consoles?|konsolen?|konsol(er)?|spelkonsol|switch (oled|lite)( model)?$|playstation 5 (pro|slim)|ps5 (pro|slim)|konsoll(er)?|spillkonsoll?|spilkonsol)\\b"},
     {"name": "Switch", "weight": 2, "match": "\\bswitch\\b"},
     {"name": "PlayStation", "weight": 2, "match": "\\b(ps ?[45]|playstation)\\b"},

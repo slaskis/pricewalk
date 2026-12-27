@@ -7,8 +7,8 @@
   },
   "eu": {
     "name": "Europe",
-    "countries": ["AT", "DE", "DK", "GB", "IE", "NL", "NO", "SE"],
+    "countries": ["AT", "DE", "DK", "FR", "GB", "IE", "NL", "NO", "SE"],
     "tax": "including VAT",
-    "target_shops": 64
+    "target_shops": 72
   }
 }

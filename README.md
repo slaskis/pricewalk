@@ -2,7 +2,7 @@
 
 A price index built by wandering web shops. One Go binary, no dependencies, no server, no database. A daily GitHub Actions run does the work, and git keeps the history.
 
-It follows fishing gear, video games, pet supplies, small appliances, power tools, headphones and speakers, toys, and coffee, in North America (US, Canada) and Europe (Austria, Denmark, Germany, Ireland, the Netherlands, Norway, Sweden, UK).
+It follows fishing gear, video games, pet supplies, small appliances, power tools, headphones and speakers, toys, and coffee, in North America (US, Canada) and Europe (Austria, Denmark, France, Germany, Ireland, the Netherlands, Norway, Sweden, UK).
 
 ## Start it
 

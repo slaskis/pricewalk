@@ -35,13 +35,14 @@ var (
 	tagRe    = regexp.MustCompile(`(?s)<[^>]*>`)
 	hrefRe   = regexp.MustCompile(`(?is)<a\s[^>]*?href\s*=\s*(?:"([^"]*)"|'([^']*)')`)
 	assetRe  = regexp.MustCompile(`(?i)\.(jpe?g|png|gif|webp|svg|pdf|css|js|xml|zip|mp4)$`)
-	boringRe = regexp.MustCompile(`(?i)/(cart|checkout|account|login|search|blogs?|news|pages|policies|contact|about|help|faq|reviews?|wishlist)|gift-?card|presentkort|gutschein|gavekort|cadeau(bon|kaart)` +
+	boringRe = regexp.MustCompile(`(?i)/(cart|checkout|account|login|search|blogs?|news|pages|policies|contact|about|help|faq|reviews?|wishlist)|gift-?card|presentkort|gutschein|gavekort|cadeau(bon|kaart)|carte-?cadeau|cheque-?cadeau` +
 		`|/(basket|bag|stores?|store-?finder|careers|delivery|returns|kundvagn|varukorg|kassa|logga-in|mitt-konto|mina-sidor|kundtjanst|kundservice|om-oss|kontakta?(-oss)?|(kop)?villkor|integritetspolicy|artiklar` +
 		`|warenkorb|kasse|anmelden|mein-konto|kundenkonto|konto|kundenservice|impressum|datenschutz|agb|versand|widerruf|magazin|ratgeber|merkzettel|wunschliste|ueber-uns` +
 		`|handlekurv|logg-inn|min-side|kundeservice|kontakt-oss|(salgs|handels)?betingelser|personvern|kurv|indkobskurv|log-ind|om-os|privatlivspolitik` +
-		`|winkelwagen|winkelmand(je)?|inloggen|klantenservice|over-ons|algemene-voorwaarden|verzending|retourneren|vacatures|winkels)(/|\.|$)`)
+		`|winkelwagen|winkelmand(je)?|inloggen|klantenservice|over-ons|algemene-voorwaarden|verzending|retourneren|vacatures|winkels` +
+		`|panier|commande|connexion|mon-compte|compte|service-client|a-propos|mentions-legales|cgv|livraison|retours|favoris|magasins|actualites)(/|\.|$)`)
 	shopify = regexp.MustCompile(`^.*(/products/[^/]+)$`)
-	qtyRe   = regexp.MustCompile(`(?i)\b(\d{1,5})(?:\s*[- ]?\s*(packs?|pks?|pcs?|pieces?|count|ct|per pack|er[- ]?(?:pack|set)|yards?|yds?|yd|met(?:er|re)s?)|\s*[- ]?\s*(capsules?|kapseln|kapslar|kapsler|pods|stuks|stykker?)|\s+(st|stk|stuck|styck|stycken)|\s*-?(pack|p))\b\.?`)
+	qtyRe   = regexp.MustCompile(`(?i)\b(\d{1,5})(?:\s*[- ]?\s*(packs?|pks?|pcs?|pieces?|count|ct|per pack|er[- ]?(?:pack|set)|yards?|yds?|yd|met(?:er|re)s?)|\s*[- ]?\s*(capsules?|dosettes?|kapseln|kapslar|kapsler|pods|stuks|stykker?)|\s+(st|stk|stuck|styck|stycken)|\s*-?(pack|p))\b\.?`)
 	longRe  = regexp.MustCompile(`\b(\d{3,4}) ?(m)\b`) // "28M" is a rod's power, "300m" is line
 	massRe  = regexp.MustCompile(`(?i)(?:\b(\d{1,3})\s*(?:x|×|\*)\s*|\b)(\d+(?:[.,]\d+)?)\s*-?(kg|g|gr|gram|lbs?|pounds?|oz|ml|cl|l|litres?|liters?|liter)\b\.?(?:\s*(?:x|×|\*)\s*(\d{1,3})\b)?`)
 	packRe  = regexp.MustCompile(`(?i)\b\d+\s*-?(er)?[- ]?(pack|pk)s?\b`)
@@ -169,14 +170,14 @@ func extract(body, path string, rule *Rule) (pg *Page) {
 }
 
 var (
-	newRe  = regexp.MustCompile(`(?i)\b(brand new|new|sealed|neu|neuware|ny|nytt|nya|nieuw|nieuwe)\b`)
+	newRe  = regexp.MustCompile(`(?i)\b(brand new|new|sealed|neu|neuware|ny|nytt|nya|nieuw|nieuwe|neuf|neuve)\b`)
 	condRe = []struct {
 		name string
 		re   *regexp.Regexp
 	}{
-		{"refurbished", regexp.MustCompile(`(?i)\b(refurb\w*|generaluberholt\w*|wiederaufbereitet\w*|rekonditionera[dt]\w*|renoverad\w*|renewed|recertified|reconditioned|RefurbishedCondition)\b`)},
-		{"open box", regexp.MustCompile(`(?i)\b(open[- ]box|ex[- ]display|b-ware|fyndvara|demoex(emplar)?|vorfuhr\w*)\b`)},
-		{"used", regexp.MustCompile(`(?i)\b(used|begagna[dt]\w*|gebraucht\w*|brukt|brugt|gebruikt|tweedehands|pre[- ]?(owned|played|loved)|second[- ]?hand|loose (cart\w*|disc|disk)|complete in box|cib|(cart|cartridge|disc|disk|game) only|no (box|manual|case)|UsedCondition|DamagedCondition)\b`)},
+		{"refurbished", regexp.MustCompile(`(?i)\b(refurb\w*|generaluberholt\w*|wiederaufbereitet\w*|rekonditionera[dt]\w*|renoverad\w*|reconditionne\w*|renewed|recertified|reconditioned|RefurbishedCondition)\b`)},
+		{"open box", regexp.MustCompile(`(?i)\b(open[- ]box|ex[- ]display|b-ware|fyndvara|demoex(emplar)?|vorfuhr\w*|deballe\w*)\b`)},
+		{"used", regexp.MustCompile(`(?i)\b(used|begagna[dt]\w*|gebraucht\w*|brukt|brugt|gebruikt|tweedehands|occasion|seconde[- ]main|pre[- ]?(owned|played|loved)|second[- ]?hand|loose (cart\w*|disc|disk)|complete in box|cib|(cart|cartridge|disc|disk|game) only|no (box|manual|case)|UsedCondition|DamagedCondition)\b`)},
 	}
 )
 
@@ -351,7 +352,7 @@ func fromMicrodata(body string) *Page {
 var productRe = regexp.MustCompile(`(?i)itemtype\s*=\s*["']https?://schema\.org/Product["']`)
 
 // shelfRe matches addresses that are shelves, not products, in most shop systems.
-var shelfRe = regexp.MustCompile(`(?i)/((product-)?categor(y|ie|ies)|(produkt-?)?kategori(e|en|er)?|collections?|marken|varumarken|varumarke|merken|merker|maerker|brands?)/`)
+var shelfRe = regexp.MustCompile(`(?i)/((product-)?categor(y|ie|ies)|(produkt-?)?kategori(e|en|er)?|collections?|marken|marques?|varumarken|varumarke|merken|merker|maerker|brands?)/`)
 
 // isListing spots category pages: several products, whose names have little to
 // do with the heading.
