@@ -255,6 +255,9 @@ func publish(cfg *Config, st *Store, official *Official, dir, today string) (Out
 			}
 		}
 	}
+	for _, w := range append(replay(cfg, st.Products, obs, out.Series, today), lockstep(st.Products, obs)...) {
+		cfg.warn("%s", w)
+	}
 	b, err := json.Marshal(out)
 	if err != nil {
 		return Output{}, err
