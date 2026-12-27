@@ -11,6 +11,10 @@ func TestFrance(t *testing.T) {
 		{"pets-eu", "Royal Canin Croquettes Chien Adulte 12 kg", "Dog food"},
 		{"pets-eu", "Purina Litière pour Chat 10 l", "Cat litter"},
 		{"pets-eu", "Julius-K9 Harnais Chien", "Gear"},
+		{"pets-eu", "K&H Lit surélevé pour chien", "Gear"},
+		{"pets-eu", "Coussin de gel refroidisseur pour chien", "Gear"},
+		{"pets-eu", "Tapis de fouille pour chien", "Gear"},
+		{"pets-eu", "Orijen Regional Red pour chiens viandes et poissons", "Dog food"},
 		{"appliances-eu", "Dyson Aspirateur balai V15", "Vacuum cleaners"},
 		{"appliances-eu", "De'Longhi Cafetière Expresso", "Coffee and tea"},
 		{"appliances-eu", "Seb Friteuse sans huile", "Food preparation"},
@@ -47,6 +51,10 @@ func TestFrance(t *testing.T) {
 		{"coffee-eu", "Thé vert bio 100g"},
 		{"audio-eu", "Support mural enceinte Sonos"},
 		{"appliances-eu", "Bosch Opvaskemaskine"},
+		{"appliances-eu", "Weber Propane Gas Grill BBQ"},
+		{"appliances-eu", "Staub Cast Iron Dutch Oven"},
+		{"games-eu", "NVIDIA GeForce RTX 5070 Grafikkarte"},
+		{"games-eu", "Warhammer 40K Starter Deck Box"},
 	} {
 		cfg, err := loadMarket(c[0])
 		if err != nil {

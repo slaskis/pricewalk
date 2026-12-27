@@ -7,7 +7,7 @@
     "eu": {}
   },
   "per_shop_category": 25,
-  "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|guthaben\\w*|nedladdning|sammelfigur\\w*|e-?shop|download|telechargement|digital (code|edition|copy)|dlc|season pass|nintendo 64|n64|s?nes|super nintendo|famicom|game ?cube|wii( u)?|(3|2)?ds(i| lite)?|game ?boy|gba|ps ?[123]|playstation ?[123]|psp|ps ?vita|xbox 360|original xbox|sega|genesis|dreamcast|atari|funko|plush|amiibo|figures?|figurines?|t-?shirts?|hoodies?|mugs?|posters?|trading cards?|booster|board games?|jeux? de societe|strategy guide|gavekort|cadeau(bon|kaart)|carte-?cadeau)\\b",
+  "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|guthaben\\w*|nedladdning|sammelfigur\\w*|e-?shop|download|telechargement|digital (code|edition|copy)|dlc|season pass|nintendo 64|n64|s?nes|super nintendo|famicom|game ?cube|wii( u)?|(3|2)?ds(i| lite)?|game ?boy|gba|ps ?[123]|playstation ?[123]|psp|ps ?vita|xbox 360|original xbox|sega|genesis|dreamcast|atari|funko|plush|amiibo|figures?|figurines?|t-?shirts?|hoodies?|mugs?|posters?|trading cards?|booster|deck ?box(es)?|card sleeves?|warhammer|board games?|jeux? de societe|strategy guide|geforce|rtx|radeon|ryzen|grafikkarte\\w*|graphics? cards?|motherboards?|mainboards?|displayport|notebooks?|iphones?|gavekort|cadeau(bon|kaart)|carte-?cadeau)\\b",
   "ignore": ["nintendo", "switch", "nsw", "ns2", "playstation", "ps4", "ps5", "sony", "xbox", "xsx", "one", "series", "microsoft", "edition", "standard", "game", "games", "video", "key", "card", "collections", "product", "brand", "new", "used", "pegi", "usk", "spiel", "spiele", "spel", "konsole", "konsol", "spill", "spil", "konsoll", "jeu", "jeux", "console"],
   "traits": {
     "ps4": "\\b(ps ?4|playstation ?4)\\b",
