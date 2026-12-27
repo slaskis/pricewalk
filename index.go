@@ -232,6 +232,10 @@ func buildIndex(cfg *Config, products []*Product, obs []Obs, today string) ([]Se
 					}
 				}
 				size := len(alive)
+				shops := map[string]bool{}
+				for p := range alive {
+					shops[p.Host] = true
+				}
 				if started && n > 0 {
 					k.level += m
 					sum += share[c.Name] * m
@@ -242,7 +246,7 @@ func buildIndex(cfg *Config, products []*Product, obs []Obs, today string) ([]Se
 						sums[i] += share[c.Name] * w[i]
 					}
 				}
-				if started || size >= cfg.MinProducts {
+				if started || size >= cfg.MinProducts && len(shops) >= cfg.MinShops {
 					k.out.Points = append(k.out.Points, point(date, k.level, k.draws, size))
 					total += size
 					snap := snapshot{date, map[spell]float64{}}

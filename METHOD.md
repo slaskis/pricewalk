@@ -21,7 +21,7 @@ The Open Price Index is an experimental price index for everyday goods, built fr
 - It is a chained Jevons index. Each product is compared with its own previous price, and the geometric mean of those ratios moves the category.
 - A product's variants are averaged first, so 60 colours of one lure count once.
 - Categories are combined with fixed weights.
-- Every series is 100 on its first date, when the category reached 30 products.
+- Every series is 100 on its first date, when the category reached 30 products from at least three shops.
 - A product that isn't seen keeps its last price for 45 days, or 400 days if that price is from Common Crawl.
 - A sold-out product waits outside the index, so clearance prices don't move it. When it is back within that time, it is compared with its last price in stock.
 - A price that more than triples, or falls below a third, counts only once it has been seen twice.
@@ -46,7 +46,7 @@ Each category has a COICOP 2018 code (a series that spans several has their comm
 
 - **The sample is small and not random.** It covers shops that allow crawlers and publish readable prices. Large chains are under-represented.
 - **The weights are guesses.** They are not based on household spending.
-- **Series start late on purpose.** A category gets an index once 30 of its products have prices. Before that, a few clearance sales could double it.
+- **Series start late on purpose.** A category gets an index once 30 of its products, from at least three shops, have prices. Before that, a few clearance sales could double it, or the line would be one shop's price list. The band can't warn of that, since it only sees how shops differ.
 - **History is biased.** Common Crawl prices only cover products still on sale when this project started, and there are very few from 2026. Changes appear on the date they were next seen, which can be months late.
 - **New models are not linked to old ones.** If a dearer model replaces an old one, that rise is missed. Goods that launch high and get discounted, such as games, will tend to show falling prices.
 - **Listed is not paid.** Coupons, member prices and shipping are not seen.

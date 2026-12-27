@@ -32,7 +32,7 @@ A chained Jevons index with fixed category weights. Each product is only compare
 - A product not seen today keeps its last price, for 45 days (400 for the sparse Common Crawl data).
 - Pack sizes in names ("10 pk", "150 yds") turn prices into unit prices, so a shrinking pack counts as a rise.
 - A price that more than triples or falls below a third must be seen twice before it counts.
-- A category starts at 100 once it has 30 products.
+- A category starts at 100 once it has 30 products from at least three shops.
 
 What it can't tell you:
 

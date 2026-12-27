@@ -285,7 +285,7 @@ func TestEndToEnd(t *testing.T) {
 	web, dir := newFakeWeb(t), t.TempDir()
 	day := func(today string) *Store {
 		t.Helper()
-		cfg.MinProducts = 5 // the fake shops are small
+		cfg.MinProducts, cfg.MinShops = 5, 1 // the fake shops are small and few
 		st, err := openStore(dir, cfg, today)
 		if err != nil {
 			t.Fatal(err)
@@ -1151,5 +1151,27 @@ func TestThin(t *testing.T) {
 	}
 	if got := a.thin("US"); !strings.HasSuffix(got, "first: Reels, Line.") {
 		t.Errorf("US: %q", got)
+	}
+	a.cfg.MinShops = 2
+	a.st.Products = append(a.st.Products, &Product{Host: "a", Country: "US", Category: "Reels"}, &Product{Host: "b", Country: "US", Category: "Reels"})
+	if got := a.thin("US"); !strings.HasSuffix(got, "first: Rods, Line.") {
+		t.Errorf("enough rods, but from one shop: %q", got)
+	}
+}
+
+func TestMinShops(t *testing.T) {
+	cfg, ps := indexFixture()
+	cfg.MinShops = 2
+	o := func(d, id string, v float64) Obs {
+		return Obs{Date: "2026-01-" + d, ID: id + "#", Price: v, Currency: "USD"}
+	}
+	obs := []Obs{o("01", "s/a", 10), o("01", "s/b", 10), o("02", "s/a", 20)}
+	if s, _ := buildIndex(cfg, ps, obs, "2026-01-02"); len(s[0].Points) != 0 {
+		t.Errorf("one shop got an index: %+v", s[0].Points)
+	}
+	ps = append(ps, &Product{Host: "z", Path: "/c", Category: "Rods", Country: "US", Variants: []Variant{{}}})
+	s, _ := buildIndex(cfg, ps, append(obs, o("03", "z/c", 10), o("04", "z/c", 20)), "2026-01-04")
+	if len(s[0].Points) != 2 || s[0].Points[0].Date != "2026-01-03" || s[0].Points[0].Value != 100 {
+		t.Errorf("should start when the second shop joins: %+v", s[0].Points)
 	}
 }

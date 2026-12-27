@@ -259,18 +259,22 @@ func like(hosts []string) string {
 	return ", as these did: " + strings.Join(hosts, ", ")
 }
 
-// thin asks for the categories that have too few products in a country to get an
+// thin asks for the categories that have too few products or shops in a country to get an
 // index there. When that goes for all of them, the topic says enough.
 func (a *App) thin(country string) string {
-	n := map[string]int{}
+	n, shops := map[string]int{}, map[string]map[string]bool{}
 	for _, p := range a.st.Products {
 		if p.Country == country && p.Retired == "" {
 			n[p.Category]++
+			if shops[p.Category] == nil {
+				shops[p.Category] = map[string]bool{}
+			}
+			shops[p.Category][p.Host] = true
 		}
 	}
 	var few []string
 	for _, c := range a.cfg.Categories {
-		if n[c.Name] < a.cfg.MinProducts {
+		if n[c.Name] < a.cfg.MinProducts || len(shops[c.Name]) < a.cfg.MinShops {
 			few = append(few, c.Name)
 		}
 	}
