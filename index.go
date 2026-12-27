@@ -55,6 +55,7 @@ type tracker struct {
 	last    Obs
 	pending *Obs
 	ok      bool
+	out     bool // sold out, so waiting outside the panel
 }
 
 func unitPrice(o Obs) float64 {
@@ -73,7 +74,7 @@ func (t *tracker) alive(date string) bool {
 	if t.last.Src == "cc" {
 		carry = histCarry
 	}
-	return t.ok && daysSince(t.last.Date, date) <= carry
+	return t.ok && !t.out && daysSince(t.last.Date, date) <= carry
 }
 
 // step returns the log ratio, and false when there is nothing comparable.
@@ -95,7 +96,7 @@ func (t *tracker) step(o Obs) (float64, bool) {
 
 // buildIndex computes a chained Jevons index. Every step compares each product
 // with itself, products not seen that day carry their last price, and the
-// geometric mean of the ratios moves the index.
+// geometric mean of the ratios moves the index. Sold-out products wait outside.
 // Variants of one product share a single vote, so 64 line weights on one page
 // don't outweigh a reel.
 func buildIndex(cfg *Config, products []*Product, obs []Obs, today string) ([]Series, []Mover) {
@@ -148,6 +149,12 @@ func buildIndex(cfg *Config, products []*Product, obs []Obs, today string) ([]Se
 				if t == nil {
 					t = &tracker{}
 					track[o.ID] = t
+				}
+				// A clearance price on the last few, or a stale one on an empty
+				// shelf, isn't what the product costs. Once it is back, it is
+				// compared with its last price in stock.
+				if t.out = o.Out; o.Out {
+					continue
 				}
 				if r, ok := t.step(o); ok {
 					moved[o.ID] = r

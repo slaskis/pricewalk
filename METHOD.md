@@ -23,6 +23,7 @@ The Open Price Index is an experimental price index for everyday goods, built fr
 - Categories are combined with fixed weights.
 - Every series is 100 on its first date, when the category reached 30 products.
 - A product that isn't seen keeps its last price for 45 days, or 400 days if that price is from Common Crawl.
+- A sold-out product waits outside the index, so clearance prices don't move it. When it is back within that time, it is compared with its last price in stock.
 - A price that more than triples, or falls below a third, counts only once it has been seen twice.
 - Pack sizes are used where the name states them, so a smaller pack at the same price is a rise. For pet supplies that includes weight and volume.
 - Used, refurbished and open-box offers are in the data but not in the index.
