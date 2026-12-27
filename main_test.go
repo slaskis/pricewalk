@@ -1203,6 +1203,8 @@ func TestCoffeeExcludes(t *testing.T) {
 		"Filter Coffee Ethiopia 500g",
 		"Lavazza Espresso Beans 1kg",
 		"Nespresso Compatible Capsules 50pk",
+		"Välsmakande bryggkaffe mellanrost 450g",
+		"Kvarnmalet kaffe 500g",
 	} {
 		if cfg.exclude.MatchString(fold(s)) {
 			t.Errorf("should not exclude: %q", s)
