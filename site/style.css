@@ -22,7 +22,7 @@ input[type=search]{font:inherit;color:inherit;background:var(--bg);border:1px so
 .pick label{display:flex;align-items:center;gap:8px;min-height:44px}
 details{border-bottom:1px solid var(--rule)} summary{padding:12px 0;cursor:pointer;display:flex;gap:16px;justify-content:space-between;list-style:none} summary::-webkit-details-marker{display:none}
 summary span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums} summary small{display:block;font-size:.88rem}
-details .scroll{padding-bottom:18px} .low{font-weight:650} .out{color:var(--soft)} td small{display:block;color:var(--soft);font-weight:400}
+details .scroll{padding-bottom:18px} .low{font-weight:650} .out{color:var(--soft)} td small,th small{display:block;color:var(--soft);font-weight:400}
 button{font:inherit;color:inherit;background:none;border:1px solid var(--rule);border-radius:6px;padding:10px 16px;margin-top:20px;cursor:pointer}
 :focus-visible{outline:2px solid var(--line);outline-offset:2px}
 [hidden]{display:none!important}
