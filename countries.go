@@ -9,9 +9,11 @@ import "strings"
 //
 // VAT sources: Your Europe (EU rates), gesetze-im-internet.de UStG Anlage 2
 // (coffee 12, prepared feed 37), RIS UStG 1994 § 10 / Anlage 1 & 2 (Austria:
-// coffee not reduced so 20%, pet food 13%), Revenue.ie VATCA 2010 (Ireland:
-// non-drinkable retail coffee 0%, pet food standard 23%), Belastingdienst,
-// Skatteetaten, Skatteverket, and HMRC VFOOD7720 and notice 701/15.
+// coffee not reduced so 20%, pet food 13%), CGI art. 278-0 bis / BOFiP
+// BOI-TVA-LIQ-30-10-10 & -20 (France: retail coffee 5.5%, pet food 20%),
+// Revenue.ie VATCA 2010 (Ireland: non-drinkable retail coffee 0%, pet food
+// standard 23%), Belastingdienst, Skatteetaten, Skatteverket, and HMRC
+// VFOOD7720 and notice 701/15.
 type Country struct {
 	Name     string               // as used in discovery prompts, e.g. "the United States"
 	Currency string               // ISO 4217
@@ -50,6 +52,11 @@ var countries = map[string]Country{
 		Name: "Denmark", Currency: "DKK", Dotted: true, HICP: true,
 		Language: "da-DK,da;q=0.9,en;q=0.5", Locales: " dk da ",
 		VAT: map[string][]vatStep{"": {{"", 25}}},
+	},
+	"FR": {
+		Name: "France", Currency: "EUR", HICP: true,
+		Language: "fr-FR,fr;q=0.9,en;q=0.5", Locales: " fr ",
+		VAT: map[string][]vatStep{"": {{"", 20}}, "food": {{"", 5.5}}}, // retail coffee 5.5%; companion-animal pet food 20%
 	},
 	"IE": {
 		Name: "Ireland", Currency: "EUR", HICP: true,

@@ -7,13 +7,13 @@
     "eu": {}
   },
   "per_shop_category": 12,
-  "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|gavekort|cadeau(bon|kaart)|replacement|spare parts?|ear ?pads?|ear ?tips?|ohrpolster|oronkuddar|oreputer|orepuder|oorkussens?|cables?|\\w*kabel|kablar|stands?|stander|wall ?mounts?|wandhalter\\w*|vaggfaste|cases?|covers?|vinyl records?|lp|t-?shirts?|styl(us|i)|cartridges?|tonabnehmer|gaming chairs?)\\b",
+  "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|gavekort|cadeau(bon|kaart)|carte-?cadeau|replacement|spare parts?|ear ?pads?|ear ?tips?|coussinets?|embouts?|ohrpolster|oronkuddar|oreputer|orepuder|oorkussens?|cables?|\\w*kabel|kablar|stands?|stander|pieds?|supports? (mural|muraux|d.?enceinte|enceinte|casque|tv)\\w*|wall ?mounts?|wandhalter\\w*|vaggfaste|cases?|covers?|housses?|vinyl records?|disques? vinyles?|lp|t-?shirts?|styl(us|i)|cartridges?|cellules?|tonabnehmer|gaming chairs?)\\b",
   "categories": [
-    {"name": "Turntables", "weight": 1, "match": "\\b(turntables?|record players?|plattenspieler|skivspelare|platespillere?|pladespillere?|platenspelers?)\\b"},
-    {"name": "Soundbars", "weight": 1, "match": "\\b(sound ?bars?|soundbar\\w*|lydplanke\\w*)\\b"},
-    {"name": "Earbuds", "weight": 1.5, "match": "\\b(ear ?buds?|airpods?( pro)?|in[- ]ear|iem|galaxy buds\\w*|true wireless|tws|earphones?|ohrhorer|oronsnackor|in-ear-\\w+|orepropper|oretelefoner|oordopjes|oortjes)\\b"},
-    {"name": "Headphones", "weight": 2, "match": "\\b(head ?phones?|headsets?|over[- ]ear|on[- ]ear|kopfhorer\\w*|horlurar|hodetelefon(er)?|horetelefon(er)?|hovedtelefon(er)?|koptelefoons?|hoofdtelefoons?|\\w*kopfhorer)\\b"},
-    {"name": "Wireless speakers", "weight": 1.5, "match": "\\b((bluetooth|portable|wireless|smart|party|wifi)[- ]?(speakers?|lautsprecher|hogtalare|hoyttaler\\w*|hojttaler\\w*|speaker)|sonos \\w+|boombox|homepod\\w*)\\b"},
-    {"name": "Hi-fi speakers", "weight": 1, "match": "\\b(speakers?|loudspeakers?|subwoofers?|\\w*lautsprecher|\\w*hogtalare|\\w*hoyttalere?|\\w*hojttalere?|\\w*luidsprekers?|standlautsprecher|regallautsprecher)\\b"}
+    {"name": "Turntables", "weight": 1, "match": "\\b(turntables?|record players?|platines?( vinyles?)?|tourne-?disques?|plattenspieler|skivspelare|platespillere?|pladespillere?|platenspelers?)\\b"},
+    {"name": "Soundbars", "weight": 1, "match": "\\b(sound ?bars?|soundbar\\w*|barres? de son|lydplanke\\w*)\\b"},
+    {"name": "Earbuds", "weight": 1.5, "match": "\\b(ear ?buds?|airpods?( pro)?|in[- ]ear|intra-?auriculaires?|iem|galaxy buds\\w*|true wireless|tws|earphones?|ecouteurs?|ohrhorer|oronsnackor|in-ear-\\w+|orepropper|oretelefoner|oordopjes|oortjes)\\b"},
+    {"name": "Headphones", "weight": 2, "match": "\\b(head ?phones?|headsets?|casques?|over[- ]ear|on[- ]ear|kopfhorer\\w*|horlurar|hodetelefon(er)?|horetelefon(er)?|hovedtelefon(er)?|koptelefoons?|hoofdtelefoons?|\\w*kopfhorer)\\b"},
+    {"name": "Wireless speakers", "weight": 1.5, "match": "\\b((bluetooth|portable|wireless|smart|party|wifi)[- ]?(speakers?|lautsprecher|hogtalare|hoyttaler\\w*|hojttaler\\w*|speaker)|enceintes? (bluetooth|portables?|sans fil|connectees?)|sonos \\w+|boombox|homepod\\w*)\\b"},
+    {"name": "Hi-fi speakers", "weight": 1, "match": "\\b(speakers?|loudspeakers?|subwoofers?|enceintes?|caissons? de basses?|\\w*lautsprecher|\\w*hogtalare|\\w*hoyttalere?|\\w*hojttalere?|\\w*luidsprekers?|standlautsprecher|regallautsprecher)\\b"}
   ]
 }

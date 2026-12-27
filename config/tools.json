@@ -7,17 +7,17 @@
     "eu": {}
   },
   "per_shop_category": 12,
-  "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|gavekort|cadeau(bon|kaart)|drill bits?|bit sets?|saw blades?|blades?|sanding (sheets?|discs?|belts?)|abrasives?|replacement|spare parts?|ersatzteil\\w*|sageblatt\\w*|sagblad\\w*|savklinge\\w*|zaagblad\\w*|bohrer(set|satz)|borrsats|borrset|borsett|schleifpapier|slippapper|sandpapir|schuurpapier|t-?shirts?|gloves?|jackets?|screwdriver set|hand ?saws?)\\b",
+  "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|gavekort|cadeau(bon|kaart)|carte-?cadeau|drill bits?|forets?|bit sets?|embouts?|saw blades?|lames? de scie|blades?|sanding (sheets?|discs?|belts?)|abrasives?|abrasifs?|papier de verre|replacement|spare parts?|pieces? detachees?|ersatzteil\\w*|sageblatt\\w*|sagblad\\w*|savklinge\\w*|zaagblad\\w*|bohrer(set|satz)|borrsats|borrset|borsett|schleifpapier|slippapper|sandpapir|schuurpapier|t-?shirts?|gloves?|gants?|jackets?|screwdriver set|hand ?saws?|scies? a main)\\b",
   "traits": {
-    "bare": "\\b(tool[- ]only|bare( tool| unit)?|body only|solo|ohne akku|utan batteri|uten batteri|uden batteri|zonder accu|body)\\b",
+    "bare": "\\b(tool[- ]only|bare( tool| unit)?|body only|solo|ohne akku|utan batteri|uten batteri|uden batteri|zonder accu|sans batterie|machine seule|outil seul|body)\\b",
     "volt": "\\b(10\\.8|12|14\\.4|18|20|24|36|40|54|60) ?v(olt|max)?\\b"
   },
   "categories": [
-    {"name": "Batteries and chargers", "weight": 1, "match": "\\b(batter(y|ies)( packs?)?|chargers?|starter kits?|akkus?|ersatzakku|ladegerate?|batteri(er)?|batteripakker?|batteripack|laddare|ladere?|accu'?s?|accupacks?|opladers?|starterset)$"},
-    {"name": "Combo kits", "weight": 1, "match": "\\b(combo kits?|(\\d+)[- ]?(tool|piece|pc) (combo|kit)|twin ?packs?|combi kits?|\\w*maschinenset|verktygspaket|maskinpakke|maskinsett?|combosets?|powerpack)\\b"},
-    {"name": "Drills and drivers", "weight": 2, "match": "\\b(drills?|drill drivers?|impact (drivers?|wrench(es)?)|hammer drills?|rotary hammers?|screwdrivers?|combi drills?|\\w*bohrmaschinen?|\\w*schrauber|\\w*bohrhammer|\\w*skruvdragare|\\w*borrmaskin(er)?|\\w*borrhammare|\\w*mutterdragare|\\w*skrutrekker|\\w*drill|\\w*bormaskiner?|\\w*boremaskine?r?|\\w*skruemaskiner?|\\w*borhammer|\\w*boormachines?|\\w*schroefmachines?|\\w*boorhamers?|slagmoersleutels?)\\b"},
-    {"name": "Saws", "weight": 1.5, "match": "\\b(\\w* ?saws?|\\w*sagen?|\\w*sag(ar)?|\\w*save?|\\w*sager|\\w*zagen?|\\w*zaag|jigsaws?)\\b"},
-    {"name": "Sanders and grinders", "weight": 1.5, "match": "\\b(sanders?|(angle|bench|die)? ?grinders?|polishers?|\\w*schleifer|\\w*slipmaskin(er)?|\\w*slip|\\w*sliper?|\\w*slibere?|\\w*vinkelsliber|\\w*schuurmachines?|\\w*slijpers?|\\w*slijptol(len)?|\\w*excenterslip)\\b"},
-    {"name": "Other tools", "weight": 1, "match": "\\b(nailers?|staplers?|multi-?tools?|oscillating|planers?|routers?|heat guns?|glue guns?|rotary tools?|\\w*nagler|\\w*tacker|\\w*frasen?|\\w*hobel|heissluft\\w*|spikpistol\\w*|\\w*frasar?|\\w*hovel|varmluftspistol\\w*|varmepistol|sompistol\\w*|overfres(er)?|multicutter|\\w*freesmachine|\\w*frezen?|tackers?|heteluchtpistool|schaafmachine)\\b"}
+    {"name": "Batteries and chargers", "weight": 1, "match": "\\b(batter(y|ies)( packs?)?|batteries?|chargers?|chargeurs?|starter kits?|akkus?|ersatzakku|ladegerate?|batteri(er)?|batteripakker?|batteripack|laddare|ladere?|accu'?s?|accupacks?|opladers?|starterset)$"},
+    {"name": "Combo kits", "weight": 1, "match": "\\b(combo kits?|(\\d+)[- ]?(tool|piece|pc) (combo|kit)|twin ?packs?|combi kits?|packs? outils?|\\w*maschinenset|verktygspaket|maskinpakke|maskinsett?|combosets?|powerpack)\\b"},
+    {"name": "Drills and drivers", "weight": 2, "match": "\\b(drills?|drill drivers?|impact (drivers?|wrench(es)?)|hammer drills?|rotary hammers?|screwdrivers?|combi drills?|perceuses?|visseuses?|perforateurs?|boulonneuses?|cles? a chocs?|\\w*bohrmaschinen?|\\w*schrauber|\\w*bohrhammer|\\w*skruvdragare|\\w*borrmaskin(er)?|\\w*borrhammare|\\w*mutterdragare|\\w*skrutrekker|\\w*drill|\\w*bormaskiner?|\\w*boremaskine?r?|\\w*skruemaskiner?|\\w*borhammer|\\w*boormachines?|\\w*schroefmachines?|\\w*boorhamers?|slagmoersleutels?)\\b"},
+    {"name": "Saws", "weight": 1.5, "match": "\\b(\\w* ?saws?|scies?|\\w*sagen?|\\w*sag(ar)?|\\w*save?|\\w*sager|\\w*zagen?|\\w*zaag|jigsaws?)\\b"},
+    {"name": "Sanders and grinders", "weight": 1.5, "match": "\\b(sanders?|(angle|bench|die)? ?grinders?|polishers?|ponceuses?|meuleuses?|polisseuses?|\\w*schleifer|\\w*slipmaskin(er)?|\\w*slip|\\w*sliper?|\\w*slibere?|\\w*vinkelsliber|\\w*schuurmachines?|\\w*slijpers?|\\w*slijptol(len)?|\\w*excenterslip)\\b"},
+    {"name": "Other tools", "weight": 1, "match": "\\b(nailers?|cloueuses?|staplers?|agrafeuses?|multi-?tools?|multifonctions?|oscillating|planers?|rabots?|routers?|defonceuses?|heat guns?|decapeurs?|glue guns?|rotary tools?|\\w*nagler|\\w*tacker|\\w*frasen?|\\w*hobel|heissluft\\w*|spikpistol\\w*|\\w*frasar?|\\w*hovel|varmluftspistol\\w*|varmepistol|sompistol\\w*|overfres(er)?|multicutter|\\w*freesmachine|\\w*frezen?|tackers?|heteluchtpistool|schaafmachine)\\b"}
   ]
 }

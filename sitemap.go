@@ -40,9 +40,9 @@ type siteLink struct {
 var (
 	locRe     = regexp.MustCompile(`(?is)<loc>\s*(?:<!\[CDATA\[)?\s*(.*?)\s*(?:\]\]>)?\s*</loc>`)
 	indexRe   = regexp.MustCompile(`(?i)<sitemapindex[\s>]`)
-	goodsRe   = regexp.MustCompile(`(?i)produ[ck]t|artikel|\bitems?\b|varor|\bpdp`)
-	aboutThem = regexp.MustCompile(`(?i)(produ[ck]ts?|items?|artikel)[-_]?(cat|tag|review|image|video|brand|type|collection)|categor|kategor`)
-	notGoods  = regexp.MustCompile(`(?i)image|video|blog|news|article\b|post|page|cms|content|brand|marke|author|store|review|tag|categor|kategor|collection|manufacturer|guide|magazin`)
+	goodsRe   = regexp.MustCompile(`(?i)produ[ck]t|produit|artikel|\bitems?\b|varor|\bpdp`)
+	aboutThem = regexp.MustCompile(`(?i)(produ[ck]ts?|produits?|items?|artikel)[-_]?(cat|tag|review|avis|image|video|brand|marque|type|collection)|categor|kategor`)
+	notGoods  = regexp.MustCompile(`(?i)image|video|blog|news|actualite|article\b|post|page|cms|content|brand|marke|marque|author|store|magasin|review|avis|tag|categor|kategor|collection|manufacturer|guide|magazin`)
 )
 
 // sitemap reads a shop's sitemap once per run and country, for every market,

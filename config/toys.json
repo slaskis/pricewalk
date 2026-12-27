@@ -7,17 +7,17 @@
     "eu": {}
   },
   "per_shop_category": 12,
-  "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|gavekort|cadeau(bon|kaart)|t-?shirts?|pyjamas?|hoodies?|backpacks?|lunch ?box(es)?|books?|buch|bok|boek|video games?|ps[45]|xbox|nintendo|booster|trading cards?|sleeves|pushchairs?|strollers?|car seats?|kinderwagen|barnvagn\\w*)\\b",
+  "exclude": "\\b(gift ?cards?|presentkort|gutschein\\w*|gavekort|cadeau(bon|kaart)|carte-?cadeau|t-?shirts?|pyjamas?|hoodies?|backpacks?|lunch ?box(es)?|books?|buch|bok|boek|livres?|video games?|jeux? video|ps[45]|xbox|nintendo|booster|trading cards?|sleeves|pushchairs?|strollers?|poussettes?|car seats?|sieges? auto|kinderwagen|barnvagn\\w*)\\b",
   "traits": {
-    "language": "\\b(english|deutsch|german|svenska?|swedish|norsk|dansk|nederlands\\w*|french|nordic|nordisk)\\b",
-    "expansion": "\\b(expansions?|erweiterung|expansion|utvidelse|udvidelse|uitbreiding)\\b"
+    "language": "\\b(english|deutsch|german|svenska?|swedish|norsk|dansk|nederlands\\w*|french|francais|nordic|nordisk)\\b",
+    "expansion": "\\b(expansions?|extensions?|erweiterung|expansion|utvidelse|udvidelse|uitbreiding)\\b"
   },
   "categories": [
-    {"name": "Building sets", "weight": 2, "match": "\\b(lego|duplo|playmobil|building (sets?|blocks?|bricks?)|construction (sets?|toys?)|magna-?tiles|magnetic tiles|k'?nex|bausteine|baukasten|klemmbausteine|byggklossar|byggsats|byggeklosser|byggesett|byggeklodser|byggesaet|bouwstenen|bouwset|bouwblokken|kapla|plus-?plus|geomag)\\b"},
+    {"name": "Building sets", "weight": 2, "match": "\\b(lego|duplo|playmobil|building (sets?|blocks?|bricks?)|construction (sets?|toys?)|jeux? de construction|briques?|magna-?tiles|magnetic tiles|k'?nex|bausteine|baukasten|klemmbausteine|byggklossar|byggsats|byggeklosser|byggesett|byggeklodser|byggesaet|bouwstenen|bouwset|bouwblokken|kapla|plus-?plus|geomag)\\b"},
     {"name": "Puzzles", "weight": 1, "match": "\\b(\\w*puzzles?|jigsaws?|pussel|puslespill?|puslespil|legpuzzels?|\\w*puzzels?)\\b"},
-    {"name": "Board games", "weight": 1.5, "match": "\\b(board games?|card games?|party games?|strategy games?|dice games?|brettspiele?|gesellschaftsspiele?|kartenspiele?|wurfelspiel|sallskapsspel|bradspel|kortspel|brettspill?|kortspill?|selskapsspill|braetspil|kortspil|selskabsspil|bordspel(len)?|gezelschapsspel\\w*|kaartspel\\w*|erweiterung|expansion|catan|monopoly|carcassonne)\\b"},
-    {"name": "Dolls and soft toys", "weight": 1, "match": "\\b(dolls?|plush(ies)?|soft toys?|teddy( bears?)?|stuffed( animals?)?|jellycat|barbie|puppen?|\\w*puppe|pluschtier\\w*|kuscheltier\\w*|stofftier\\w*|dock(a|or)|gosedjur|mjukdjur|mjukisdjur|dukker?|bamse(r)?|kosedyr|kosebamse|poppen|pop|knuffels?|knuffeldier\\w*)\\b"},
-    {"name": "Vehicles and trains", "weight": 1, "match": "\\b(toy (cars?|trucks?|trains?|vehicles?)|train sets?|hot wheels|matchbox|remote control|rc|diecast|die-cast|brio|carrera|siku|bruder|spielzeugauto\\w*|modellauto\\w*|holzeisenbahn|ferngesteuert\\w*|leksaksbil\\w*|taghana|tagbana|radiostyrd\\w*|lekebil\\w*|togbane\\w*|fjernstyrt|legetojsbil\\w*|fjernstyret|speelgoedauto\\w*|treinbaan|bestuurbare)\\b"},
-    {"name": "Other toys", "weight": 1.5, "match": "\\b(toys?|play ?sets?|figures?|craft|playdough|play-?doh|outdoor|trampolines?|scooters?|swings?|spielzeug\\w*|\\w*spielzeug|leksak(er)?|leker?|leketoy|legetoj|speelgoed\\w*|sandkasten|figur(en|er)?|dress[- ]?up|costumes?)\\b"}
+    {"name": "Board games", "weight": 1.5, "match": "\\b(board games?|card games?|party games?|strategy games?|dice games?|jeux? de societe|jeux? de cartes?|jeux? de plateau|extensions?|brettspiele?|gesellschaftsspiele?|kartenspiele?|wurfelspiel|sallskapsspel|bradspel|kortspel|brettspill?|kortspill?|selskapsspill|braetspil|kortspil|selskabsspil|bordspel(len)?|gezelschapsspel\\w*|kaartspel\\w*|erweiterung|expansion|catan|monopoly|carcassonne)\\b"},
+    {"name": "Dolls and soft toys", "weight": 1, "match": "\\b(dolls?|poupees?|plush(ies)?|peluches?|doudous?|soft toys?|teddy( bears?)?|stuffed( animals?)?|jellycat|barbie|puppen?|\\w*puppe|pluschtier\\w*|kuscheltier\\w*|stofftier\\w*|dock(a|or)|gosedjur|mjukdjur|mjukisdjur|dukker?|bamse(r)?|kosedyr|kosebamse|poppen|pop|knuffels?|knuffeldier\\w*)\\b"},
+    {"name": "Vehicles and trains", "weight": 1, "match": "\\b(toy (cars?|trucks?|trains?|vehicles?)|train sets?|voitures?|circuits?|telecommandes?|radiocommandes?|trains? en bois|hot wheels|matchbox|remote control|rc|diecast|die-cast|brio|carrera|siku|bruder|spielzeugauto\\w*|modellauto\\w*|holzeisenbahn|ferngesteuert\\w*|leksaksbil\\w*|taghana|tagbana|radiostyrd\\w*|lekebil\\w*|togbane\\w*|fjernstyrt|legetojsbil\\w*|fjernstyret|speelgoedauto\\w*|treinbaan|bestuurbare)\\b"},
+    {"name": "Other toys", "weight": 1.5, "match": "\\b(toys?|jouets?|play ?sets?|figures?|figurines?|craft|playdough|play-?doh|pate a modeler|outdoor|trampolines?|scooters?|trottinettes?|swings?|spielzeug\\w*|\\w*spielzeug|leksak(er)?|leker?|leketoy|legetoj|speelgoed\\w*|sandkasten|figur(en|er)?|dress[- ]?up|costumes?|deguisements?)\\b"}
   ]
 }
