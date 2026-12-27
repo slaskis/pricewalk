@@ -115,8 +115,8 @@ func updateOfficial(ctx context.Context, f *Fetcher, data, today string, cfgs []
 	if err := readJSON(path, &o); err != nil {
 		return err
 	}
-	asked := o.Date
-	o.Date, o.Source, o.Licence = today, "Eurostat, dataset prc_hicp_minr, 2025 = 100", "CC BY 4.0"
+	last := o.Date
+	o.Source, o.Licence = "Eurostat, dataset prc_hicp_minr, 2025 = 100", "CC BY 4.0"
 	if o.Values == nil {
 		o.Labels, o.Values = map[string]string{}, map[string]map[string]map[string]f64s{}
 	}
@@ -127,22 +127,26 @@ func updateOfficial(ctx context.Context, f *Fetcher, data, today string, cfgs []
 			want[hicpCode(c.coicop(k.Name))] = true
 		}
 		for p := range c.Countries {
-			places[p] = places[p] || countries[p].HICP
+			if countries[p].HICP {
+				places[p] = true
+			}
 		}
 	}
-	fresh := asked != "" && daysSince(asked, today) < 7
+	due := last == "" || daysSince(last, today) >= 7
 	for code := range want { // a new topic doesn't wait for next week
-		fresh = fresh && o.Labels[code] != ""
+		due = due || o.Labels[code] == ""
 	}
-	if fresh {
+	if due {
+		o.Date = today
+	} else { // nor does a new country, or one that has never answered
+		maps.DeleteFunc(places, func(p string, _ bool) bool { return len(o.Values[p]) > 0 })
+	}
+	if len(places) == 0 {
 		return nil
 	}
 	got := 0
 	for _, p := range slices.Sorted(maps.Keys(places)) {
-		if !places[p] {
-			continue
-		}
-		if err := f.wait(ctx, "ec.europa.eu", 2*time.Second); err != nil {
+		if err := f.wait(ctx, "ec.europa.eu", min(f.delay, 2*time.Second)); err != nil {
 			return err
 		}
 		code, _, b, err := f.get(ctx, eurostat+"?lang=en&unit=I25&sinceTimePeriod=2023-01&geo="+p, nil, 50<<20)
@@ -158,14 +162,10 @@ func updateOfficial(ctx context.Context, f *Fetcher, data, today string, cfgs []
 		}
 		got++
 	}
-	if got == 0 && len(places) > 0 {
-		return fmt.Errorf("no country answered")
+	if got == 0 { // nothing new to keep, so ask again tomorrow
+		return nil
 	}
-	b, err := json.MarshalIndent(o, "", " ")
-	if err != nil {
-		return err
-	}
-	return writeFile(path, b)
+	return writeJSON(path, o)
 }
 
 // beside picks the official series for a market: one for the headline, and one

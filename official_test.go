@@ -53,6 +53,20 @@ func TestOfficial(t *testing.T) {
 	if ask("2026-12-08"); asked["DE"] != 2 {
 		t.Errorf("a week later: %v", asked)
 	}
+	delete(o.Values, "SE")
+	if err := writeJSON(dir+"/official.json", o); err != nil {
+		t.Fatal(err)
+	}
+	if ask("2026-12-05"); asked["DE"] != 2 || asked["SE"] != 3 {
+		t.Errorf("only a country without values should not wait a week: %v", asked)
+	}
+	american, err := loadMarket("fishing-na")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := updateOfficial(context.Background(), f, t.TempDir(), "2026-12-09", []*Config{american}); err != nil {
+		t.Errorf("a market outside Eurostat: %v", err)
+	}
 	if err := o.readOfficial("DE", []byte(`{"id":["geo"],"size":[2],"value":{}}`), nil); err == nil {
 		t.Error("two countries in one answer should not pass")
 	}
