@@ -44,19 +44,19 @@
   "host": "www.lydspecialisten.dk",
   "country": "DK",
   "currency": "DKK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.av-connection.dk",
   "country": "DK",
   "currency": "DKK",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 2
+  "dry_runs": 3
  },
  {
   "host": "www.avxperten.dk",
@@ -78,19 +78,19 @@
   "host": "www.proshop.dk",
   "country": "DK",
   "currency": "DKK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.elgiganten.dk",
   "country": "DK",
   "currency": "DKK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.richersounds.com",
@@ -114,10 +114,10 @@
   "host": "www.smarthomesounds.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.bcc.nl",
@@ -131,10 +131,10 @@
   "host": "knibble.nl",
   "country": "NL",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.paradigit.nl",
@@ -156,10 +156,10 @@
   "host": "www.soundground.no",
   "country": "NO",
   "currency": "NOK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.hifihub.no",
@@ -184,17 +184,16 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1,
-  "dry_runs": 1
+  "dry_runs": 2
  },
  {
   "host": "www.muziker.se",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.gear4music.se",

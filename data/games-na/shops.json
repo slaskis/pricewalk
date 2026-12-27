@@ -118,17 +118,16 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27",
-  "refusals": 1
+  "read": "2026-12-27"
  },
  {
   "host": "gameforceboulder.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 2
+  "dry_runs": 3
  },
  {
   "host": "videogame-wizards.com",
@@ -137,16 +136,17 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
+  "refusals": 1,
   "dry_runs": 2
  },
  {
   "host": "lavideogames.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 2
+  "dry_runs": 3
  },
  {
   "host": "gamestoreandmore.com",
@@ -160,9 +160,9 @@
   "host": "www.microcenter.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  }
 ]

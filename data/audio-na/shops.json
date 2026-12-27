@@ -11,10 +11,10 @@
   "host": "www.quebecacoustic.com",
   "country": "CA",
   "currency": "CAD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.audioexcellence.ca",
@@ -87,10 +87,10 @@
   "host": "newenglandhifi.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "bloomaudio.com",

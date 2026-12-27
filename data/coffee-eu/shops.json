@@ -58,7 +58,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1,
+  "refusals": 2,
   "dry_runs": 2
  },
  {
@@ -124,10 +124,10 @@
   "host": "www.liminicoffee.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 2,
+  "dry_runs": 3,
   "learned": "2026-12-27"
  },
  {
@@ -151,10 +151,10 @@
   "host": "www.maxicoffee.com",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 2,
+  "dry_runs": 3,
   "learned": "2026-12-27"
  },
  {

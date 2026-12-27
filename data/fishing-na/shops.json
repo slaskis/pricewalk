@@ -48,7 +48,8 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-25",
-  "read": "2026-12-26"
+  "read": "2026-12-26",
+  "refusals": 2
  },
  {
   "host": "www.basspro.com",
@@ -124,10 +125,10 @@
   "host": "myflyshop.com",
   "country": "CA",
   "currency": "CAD",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-26",
   "read": "2026-12-27",
-  "dry_runs": 2,
+  "dry_runs": 3,
   "learned": "2026-12-26"
  },
  {
@@ -159,10 +160,10 @@
   "host": "thefirstcast.ca",
   "country": "CA",
   "currency": "CAD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "anglersprotackle.com",
@@ -200,10 +201,10 @@
   "host": "www.omniafishing.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 2
+  "dry_runs": 3
  },
  {
   "host": "www.bluemarlinchronicles.com",

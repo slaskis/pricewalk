@@ -35,19 +35,19 @@
   "host": "acmetools.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "toolsid.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "thepowertoolstore.com",
@@ -69,19 +69,19 @@
   "host": "www.ringsend.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "ohiopowertool.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "north40.com",
@@ -95,9 +95,9 @@
   "host": "www.hanessupply.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  }
 ]

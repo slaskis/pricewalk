@@ -11,10 +11,10 @@
   "host": "www.bueromarkt-ag.de",
   "country": "DE",
   "currency": "EUR",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 2
+  "dry_runs": 3
  },
  {
   "host": "www.wemag.de",
@@ -31,35 +31,35 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1,
+  "dry_runs": 2,
   "learned": "2026-12-27"
  },
  {
   "host": "www.misterworker.com",
   "country": "DE",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.bauhaus.dk",
   "country": "DK",
   "currency": "DKK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.proshop.dk",
   "country": "DK",
   "currency": "DKK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.alternate.dk",
@@ -73,10 +73,10 @@
   "host": "www.dcs.dk",
   "country": "DK",
   "currency": "DKK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.10-4.dk",
@@ -114,10 +114,10 @@
   "host": "machinemart.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "angliatoolcentre.co.uk",
@@ -156,10 +156,10 @@
   "host": "www.toolnation.com",
   "country": "NL",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.sanitino.nl",
@@ -181,10 +181,10 @@
   "host": "godpris.no",
   "country": "NO",
   "currency": "NOK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.kjell.com",
@@ -200,17 +200,16 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27",
-  "refusals": 2
+  "read": "2026-12-27"
  },
  {
   "host": "www.hornbach.se",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 2
+  "dry_runs": 3
  },
  {
   "host": "www.biltema.se",
@@ -224,10 +223,10 @@
   "host": "www.jula.se",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.clasohlson.com",

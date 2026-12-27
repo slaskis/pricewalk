@@ -3,10 +3,10 @@
   "host": "www.dillydallykids.ca",
   "country": "CA",
   "currency": "CAD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.castletoys.ca",
@@ -53,10 +53,10 @@
   "host": "www.mindgamesandtoys.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 2
+  "dry_runs": 3
  },
  {
   "host": "www.boingtoys.com",
@@ -87,10 +87,10 @@
   "host": "shop.thebabypenguin.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.3000toys.com",

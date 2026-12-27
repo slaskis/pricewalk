@@ -5,7 +5,8 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-27",
+  "refusals": 1
  },
  {
   "host": "www.hornbach.de",
@@ -47,7 +48,8 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-27",
+  "refusals": 1
  },
  {
   "host": "petscorner.co.uk",
@@ -89,7 +91,8 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-27",
+  "refusals": 1
  },
  {
   "host": "www.apotea.se",
@@ -204,10 +207,10 @@
   "host": "www.proshop.dk",
   "country": "DK",
   "currency": "DKK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.matas.dk",
@@ -221,28 +224,28 @@
   "host": "www.thepetexpress.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.naturalworldpets.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "reptiles.swelluk.com",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.pet-supermarket.co.uk",
@@ -264,19 +267,19 @@
   "host": "christophercartervets.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.chippingnortonvets.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.ruxley-manor.co.uk",
@@ -298,10 +301,10 @@
   "host": "www.deonlinedrogist.nl",
   "country": "NL",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.plein.nl",
@@ -323,19 +326,19 @@
   "host": "www.netzoo.no",
   "country": "NO",
   "currency": "NOK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.4beinte.no",
   "country": "NO",
   "currency": "NOK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.zoo.no",
@@ -358,19 +361,19 @@
   "host": "www.mittdyr.no",
   "country": "NO",
   "currency": "NOK",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 2
+  "dry_runs": 3
  },
  {
   "host": "www.hornbach.se",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 2
+  "dry_runs": 3
  },
  {
   "host": "www.granngarden.se",
@@ -379,7 +382,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1,
+  "dry_runs": 2,
   "learned": "2026-12-27"
  }
 ]

@@ -92,10 +92,10 @@
   "host": "wefeedraw.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-26",
   "read": "2026-12-27",
-  "dry_runs": 2,
+  "dry_runs": 3,
   "learned": "2026-12-27"
  },
  {
@@ -170,7 +170,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1,
+  "dry_runs": 2,
   "learned": "2026-12-27"
  },
  {
@@ -180,17 +180,17 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1,
+  "dry_runs": 2,
   "learned": "2026-12-27"
  },
  {
   "host": "www.petsuppliesplus.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "frommfamily.com",

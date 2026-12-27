@@ -38,7 +38,8 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-27",
+  "refusals": 1
  },
  {
   "host": "gerrysfishing.com",
@@ -154,10 +155,10 @@
   "host": "www.sportfiskeprylar.se",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-26",
   "read": "2026-12-27",
-  "dry_runs": 2,
+  "dry_runs": 3,
   "learned": "2026-12-26"
  },
  {
@@ -190,20 +191,20 @@
   "host": "mistpool.com",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-26",
   "read": "2026-12-27",
-  "dry_runs": 2,
+  "dry_runs": 3,
   "learned": "2026-12-26"
  },
  {
   "host": "www.hinelson.com",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-26",
   "read": "2026-12-27",
-  "dry_runs": 2,
+  "dry_runs": 3,
   "learned": "2026-12-26"
  },
  {
@@ -239,7 +240,9 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-27",
+  "dry_runs": 1,
+  "learned": "2026-12-27"
  },
  {
   "host": "forstogjagthuset.dk",
@@ -256,8 +259,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 1,
-  "dry_runs": 1,
+  "dry_runs": 2,
   "learned": "2026-12-27"
  },
  {
@@ -305,10 +307,10 @@
   "host": "w86583.shop.textalk.se",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "www.vastsverige.com",
@@ -317,7 +319,7 @@
   "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "dry_runs": 1,
+  "dry_runs": 2,
   "learned": "2026-12-27"
  }
 ]
