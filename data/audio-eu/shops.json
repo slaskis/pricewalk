@@ -1,0 +1,204 @@
+[
+ {
+  "host": "hifi.shop",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.av.com",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.hifi-profis-da.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.recordcase.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.visunext.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.lydspecialisten.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.av-connection.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1
+ },
+ {
+  "host": "www.avxperten.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.ccproshop.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.proshop.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.elgiganten.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.richersounds.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "stoneaudio.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "query": "country=GB"
+ },
+ {
+  "host": "www.smarthomesounds.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.bcc.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "knibble.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.paradigit.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.audiocenteret.com",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.soundground.no",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.hifihub.no",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.kjell.com",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "se.teufelaudio.com",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1
+ },
+ {
+  "host": "www.muziker.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.gear4music.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ }
+]

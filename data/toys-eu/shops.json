@@ -1,0 +1,259 @@
+[
+ {
+  "host": "www.bueromarkt-ag.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1
+ },
+ {
+  "host": "www.expert-technomarkt.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.rossmann.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1
+ },
+ {
+  "host": "www.office-partner.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.avxperten.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.alternate.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.proshop.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.magasin.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.jemogfix.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "memoriex.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.thedyslexiashop.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.bigjigstoys.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "query": "country=GB"
+ },
+ {
+  "host": "www.mysmallworld.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.bcc.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "speedcube.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "toppy.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "kruidvat.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "smythstoys.com",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1
+ },
+ {
+  "host": "extra-leker.no",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "lekekassen.no",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "godpris.no",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "elkjop.no",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.dockbutiken.com",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "webshop.skansen.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "rule": {
+   "price_re": "\u003ch1 class=\"heading-2[^\"]*\"\u003e[^\u003c]*\u003c/h1\u003e\u003cdiv class=\"flex items-baseline[^\"]*\"\u003e\u003cdiv class=\"\"\u003e([0-9][0-9\\s\\x{00A0}\\x{202F}.,]*?)[\\s\\x{00A0}\\x{202F}]*SEK\u003c/div\u003e",
+   "url_re": "^/[^/]+/[^/]+/[^/]+-[^/]+$"
+  },
+  "learned": "2026-12-27"
+ },
+ {
+  "host": "www.bygghemma.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.jula.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.biltema.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.clasohlson.com",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.elgiganten.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.ahlens.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ }
+]

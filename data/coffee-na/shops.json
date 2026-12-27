@@ -1,0 +1,68 @@
+[
+ {
+  "host": "macafeine.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "eightouncecoffee.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "coffeeaddicts.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "whosbrewshop.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "coffeebros.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "wholelattelove.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "terrakaffe.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "thewaytocoffee.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1,
+  "learned": "2026-12-27"
+ }
+]

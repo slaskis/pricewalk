@@ -30,7 +30,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.jnlgame.com",
@@ -38,7 +38,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.videogamesplus.ca",
@@ -46,7 +46,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26",
+  "read": "2026-12-27",
   "query": "country=CA"
  },
  {
@@ -55,7 +55,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.bestbuy.com",
@@ -70,10 +70,10 @@
   "host": "www.bestbuy.ca",
   "country": "CA",
   "currency": "CAD",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-26",
-  "read": "2026-12-26",
-  "dry_runs": 2,
+  "read": "2026-12-27",
+  "dry_runs": 3,
   "learned": "2026-12-26"
  },
  {
@@ -82,7 +82,8 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27",
+  "refusals": 1
  },
  {
   "host": "www.costco.ca",
@@ -90,8 +91,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26",
-  "dry_runs": 1,
+  "read": "2026-12-27",
   "learned": "2026-12-26"
  },
  {
@@ -107,10 +107,10 @@
   "host": "www.target.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-26",
-  "read": "2026-12-26",
-  "dry_runs": 2,
+  "read": "2026-12-27",
+  "dry_runs": 3,
   "learned": "2026-12-26"
  },
  {
@@ -119,6 +119,50 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
+ },
+ {
+  "host": "gameforceboulder.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1
+ },
+ {
+  "host": "videogame-wizards.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1
+ },
+ {
+  "host": "lavideogames.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1
+ },
+ {
+  "host": "gamestoreandmore.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.microcenter.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
  }
 ]

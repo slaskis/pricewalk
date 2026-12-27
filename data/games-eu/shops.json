@@ -5,7 +5,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.office-partner.de",
@@ -13,7 +13,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.proshop.de",
@@ -30,7 +30,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.alternate.de",
@@ -38,7 +38,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.shop.bt.com",
@@ -100,7 +100,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.proshop.se",
@@ -115,10 +115,10 @@
   "host": "www.ypc.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
-  "read": "2026-12-26",
-  "refusals": 2
+  "read": "2026-12-27",
+  "refusals": 3
  },
  {
   "host": "www.thegamecollection.net",
@@ -126,7 +126,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "box.co.uk",
@@ -134,16 +134,16 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "hmv.com",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
-  "read": "2026-12-26",
-  "refusals": 2
+  "read": "2026-12-27",
+  "refusals": 3
  },
  {
   "host": "www.sportsdirect.com",
@@ -151,16 +151,16 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.elgiganten.se",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
-  "read": "2026-12-26",
-  "refusals": 2
+  "read": "2026-12-27",
+  "refusals": 3
  },
  {
   "host": "www.komplett.se",
@@ -168,11 +168,166 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26",
+  "read": "2026-12-27",
   "rule": {
    "price_re": "\u003cspan class=\"product-price-now\"\u003e\\s*([0-9][^\u003c]*?)\\s*\u003c/span\u003e",
    "url_re": "^/product/[0-9]+(?:/[^/?#]+)+$"
   },
   "learned": "2026-12-26"
+ },
+ {
+  "host": "www.kaufland.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.lidl.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.proshop.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.avxperten.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "playshop.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.elgiganten.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "ao.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.johnlewis.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.cclonline.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.nedgame.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "sportsworld.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.bcc.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.proshop.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.coolblue.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "mediamarkt.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.elkjop.no",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.proshop.no",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "alphaspel.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
  }
 ]

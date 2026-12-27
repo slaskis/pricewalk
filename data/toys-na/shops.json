@@ -1,0 +1,102 @@
+[
+ {
+  "host": "www.dillydallykids.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.castletoys.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.snugglebugz.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.thelittledollhousecompany.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.deserres.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.renaud-bray.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.mindgamesandtoys.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1
+ },
+ {
+  "host": "www.boingtoys.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "query": "country=US"
+ },
+ {
+  "host": "www.mytoywagon.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.manhattantoy.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "shop.thebabypenguin.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.3000toys.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ }
+]

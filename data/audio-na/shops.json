@@ -1,0 +1,103 @@
+[
+ {
+  "host": "www.simcoeav.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.quebecacoustic.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.audioexcellence.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "vinylsound.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.audioadvice.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "audioadvisor.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "houseofstereo.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "query": "country=US"
+ },
+ {
+  "host": "elusivedisc.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.turntablelab.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "upscaleaudio.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "query": "country=US"
+ },
+ {
+  "host": "newenglandhifi.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "bloomaudio.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "query": "country=US"
+ }
+]

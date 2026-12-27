@@ -1,0 +1,246 @@
+[
+ {
+  "host": "www.rossmann.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1
+ },
+ {
+  "host": "www.rewe.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "shop.niederegger.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.bueromarkt-ag.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1
+ },
+ {
+  "host": "copenhagencoffeelab.com",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.cremashop.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.nespresso.com",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1
+ },
+ {
+  "host": "www.elgiganten.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.proshop.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.magasin.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "ravecoffee.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "origincoffee.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "query": "country=GB"
+ },
+ {
+  "host": "twochimpscoffee.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.cworks.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.liminicoffee.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1,
+  "learned": "2026-12-27"
+ },
+ {
+  "host": "www.stokescoffee.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "grind.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.maxicoffee.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1,
+  "learned": "2026-12-27"
+ },
+ {
+  "host": "kaldi.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.koffiecentrale.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "koffiezone.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.deonlinedrogist.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.debonenbrander.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1
+ },
+ {
+  "host": "ibua.no",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.delonghi.com",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1
+ },
+ {
+  "host": "www.komplett.no",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "rule": {
+   "price_re": "id=\"cash-price-container\"[\\s\\S]*?class=\"product-price-now\"\u003e([^\u003c]+)\u003c/span\u003e",
+   "url_re": "^/product/[0-9]+/[^?#]+$"
+  },
+  "learned": "2026-12-27"
+ },
+ {
+  "host": "johanochnystrom.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "barista-espresso.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ }
+]

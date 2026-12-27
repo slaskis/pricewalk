@@ -5,7 +5,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.decathlon.de",
@@ -22,7 +22,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.kl-angelsport.de",
@@ -30,7 +30,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "anglingdirect.co.uk",
@@ -38,7 +38,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "gerrysfishing.com",
@@ -46,7 +46,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "tackleuk.co.uk",
@@ -90,16 +90,16 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "guidelineflyfish.com",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-26",
-  "read": "2026-12-26",
-  "dry_runs": 2
+  "read": "2026-12-27",
+  "dry_runs": 3
  },
  {
   "host": "www.cpstackle.co.uk",
@@ -107,16 +107,16 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.total-fishing-tackle.com",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
-  "read": "2026-12-26",
-  "refusals": 2
+  "read": "2026-12-27",
+  "refusals": 3
  },
  {
   "host": "memoriex.co.uk",
@@ -124,7 +124,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.sportfish.co.uk",
@@ -132,7 +132,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.fullingmill.co.uk",
@@ -140,7 +140,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "tacklebox.co.uk",
@@ -148,7 +148,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.sportfiskeprylar.se",
@@ -156,8 +156,8 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26",
-  "dry_runs": 1,
+  "read": "2026-12-27",
+  "dry_runs": 2,
   "learned": "2026-12-26"
  },
  {
@@ -166,7 +166,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "fishline.se",
@@ -174,16 +174,16 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26"
+  "read": "2026-12-27"
  },
  {
   "host": "www.sportfishtackle.com",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-26",
-  "read": "2026-12-26",
-  "dry_runs": 2,
+  "read": "2026-12-27",
+  "dry_runs": 3,
   "learned": "2026-12-26"
  },
  {
@@ -192,8 +192,8 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26",
-  "dry_runs": 1,
+  "read": "2026-12-27",
+  "dry_runs": 2,
   "learned": "2026-12-26"
  },
  {
@@ -202,18 +202,122 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-26",
-  "dry_runs": 1,
+  "read": "2026-12-27",
+  "dry_runs": 2,
   "learned": "2026-12-26"
  },
  {
   "host": "www.ggntn.com",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
-  "read": "2026-12-26",
-  "refusals": 2,
+  "read": "2026-12-27",
+  "refusals": 3,
   "query": "country=SE"
+ },
+ {
+  "host": "nordicanglers.com",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "query": "country=DK"
+ },
+ {
+  "host": "www.avxperten.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.jemogfix.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "forstogjagthuset.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "johnsonrosstackle.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1,
+  "learned": "2026-12-27"
+ },
+ {
+  "host": "garryevans.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.tackle-up.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.nootica.com",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1,
+  "learned": "2026-12-27"
+ },
+ {
+  "host": "petsplace.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "www.flyfishnet.no",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27"
+ },
+ {
+  "host": "w86583.shop.textalk.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "refusals": 1
+ },
+ {
+  "host": "www.vastsverige.com",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-27",
+  "read": "2026-12-27",
+  "dry_runs": 1,
+  "learned": "2026-12-27"
  }
 ]
