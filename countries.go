@@ -8,8 +8,10 @@ import "strings"
 // leave the old one, so that past prices keep theirs.
 //
 // VAT sources: Your Europe (EU rates), gesetze-im-internet.de UStG Anlage 2
-// (coffee 12, prepared feed 37), Belastingdienst, Skatteetaten, Skatteverket,
-// and HMRC VFOOD7720 and notice 701/15.
+// (coffee 12, prepared feed 37), RIS UStG 1994 § 10 / Anlage 1 & 2 (Austria:
+// coffee not reduced so 20%, pet food 13%), Revenue.ie VATCA 2010 (Ireland:
+// non-drinkable retail coffee 0%, pet food standard 23%), Belastingdienst,
+// Skatteetaten, Skatteverket, and HMRC VFOOD7720 and notice 701/15.
 type Country struct {
 	Name     string               // as used in discovery prompts, e.g. "the United States"
 	Currency string               // ISO 4217
@@ -34,6 +36,11 @@ var countries = map[string]Country{
 		Language: "en-GB,en;q=0.8", Locales: " gb uk en ",
 		VAT: map[string][]vatStep{"": {{"", 20}}, "food": {{"", 0}}}, // food here means what we follow: coffee
 	},
+	"AT": {
+		Name: "Austria", Currency: "EUR", Dotted: true, HICP: true,
+		Language: "de-AT,de;q=0.9,en;q=0.5", Locales: " at de ",
+		VAT: map[string][]vatStep{"": {{"", 20}}, "petfood": {{"", 13}}}, // coffee (CN 0901) is at the standard 20% rate
+	},
 	"DE": {
 		Name: "Germany", Currency: "EUR", Dotted: true, HICP: true,
 		Language: "de-DE,de;q=0.9,en;q=0.5", Locales: " de ",
@@ -43,6 +50,11 @@ var countries = map[string]Country{
 		Name: "Denmark", Currency: "DKK", Dotted: true, HICP: true,
 		Language: "da-DK,da;q=0.9,en;q=0.5", Locales: " dk da ",
 		VAT: map[string][]vatStep{"": {{"", 25}}},
+	},
+	"IE": {
+		Name: "Ireland", Currency: "EUR", HICP: true,
+		Language: "en-IE,en;q=0.8", Locales: " ie en ",
+		VAT: map[string][]vatStep{"": {{"", 23}}, "food": {{"", 0}}}, // retail non-drinkable coffee is 0%; pet food is standard 23%
 	},
 	"NL": {
 		Name: "the Netherlands", Currency: "EUR", Dotted: true, HICP: true,

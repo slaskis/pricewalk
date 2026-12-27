@@ -41,8 +41,14 @@ func TestOfficial(t *testing.T) {
 	}
 	o := ask("2026-12-01")
 	got := o.beside(cfg)
-	if len(got) != 4 || got[0].Country != "DE" || got[0].Label != "Sporting equipment" || fmt.Sprint(got[0].Points) != "[{2025-11 100} {2026-01 97.5}]" {
-		t.Errorf("%+v", got)
+	wantN := 0
+	for c := range cfg.Countries {
+		if countries[c].HICP && c != "NO" {
+			wantN++
+		}
+	}
+	if len(got) != wantN || got[0].Country != "AT" || got[0].Label != "Sporting equipment" || fmt.Sprint(got[0].Points) != "[{2025-11 100} {2026-01 97.5}]" {
+		t.Errorf("%+v (want %d)", got, wantN)
 	}
 	if o.Values["DE"]["CP01"] != nil {
 		t.Error("kept a class we don't follow")
