@@ -7,7 +7,7 @@ The Open Price Index is an experimental price index for everyday goods, built fr
 - A crawler wanders each shop's own links at random, favouring links that mention a category, and follows a limited number of products per shop and category.
 - It returns to those products once a day and reads the price of every variant.
 - It obeys robots.txt, waits at least 10 seconds between pages, names itself, and leaves shops that turn it away.
-- Prices are as listed, in the shop's own currency and for buyers in its own country, before shipping. US prices exclude sales tax and Canadian prices exclude GST, PST and HST. Prices in Europe include VAT, so they can't be compared directly with those in North America, and a VAT change moves the index.
+- Prices are as listed, in the shop's own currency and for buyers in its own country, before shipping. US prices exclude sales tax and Canadian prices exclude GST, PST and HST. Prices in Europe include VAT, so they can't be compared directly with those in North America, and a VAT change moves the index. European shops that show prices without VAT are left out.
 - Products that turn out not to belong to the market are left out of the data.
 - Older prices come from copies of the same pages in Common Crawl.
 - A price is stored when it changes, or after 30 days without a change. Between two rows, the earlier price still applies.

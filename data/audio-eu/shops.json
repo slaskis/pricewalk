@@ -103,7 +103,7 @@
   "host": "stoneaudio.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-27",
   "read": "2026-12-27",
   "query": "country=GB"

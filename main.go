@@ -83,6 +83,9 @@ func run(config, only, data, site, check string, crawl, hist time.Duration) erro
 		}
 		together(apps, 20*time.Minute, (*App).discover)
 		together(apps, crawl, (*App).crawl)
+		for _, a := range apps {
+			a.dropNetShops()
+		}
 		save()
 		together(apps, 20*time.Minute, func(a *App, ctx context.Context) {
 			a.sortProducts(ctx)

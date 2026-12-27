@@ -657,7 +657,7 @@ func TestDataset(t *testing.T) {
 }
 
 func TestEurope(t *testing.T) {
-	for in, want := range map[string]float64{"1.299": 1299, "149.000": 149, "0.995": 0.995, "1 299:-": 1299, "1.299,- €": 1299, "1\u202f299,00 kr": 1299, "£1,299.00": 1299, "19,99 €": 19.99} {
+	for in, want := range map[string]float64{"149.000": 149, "148.995": 148.995, "0.995": 0.995, "1 299:-": 1299, "1\u202f299,00 kr": 1299, "£1,299.00": 1299, "19,99 €": 19.99} {
 		if got := parsePrice(in); got != want {
 			t.Errorf("%q: got %v want %v", in, got, want)
 		}
@@ -832,5 +832,46 @@ func TestNewTopics(t *testing.T) {
 	}
 	if !foreign("NO", "/sv/x") || foreign("NO", "/no/x") || !foreign("NL", "/en/x") || foreign("DK", "/da/x") {
 		t.Error("languages")
+	}
+}
+
+func TestAuditFinds(t *testing.T) {
+	if priceIn("1.299", "SEK") != 1299 || priceIn("148.995", "USD") != 148.995 || priceIn("149.000", "EUR") != 149 {
+		t.Error("three decimals")
+	}
+	p := extract(`<h1>Espressomaskin</h1><b>1&#160;299,-</b>`, "/p/1", &Rule{PriceRe: `<b>([^<]+)</b>`, URLRe: `^/p/`})
+	if p == nil || p.Offers[0].Price != 1299 {
+		t.Errorf("%+v", p)
+	}
+	if p := extract(`<h1>Rolle</h1><b>1.299,- €</b>`, "/p/1", &Rule{PriceRe: `<b>([^<]+)</b>`, URLRe: `^/p/`}); p == nil || p.Offers[0].Price != 1299 {
+		t.Errorf("%+v", p)
+	}
+	for in, want := range map[string]float64{"Ethiopia Danche - 250g": .25, "1.000 g / Hele Bønner": 1, "Food 10 kg - 20 kg": 0, "For 10-20 kg": 0} {
+		if q, _ := packSize(in, "", true); q != want {
+			t.Errorf("%s: %v", in, q)
+		}
+	}
+	cfg, err := loadMarket("audio-eu")
+	if err != nil {
+		t.Fatal(err)
+	}
+	st, err := openStore(t.TempDir(), cfg, "2026-12-27")
+	if err != nil {
+		t.Fatal(err)
+	}
+	a := &App{cfg: cfg, st: st, today: "2026-12-27"}
+	for host, k := range map[string]float64{"net.example": 1.2, "gross.example": 1} {
+		st.addShop(cfg, host, "GB", a.today)
+		for i := range 30 {
+			p := &Product{Host: host, Path: fmt.Sprint("/", i), Currency: "GBP", Variants: []Variant{{Key: "single"}}}
+			st.Products = append(st.Products, p)
+			st.observe(Obs{Date: a.today, ID: p.VID(p.Variants[0]), Price: math.Round(float64(99+i*10)/k*100) / 100, Currency: "GBP"})
+		}
+	}
+	a.dropNetShops()
+	for _, s := range st.Shops {
+		if (s.Status == "rejected") != (s.Host == "net.example") {
+			t.Errorf("%s is %s", s.Host, s.Status)
+		}
 	}
 }

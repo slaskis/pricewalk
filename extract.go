@@ -571,7 +571,7 @@ func addOffers(p *Page, v any, base Variant) {
 		if u := variant.FindStringSubmatch(text(m["url"])); u != nil {
 			o.Key = u[1]
 		}
-		o.Price = parsePrice(text(first(m["price"], m["lowPrice"])))
+		o.Price = priceIn(text(first(m["price"], m["lowPrice"])), text(m["priceCurrency"]))
 		if o.Price == 0 {
 			for _, s := range list(m["priceSpecification"]) {
 				sm, _ := s.(map[string]any)
@@ -615,7 +615,7 @@ func fromMeta(body string) *Page {
 	if price == "" && strings.HasPrefix(m["og:type"], "product") {
 		price, cur = m["price"], m["pricecurrency"]
 	}
-	if v := parsePrice(price); v > 0 && m["og:title"] != "" {
+	if v := priceIn(price, cur); v > 0 && m["og:title"] != "" {
 		return &Page{Name: text(m["og:title"]), Offers: []Offer{{Variant: Variant{Key: "single"}, Price: v, Currency: strings.ToUpper(cur)}}}
 	}
 	return nil
@@ -632,6 +632,9 @@ func fromRule(body, path string, r *Rule) *Page {
 		return nil
 	}
 	m := pr.FindStringSubmatch(body)
+	if m != nil {
+		m[1] = html.UnescapeString(m[1]) // 1&#160;299
+	}
 	name := text(tagRe.ReplaceAllString(h[1], " "))
 	if m == nil || name == "" {
 		return nil
@@ -646,8 +649,20 @@ func fromRule(body, path string, r *Rule) *Page {
 	return &Page{Name: name, Offers: []Offer{{Variant: Variant{Key: "single"}, Price: v}}}
 }
 
-// parsePrice reads 1299.00, "1,299.00", "$12", "1 299,00" and "1.299". No
-// currency here has three decimals, but some systems pad with zeros: 149.000.
+// priceIn reads a price meant for machines, where a dot should be the decimal
+// sign. Some shops on the continent still write 1.299 for 1299. A last zero may
+// be padding, as in 149.000, so those stay as they are.
+func priceIn(s, currency string) float64 {
+	switch strings.ToUpper(currency) {
+	case "EUR", "SEK", "NOK", "DKK":
+		if t := strings.TrimSpace(s); dotted.MatchString(t) && !strings.HasSuffix(t, "0") {
+			s = strings.ReplaceAll(t, ".", "")
+		}
+	}
+	return parsePrice(s)
+}
+
+// parsePrice reads 1299.00, "1,299.00", "$12" and "1 299,00".
 func parsePrice(s string) float64 {
 	s = numRe.FindString(s)
 	s = strings.Join(strings.Fields(s), "") // also drops the no-break kinds of space
@@ -656,7 +671,7 @@ func parsePrice(s string) float64 {
 	if i >= 0 {
 		frac := s[i+1:]
 		whole := strings.NewReplacer(".", "", ",", "").Replace(s[:i])
-		if len(frac) == 3 && whole != "0" && len(whole) <= 6 && (s[i] == ',' || strings.Count(s, ".") > 1 || frac[2] != '0') {
+		if len(frac) == 3 && whole != "0" && len(whole) <= 6 && (s[i] == ',' || strings.Count(s, ".") > 1) {
 			s = whole + frac
 		} else {
 			s = whole + "." + frac
@@ -707,6 +722,8 @@ func packSize(name, label string, contents bool) (float64, string) {
 
 // massOf reads weights and volumes as kg and l. Metric wins, as in "13.6 kg (30
 // lb)". Two different ones, or a range, say nothing sure: "for dogs 10-20 kg".
+var rangeRe = regexp.MustCompile(`(?i)(\d\s*(kg|g|lbs?|oz|ml|l)?\s*[-–]|[<>])$`) // "10-" or "10 kg -", but not "Danche -"
+
 func massOf(s string) (float64, string, bool) {
 	unit := map[string]struct {
 		f    float64
@@ -723,7 +740,7 @@ func massOf(s string) (float64, string, bool) {
 			return s[m[2*i]:m[2*i+1]]
 		}
 		before := strings.TrimRight(s[:m[0]], " ")
-		if strings.HasSuffix(before, "-") || strings.HasSuffix(before, "–") || strings.HasSuffix(before, "<") || strings.HasSuffix(before, ">") {
+		if rangeRe.MatchString(before) {
 			return 0, "", true
 		}
 		u := strings.ToLower(at(3))
@@ -731,7 +748,11 @@ func massOf(s string) (float64, string, bool) {
 			u = "l"
 		}
 		x := unit[cmp.Or(map[string]string{"lbs": "lb", "pounds": "pound"}[u], u)]
-		n, _ := strconv.ParseFloat(strings.ReplaceAll(at(2), ",", "."), 64)
+		num := strings.ReplaceAll(at(2), ",", ".")
+		if x.f < .01 && dotted.MatchString(num) { // "1.000 g" is a kilo
+			num = strings.ReplaceAll(num, ".", "")
+		}
+		n, _ := strconv.ParseFloat(num, 64)
 		for _, i := range []int{1, 4} { // "12 x 85 g" or "85 g x 12"
 			if k, _ := strconv.ParseFloat(at(i), 64); k > 0 {
 				n *= k
