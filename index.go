@@ -40,6 +40,7 @@ type Output struct {
 	Products int      `json:"products"`
 	Prices   int      `json:"prices"`
 	Series   []Series `json:"series"`
+	Net      []Series `json:"net,omitempty"` // without tax, where that differs
 	Movers   []Mover  `json:"movers"`
 }
 

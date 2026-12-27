@@ -165,9 +165,21 @@ func groups(cfg *Config, st *Store) [][]ref {
 	}
 	traits := func(i int) string { return cfg.traitsOf(refs[i].p.Name + " " + refs[i].v.Label) }
 	price := func(i int) Obs { return st.last[refs[i].p.VID(refs[i].v)][1] }
+	bare := st.netShops()
+	net := func(i int, o Obs) float64 { // without tax, so that countries compare
+		p := refs[i].p
+		return o.tax(vatRate(p.Country, cfg.vatKind(p.Category), o.Date), bare[p.Host]).Net
+	}
 	packs := func(i, j int) bool { // both say how many are in the pack, and disagree
 		x, y := price(i), price(j)
-		return x.Qty > 0 && y.Qty > 0 && x.Unit == y.Unit && x.Qty != y.Qty
+		if x.Unit == "yd" {
+			x.Qty, x.Unit = x.Qty*.9144, "m"
+		}
+		if y.Unit == "yd" {
+			y.Qty, y.Unit = y.Qty*.9144, "m"
+		}
+		r := x.Qty / y.Qty // 30 lb and 13.6 kg are the same bag
+		return x.Qty > 0 && y.Qty > 0 && x.Unit == y.Unit && (r > 1.02 || r < .98)
 	}
 	// Shops mistype barcodes too, or reuse a single's for a three-pack. When the
 	// edition or pack and also the price disagree, believe those instead.
@@ -176,14 +188,14 @@ func groups(cfg *Config, st *Store) [][]ref {
 		if packs(i, j) {
 			return true
 		}
-		if traits(i) == traits(j) && x.Qty == y.Qty {
+		if traits(i) == traits(j) && (x.Qty == y.Qty || x.Qty > 0 && y.Qty > 0 && x.Unit == y.Unit) {
 			return false
 		}
 		fx, fy := st.FX.Rates[x.Currency], st.FX.Rates[y.Currency]
 		if x.Price == 0 || y.Price == 0 || fx == 0 || fy == 0 {
 			return false
 		}
-		r := x.Price / fx / (y.Price / fy)
+		r := net(i, x) / fx / (net(j, y) / fy)
 		return r > 1.25 || r < 0.8
 	}
 	by := map[string][]int{}
@@ -275,6 +287,9 @@ func (a *App) matchProducts(ctx context.Context) {
 			}
 			k := x.ID() + "|" + y.ID()
 			_, asked := a.st.Matches[k]
+			if r := a.cfg.regionOf; r != nil && r[x.Country] == r[y.Country] {
+				return // the region sees to its own
+			}
 			if s >= similar && !asked && !joined[k] && x.Category == y.Category {
 				byKey[k] = pair{x, y, max(s, byKey[k].score)}
 			}
@@ -383,6 +398,9 @@ type cOffer struct {
 	Shop  int
 	Path  string
 	Price float64
+	Net   float64
+	Tax   float64
+	Calc  bool
 	Was   float64 // previous price
 	Since string  // when it last changed
 	Out   bool
@@ -402,6 +420,7 @@ type cItem struct {
 	Brand    string
 	Category string
 	Shops    int // shops selling at least one identical variant
+	Regions  int // the same for regions, where those are compared
 	Rows     []cRow
 }
 
@@ -428,7 +447,8 @@ func buildCompare(cfg *Config, st *Store, obs []Obs, today string) Compare {
 		if h := hist[o.ID]; o.Src == "" && (len(h) == 0 || h[len(h)-1].Price != o.Price) {
 			hist[o.ID] = append(h, o)
 		} else if o.Src == "" {
-			h[len(h)-1].Out = o.Out
+			o.Date = h[len(h)-1].Date
+			h[len(h)-1] = o // tax may have changed
 		}
 	}
 	gs := groups(cfg, st)
@@ -460,7 +480,7 @@ func buildCompare(cfg *Config, st *Store, obs []Obs, today string) Compare {
 			order = append(order, it)
 		}
 		row := cRow{Cond: g[0].v.Cond}
-		hosts := map[string]bool{}
+		hosts, regions := map[string]bool{}, map[string]bool{}
 		for _, r := range g {
 			h := hist[r.p.VID(r.v)]
 			if len(h) == 0 {
@@ -473,7 +493,7 @@ func buildCompare(cfg *Config, st *Store, obs []Obs, today string) Compare {
 				out.Shops = append(out.Shops, cShop{r.p.Host, r.p.Country, r.p.Currency})
 			}
 			now := h[len(h)-1]
-			o := cOffer{Shop: i, Path: r.p.Path, Price: now.Price, Out: now.Out, Qty: now.Qty, Unit: now.Unit, vid: r.p.VID(r.v)}
+			o := cOffer{Shop: i, Path: r.p.Path, Price: now.Price, Net: now.Net, Tax: now.Tax, Calc: now.Calc, Out: now.Out, Qty: now.Qty, Unit: now.Unit, vid: r.p.VID(r.v)}
 			if _, err := strconv.ParseInt(r.v.Key, 10, 64); err == nil && strings.Contains(path.Dir(r.p.Path), "/products") {
 				o.Path += "?variant=" + r.v.Key
 			}
@@ -488,10 +508,12 @@ func buildCompare(cfg *Config, st *Store, obs []Obs, today string) Compare {
 				row.Label = label
 			}
 			hosts[r.p.Host] = true
+			regions[cfg.regionOf[r.p.Country]] = true
 			row.Offers = append(row.Offers, o)
 		}
 		if len(row.Offers) > 0 {
 			it.Shops = max(it.Shops, len(hosts))
+			it.Regions = max(it.Regions, len(regions))
 			it.Rows = append(it.Rows, row)
 		}
 	}

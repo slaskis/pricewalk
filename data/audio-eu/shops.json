@@ -103,10 +103,11 @@
   "host": "stoneaudio.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "rejected",
+  "status": "active",
   "added": "2026-12-27",
   "read": "2026-12-27",
-  "query": "country=GB"
+  "query": "country=GB",
+  "net": true
  },
  {
   "host": "www.smarthomesounds.co.uk",

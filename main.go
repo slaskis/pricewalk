@@ -9,11 +9,13 @@ import (
 	"fmt"
 	"hash/fnv"
 	"log"
+	"math"
 	"math/rand/v2"
 	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -84,7 +86,7 @@ func run(config, only, data, site, check string, crawl, hist time.Duration) erro
 		together(apps, 20*time.Minute, (*App).discover)
 		together(apps, crawl, (*App).crawl)
 		for _, a := range apps {
-			a.dropNetShops()
+			a.markNetShops()
 		}
 		save()
 		together(apps, 20*time.Minute, func(a *App, ctx context.Context) {
@@ -101,6 +103,12 @@ func run(config, only, data, site, check string, crawl, hist time.Duration) erro
 		}
 		stop()
 		save()
+		worlds, err := bridge(apps, data)
+		errs = append(errs, err)
+		together(worlds, 20*time.Minute, (*App).matchProducts)
+		for _, w := range worlds {
+			errs = append(errs, w.saveMatches())
+		}
 	}
 	if hist > 0 {
 		// All history comes from one place, so the markets take turns, a different
@@ -126,6 +134,7 @@ func run(config, only, data, site, check string, crawl, hist time.Duration) erro
 			ID       string `json:"id"`
 			Name     string `json:"name"`
 			Products int    `json:"products"`
+			World    bool   `json:"world,omitempty"` // compares regions, and has no index
 		}
 		var list []entry
 		for _, a := range apps {
@@ -139,8 +148,18 @@ func run(config, only, data, site, check string, crawl, hist time.Duration) erro
 					n++
 				}
 			}
-			list = append(list, entry{a.cfg.Market, a.cfg.title(), n})
+			list = append(list, entry{a.cfg.Market, a.cfg.title(), n, false})
 		}
+		worlds, err := bridge(apps, data)
+		errs = append(errs, err)
+		for _, w := range worlds {
+			if err := w.publishWorld(filepath.Join(site, w.cfg.Market)); err != nil {
+				errs = append(errs, fmt.Errorf("publishing %s: %w", w.cfg.Market, err))
+				continue
+			}
+			list = append(list, entry{w.cfg.Market, w.cfg.title(), 0, true})
+		}
+		slices.SortFunc(list, func(a, b entry) int { return strings.Compare(a.Name, b.Name) })
 		b, err := json.Marshal(list)
 		errs = append(errs, err, writeFile(filepath.Join(site, "markets.json"), b))
 	}
@@ -192,6 +211,7 @@ func publish(cfg *Config, st *Store, dir, today string) error {
 	if err != nil {
 		return err
 	}
+	obs = st.withTax(cfg, obs, today)
 	out := Output{Name: cfg.title(), Topic: cfg.Topic, Tax: cfg.Tax, Coicop: cfg.Coicop, Updated: today}
 	hosts := map[string]bool{}
 	for _, p := range st.Products {
@@ -208,11 +228,19 @@ func publish(cfg *Config, st *Store, dir, today string) error {
 		}
 	}
 	for _, o := range obs {
-		if counted[o.ID] {
+		if counted[o.ID] && !o.made {
 			out.Prices++
 		}
 	}
 	out.Series, out.Movers = buildIndex(cfg, st.Products, obs, today)
+	net, _ := buildIndex(cfg, st.Products, untaxed(obs), today)
+	for i, s := range net { // without a change of rates the two are the same
+		for j, p := range s.Points {
+			if math.Abs(p.Value-out.Series[i].Points[j].Value) > .02 {
+				out.Net = net
+			}
+		}
+	}
 	b, err := json.Marshal(out)
 	if err != nil {
 		return err
@@ -220,7 +248,7 @@ func publish(cfg *Config, st *Store, dir, today string) error {
 	if err := writeFile(filepath.Join(dir, "index.json"), b); err != nil {
 		return err
 	}
-	if err := writeDataset(dir, filepath.Base(dir), today, cfg, st, obs, out.Series); err != nil {
+	if err := writeDataset(dir, filepath.Base(dir), today, cfg, st, obs, out.Series, net); err != nil {
 		return err
 	}
 	return writeSearch(dir, buildCompare(cfg, st, obs, today), obs)

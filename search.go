@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -15,13 +16,15 @@ import (
 // searchSchema is the database the Compare page downloads. An item is a product
 // across shops, a row of it is one variant, and an offer is that variant in one
 // shop. Prices are in the shop's currency; eur is the same price in euros, so
-// that offers can be filtered and sorted across currencies.
+// that offers can be filtered and sorted across currencies. net and neteur are
+// without tax, tax is the VAT rate in percent, and calc is 1 where the shop shows
+// its price without VAT and we added it.
 const searchSchema = `pragma page_size=4096;
 create table meta(topic, updated, fx_date, tax);
 create table fx(cur primary key, rate) without rowid;
-create table item(id integer primary key, name, brand, cat, shops int, gap real);
+create table item(id integer primary key, name, brand, cat, shops int, gap real, netgap real, regions int);
 create table offer(id integer primary key, item int, row int, label, shop, country, cur, cond,
-  price real, eur real, qty real, unit, out int, was real, since, url);
+  price real, eur real, qty real, unit, out int, was real, since, url, net real, tax real, neteur real, calc int);
 create table price(offer int, day, price real, old int, primary key(offer, day)) without rowid;
 create virtual table fts using fts5(name, brand, label, content='', tokenize='unicode61 remove_diacritics 2', prefix='2 3');
 `
@@ -31,6 +34,13 @@ func quote(s string) string {
 }
 
 func num(f float64) string { return strconv.FormatFloat(f, 'f', -1, 64) }
+
+func bit(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
+}
 
 func orNull(f float64) string {
 	if f == 0 {
@@ -51,41 +61,40 @@ func searchSQL(c Compare, obs []Obs) string {
 	ids := map[string]int{}
 	n := 0
 	for i, it := range c.Items {
-		gap := 0.0
+		gap, netGap := 0.0, 0.0
 		for r, row := range it.Rows {
-			lo, hi, shops := 0.0, 0.0, map[int]bool{}
+			var with, without []float64 // euros, one or more per shop in stock
+			shops := map[int]bool{}
 			for _, o := range row.Offers {
 				s := c.Shops[o.Shop]
-				eur := 0.0
+				if o.Net == 0 {
+					o.Net = o.Price
+				}
+				eur, netEur := 0.0, 0.0
 				if rate := c.FX.Rates[s.Currency]; rate > 0 {
-					eur = o.Price / rate
+					eur, netEur = o.Price/rate, o.Net/rate
 				}
 				if eur > 0 && !o.Out {
-					if len(shops) == 0 || eur < lo {
-						lo = eur
-					}
-					hi = max(hi, eur)
+					with, without = append(with, eur), append(without, netEur)
 					shops[o.Shop] = true
 				}
 				n++
 				ids[o.vid] = n
-				out := 0
-				if o.Out {
-					out = 1
-				}
-				fmt.Fprintf(&b, "insert into offer values(%d,%d,%d,%s,%s,%s,%s,%s,%s,%s,%s,%s,%d,%s,%s,%s);\n", n, i+1, r,
+				fmt.Fprintf(&b, "insert into offer values(%d,%d,%d,%s,%s,%s,%s,%s,%s,%s,%s,%s,%d,%s,%s,%s,%s,%s,%s,%d);\n", n, i+1, r,
 					quote(row.Label), quote(s.Host), quote(s.Country), quote(s.Currency), quote(cmp.Or(row.Cond, "new")),
-					num(o.Price), orNull(eur), orNull(o.Qty), quote(o.Unit), out, orNull(o.Was), quote(o.Since), quote("https://"+s.Host+o.Path))
+					num(o.Price), orNull(eur), orNull(o.Qty), quote(o.Unit), bit(o.Out), orNull(o.Was), quote(o.Since), quote("https://"+s.Host+o.Path),
+					num(round(o.Net)), num(o.Tax), orNull(netEur), bit(o.Calc))
 				fmt.Fprintf(&b, "insert into fts(rowid,name,brand,label) values(%d,%s,%s,%s);\n", n, quote(it.Name), quote(it.Brand), quote(row.Label))
 			}
 			if len(shops) > 1 {
-				gap = max(gap, hi/lo-1)
+				gap = max(gap, slices.Max(with)/slices.Min(with)-1)
+				netGap = max(netGap, slices.Max(without)/slices.Min(without)-1)
 			}
 		}
-		fmt.Fprintf(&b, "insert into item values(%d,%s,%s,%s,%d,%s);\n", i+1, quote(it.Name), quote(it.Brand), quote(it.Category), it.Shops, num(round(gap*100)))
+		fmt.Fprintf(&b, "insert into item values(%d,%s,%s,%s,%d,%s,%s,%d);\n", i+1, quote(it.Name), quote(it.Brand), quote(it.Category), it.Shops, num(round(gap*100)), num(round(netGap*100)), it.Regions)
 	}
 	for _, o := range obs {
-		if id := ids[o.ID]; id > 0 {
+		if id := ids[o.ID]; id > 0 && !o.made {
 			old := 0
 			if o.Src != "" {
 				old = 1

@@ -15,9 +15,9 @@
     "ground": "\\b(ground|gemahlen\\w*|malt|bryggmalet|formalet|malet|filtermalt|gemalen)\\b"
   },
   "categories": [
-    {"name": "Capsules", "weight": 1.5, "match": "\\b(capsules?|pods?|k-?cups?|nespresso|dolce gusto|tassimo|senseo|\\w*kapseln?|\\w*kapslar|\\w*kapsler|kaffeepads?|koffiepads?|kaffeputer|kaffepuder|\\w*cups)\\b"},
-    {"name": "Instant", "weight": 1, "match": "\\b(instant\\w*|freeze[- ]dried|loslicher|loslichkaffee|snabbkaffe|pulverkaffe|instantkaffe|oploskoffie)\\b"},
-    {"name": "Decaf", "weight": 0.5, "match": "\\b(decaf\\w*|entkoffeiniert\\w*|koffeinfri\\w*|koffeinfrei\\w*|cafeinevrij\\w*)\\b"},
-    {"name": "Beans and ground", "weight": 3, "match": "\\b(coffees?|espresso|beans?|roast(ed)?|blend|single origin|filter|\\w*kaffee|\\w*bohnen?|\\w*kaffe|\\w*bonor|\\w*bonner|koffie|koffiebonen|ethiopia|colombia|brazil|kenya|guatemala)\\b"}
+    {"name": "Capsules", "vat": "food", "weight": 1.5, "match": "\\b(capsules?|pods?|k-?cups?|nespresso|dolce gusto|tassimo|senseo|\\w*kapseln?|\\w*kapslar|\\w*kapsler|kaffeepads?|koffiepads?|kaffeputer|kaffepuder|\\w*cups)\\b"},
+    {"name": "Instant", "vat": "food", "weight": 1, "match": "\\b(instant\\w*|freeze[- ]dried|loslicher|loslichkaffee|snabbkaffe|pulverkaffe|instantkaffe|oploskoffie)\\b"},
+    {"name": "Decaf", "vat": "food", "weight": 0.5, "match": "\\b(decaf\\w*|entkoffeiniert\\w*|koffeinfri\\w*|koffeinfrei\\w*|cafeinevrij\\w*)\\b"},
+    {"name": "Beans and ground", "vat": "food", "weight": 3, "match": "\\b(coffees?|espresso|beans?|roast(ed)?|blend|single origin|filter|\\w*kaffee|\\w*bohnen?|\\w*kaffe|\\w*bonor|\\w*bonner|koffie|koffiebonen|ethiopia|colombia|brazil|kenya|guatemala)\\b"}
   ]
 }

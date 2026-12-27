@@ -627,7 +627,7 @@ func TestDataset(t *testing.T) {
 	st := &Store{Products: []*Product{a, b, junk}, last: map[string][2]Obs{}}
 	obs := []Obs{{Date: "2025-01-01", ID: a.VID(v[0]), Price: 9.5, Src: "cc"}, {Date: "2026-01-01", ID: b.VID(v[0]), Price: 12, Qty: 3, Unit: "pc", Out: true}, {Date: "2026-01-01", ID: junk.VID(v[0]), Price: 1}}
 	dir := t.TempDir()
-	if err := writeDataset(dir, "m", "2026-01-02", cfg, st, obs, []Series{{Region: "ALL", Points: []Point{{"2026-01-01", 100, 5}}}}); err != nil {
+	if err := writeDataset(dir, "m", "2026-01-02", cfg, st, obs, []Series{{Region: "ALL", Points: []Point{{"2026-01-01", 100, 5}}}}, []Series{{Region: "ALL", Points: []Point{{"2026-01-01", 100, 5}}}}); err != nil {
 		t.Fatal(err)
 	}
 	z, err := zip.OpenReader(dir + "/openpriceindex-m.zip")
@@ -868,10 +868,76 @@ func TestAuditFinds(t *testing.T) {
 			st.observe(Obs{Date: a.today, ID: p.VID(p.Variants[0]), Price: math.Round(float64(99+i*10)/k*100) / 100, Currency: "GBP"})
 		}
 	}
-	a.dropNetShops()
+	a.markNetShops()
 	for _, s := range st.Shops {
-		if (s.Status == "rejected") != (s.Host == "net.example") {
-			t.Errorf("%s is %s", s.Host, s.Status)
+		if s.Net != (s.Host == "net.example") {
+			t.Errorf("%s: %v", s.Host, s.Net)
 		}
+	}
+}
+
+func TestTax(t *testing.T) {
+	for _, c := range []struct {
+		country, kind, date string
+		want                float64
+	}{{"SE", "", "2026-12-27", 25}, {"SE", "food", "2026-03-31", 12}, {"SE", "food", "2026-04-01", 6}, {"DK", "food", "2026-12-27", 25}, {"GB", "food", "2026-12-27", 0},
+		{"DE", "petfood", "2026-12-27", 7}, {"NL", "petfood", "2026-12-27", 21}, {"US", "food", "2026-12-27", 0}} {
+		if got := vatRate(c.country, c.kind, c.date); got != c.want {
+			t.Errorf("%+v: %v", c, got)
+		}
+	}
+	cfg := &Config{Region: Region{Countries: map[string]string{"SE": "SEK"}}, MinProducts: 1, Categories: []Category{{Name: "Coffee", VAT: "food", Weight: 1}}}
+	p := &Product{Host: "a.se", Path: "/1", Category: "Coffee", Country: "SE", Currency: "SEK", Variants: []Variant{{Key: "k"}}}
+	st := &Store{Products: []*Product{p}, Shops: []*Shop{{Host: "a.se"}}}
+	id := p.VID(p.Variants[0])
+	raw := []Obs{{Date: "2026-03-20", ID: id, Price: 112, Currency: "SEK"}, {Date: "2026-04-10", ID: id, Price: 106, Currency: "SEK"}}
+	obs := st.withTax(cfg, raw, "2026-04-11")
+	if len(obs) != 3 || obs[1].Date != "2026-04-01" || !obs[1].made || obs[1].Price != 112 || obs[1].Tax != 6 {
+		t.Fatalf("%+v", obs)
+	}
+	// The shop kept the cut for nine days, then passed it on in full.
+	with, _ := buildIndex(cfg, st.Products, obs, "2026-04-11")
+	without, _ := buildIndex(cfg, st.Products, untaxed(obs), "2026-04-11")
+	if v := with[0].Points; v[1].Value != 100 || v[2].Value != 94.64 {
+		t.Errorf("with tax %v", v)
+	}
+	if v := without[0].Points; v[1].Value != 105.66 || v[2].Value != 100 {
+		t.Errorf("without tax %v", v)
+	}
+	if raw[0].Net != 0 {
+		t.Error("the stored prices were changed")
+	}
+	if o := (Obs{Price: 832.5}).tax(20, true); o.Price != 999 || o.Net != 832.5 || !o.Calc {
+		t.Errorf("%+v", o)
+	}
+}
+
+func TestWorld(t *testing.T) {
+	mk := func(market, country, currency string, price, qty float64, net bool) *App {
+		p := &Product{Host: country + ".example", Path: "/p", Name: "Bag", Category: "Food", Country: country, Currency: currency, Variants: []Variant{{Key: "k", GTIN: "00012345678905"}}}
+		o := Obs{Date: "2026-12-27", ID: p.VID(p.Variants[0]), Price: price, Currency: currency, Qty: qty, Unit: "kg"}
+		return &App{today: "2026-12-27", cfg: &Config{Name: "Pets", Market: market, Region: Region{Name: market, Countries: map[string]string{country: currency}}, Categories: []Category{{Name: "Food"}}},
+			st: &Store{Dir: t.TempDir(), Shops: []*Shop{{Host: p.Host, Net: net}}, Products: []*Product{p}, newObs: []Obs{o}, last: map[string][2]Obs{o.ID: {{}, o}},
+				FX: FX{Date: "2026-12-24", Rates: map[string]float64{currency: map[string]float64{"USD": 1, "SEK": 10}[currency]}}}}
+	}
+	us, se := mk("pets-na", "US", "USD", 80, 13.6078, false), mk("pets-eu", "SE", "SEK", 1000, 13.6, false)
+	w, err := bridge([]*App{se, us}, t.TempDir())
+	if err != nil || len(w) != 1 || w[0].cfg.Market != "pets-world" {
+		t.Fatal(w, err)
+	}
+	dir := t.TempDir()
+	if err := w[0].publishWorld(dir); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := exec.LookPath("sqlite3"); err != nil {
+		t.Skip("no sqlite3")
+	}
+	got, err := exec.Command("sqlite3", dir+"/search.db", "select shops, regions, gap, netgap from item; select shop, price, net, tax from offer order by shop").CombinedOutput()
+	// 1000 kronor is 800 without VAT, or 80 euros: the same as in the US.
+	if want := "2|2|25|0\nSE.example|1000|800|25\nUS.example|80|80|0\n"; string(got) != strings.ReplaceAll(want, "|25\n", "|25.0\n") && !strings.HasPrefix(string(got), "2|2|25.0|0.0") {
+		t.Errorf("%s", got)
+	}
+	if one, _ := bridge([]*App{se}, t.TempDir()); len(one) != 0 {
+		t.Error("one region needs no bridge")
 	}
 }

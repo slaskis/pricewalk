@@ -55,10 +55,11 @@ A market is a topic in a region. Copy `config/pets.json` to, say, `config/coffee
 
 Patterns are matched without accents, so write `hundbadd` for `hundbädd`. In German and Swedish, product words are often glued together: `\\w*rolle` catches `Spinnrolle`.
 
-For a new country, add it to a region with its currency, and to `countryNames` and `language` in the code. Its words for cart, account, used and pack belong in `extract.go`.
+For a new country, add it to a region with its currency, and to `countryNames` and `language` in the code. Its VAT rates go in `vat.go`. When a rate changes, add a step there with its date and leave the old one, so that past prices keep theirs. Its words for cart, account, used and pack belong in `extract.go`.
 
 Optional config for topics that need it:
 
+- `vat` on a category: `food` or `petfood`, for goods with their own VAT rate.
 - `contents`: true for goods sold by weight or volume, so that "12 kg" counts as a pack size.
 - `exclude`: a pattern for product names to leave out.
 - `ignore`: words, such as platform names, that say nothing about which product it is.

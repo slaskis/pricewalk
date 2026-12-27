@@ -349,9 +349,10 @@
   "host": "www.dyrebutikk.no",
   "country": "NO",
   "currency": "NOK",
-  "status": "rejected",
+  "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-27",
+  "net": true
  },
  {
   "host": "www.mittdyr.no",

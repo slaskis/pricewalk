@@ -42,15 +42,18 @@ var (
 		{"condition", "string", "new, used, refurbished or open box. new also means not stated"},
 		{"added", "date", "When we began to follow it"},
 		{"active", "boolean", "false once it has disappeared from the shop"},
+		{"vat_added", "boolean", "true if the shop shows prices without VAT, so that we added it"},
 	}
 	priceCols = []column{
 		{"offer_id", "string", ""},
 		{"date", "date", "UTC"},
-		{"price", "number", "In the offer's currency, as listed, before shipping. Prices in Europe include VAT, prices in the US and Canada exclude tax"},
+		{"price", "number", "In the offer's currency, before shipping. With VAT in Europe, before sales tax in the US and Canada"},
 		{"pack_size", "number", "Items, length or weight in the pack, if the name says so"},
 		{"pack_unit", "string", "pc, yd, m, kg or l"},
 		{"in_stock", "boolean", ""},
 		{"source", "string", "live, or commoncrawl for old copies of the page"},
+		{"vat_rate", "number", "VAT in percent on that date, from the country's official rates for this kind of goods. Our calculation, not the shop's statement"},
+		{"price_without_tax", "number", "price without that VAT"},
 	}
 	indexCols = []column{
 		{"date", "date", "UTC"},
@@ -59,6 +62,7 @@ var (
 		{"coicop", "string", "COICOP 2018 sub-class"},
 		{"index", "number", "100 on the first date of the series"},
 		{"products", "integer", "Products behind the value"},
+		{"index_without_tax", "number", "The same index from prices without tax. It only differs once a rate has changed"},
 	}
 )
 
@@ -94,7 +98,8 @@ func (c *Config) coicop(category string) string {
 
 // writeDataset publishes everything a market knows as plain CSV, zipped with its
 // method, licence and column descriptions.
-func writeDataset(dir, market, today string, cfg *Config, st *Store, obs []Obs, series []Series) error {
+func writeDataset(dir, market, today string, cfg *Config, st *Store, obs []Obs, series, net []Series) error {
+	bare := st.netShops()
 	match := map[string]string{}
 	for _, g := range groups(cfg, st) {
 		id := ""
@@ -117,14 +122,14 @@ func writeDataset(dir, market, today string, cfg *Config, st *Store, obs []Obs, 
 			known[vid] = true
 			offers = append(offers, []string{offerID(vid), cmp.Or(match[vid], offerID(vid)), p.Host, p.Country, p.Currency,
 				"https://" + p.Host + p.Path, p.Name, p.Brand, v.Label, v.GTIN, v.MPN, p.Category, cfg.coicop(p.Category),
-				cmp.Or(v.Cond, "new"), p.Added, strconv.FormatBool(p.Retired == "" && !v.Gone)})
+				cmp.Or(v.Cond, "new"), p.Added, strconv.FormatBool(p.Retired == "" && !v.Gone), strconv.FormatBool(bare[p.Host])})
 		}
 	}
 	slices.SortFunc(offers[1:], func(a, b []string) int { return cmp.Or(cmp.Compare(a[5], b[5]), cmp.Compare(a[0], b[0])) })
 
 	prices := [][]string{header(priceCols)}
 	for _, o := range obs {
-		if !known[o.ID] {
+		if !known[o.ID] || o.made {
 			continue
 		}
 		size, src := "", "live"
@@ -134,13 +139,13 @@ func writeDataset(dir, market, today string, cfg *Config, st *Store, obs []Obs, 
 		if o.Src == "cc" {
 			src = "commoncrawl"
 		}
-		prices = append(prices, []string{offerID(o.ID), o.Date, num(o.Price), size, o.Unit, strconv.FormatBool(!o.Out), src})
+		prices = append(prices, []string{offerID(o.ID), o.Date, num(o.Price), size, o.Unit, strconv.FormatBool(!o.Out), src, num(o.Tax), num(round(o.Net))})
 	}
 
 	index := [][]string{header(indexCols)}
-	for _, s := range series {
-		for _, p := range s.Points {
-			index = append(index, []string{p.Date, s.Region, cmp.Or(s.Category, "ALL"), cfg.coicop(s.Category), num(p.Value), strconv.Itoa(p.N)})
+	for i, s := range series {
+		for j, p := range s.Points {
+			index = append(index, []string{p.Date, s.Region, cmp.Or(s.Category, "ALL"), cfg.coicop(s.Category), num(p.Value), strconv.Itoa(p.N), num(net[i].Points[j].Value)})
 		}
 	}
 

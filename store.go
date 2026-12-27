@@ -20,6 +20,7 @@ type Category struct {
 	Coicop string  `json:"coicop"` // only where it differs from the market's
 	Weight float64 `json:"weight"`
 	Match  string  `json:"match"`
+	VAT    string  `json:"vat"` // kind of goods, where they have their own VAT rate
 	re     *regexp.Regexp
 }
 
@@ -53,8 +54,9 @@ type Config struct {
 	Traits          map[string]string `json:"traits"`   // name -> pattern; variants must agree on all of them to match
 	Contents        bool              `json:"contents"` // sold by weight or volume, so read "12 kg" as a pack size
 
-	exclude *regexp.Regexp
-	traits  map[string]*regexp.Regexp
+	regionOf map[string]string // country -> market, where regions are compared
+	exclude  *regexp.Regexp
+	traits   map[string]*regexp.Regexp
 }
 
 func (c *Config) title() string { return c.Name + ", " + c.Region.Name }
@@ -72,6 +74,7 @@ type Shop struct {
 	Status   string `json:"status,omitempty"` // active | refused | rejected
 	Added    string `json:"added,omitempty"`
 	Read     string `json:"read,omitempty"`     // last day all its products were revisited
+	Net      bool   `json:"net,omitempty"`      // shows prices without VAT
 	Refusals int    `json:"refusals,omitempty"` // consecutive runs turned away
 	DryRuns  int    `json:"dry_runs,omitempty"` // runs without finding any product
 	Query    string `json:"query,omitempty"`    // added to every URL, such as country=CA
@@ -118,6 +121,11 @@ type Obs struct {
 	Unit     string  `json:"u,omitempty"`
 	Out      bool    `json:"out,omitempty"`
 	Src      string  `json:"s,omitempty"` // "cc" for Common Crawl, empty for live
+
+	Net  float64 `json:"-"` // without tax; see withTax
+	Tax  float64 `json:"-"` // percent
+	Calc bool    `json:"-"` // the shop shows Net, and we added the tax
+	made bool    // repeated on the day of a tax change
 }
 
 type Store struct {

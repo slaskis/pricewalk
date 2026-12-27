@@ -15,6 +15,7 @@
   <select name="shop" aria-label="Shop"></select>
   <select name="cond" aria-label="Condition"></select>
   <select name="cur" aria-label="Show prices in"></select>
+  <select name="tax" aria-label="Tax"><option value="listed">As listed</option><option value="ex">Without tax</option></select>
   <select name="sort" aria-label="Sort by">
     <option value="">Best match</option><option value="cheap">Cheapest first</option><option value="gap">Biggest gap between shops</option><option value="drop">Biggest price drop</option>
   </select>
@@ -34,10 +35,13 @@ const fail = e => { $('#count').textContent = 'The prices could not be loaded. R
 const get = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw Error(u + ' ' + r.status); return r };
 const url = new URLSearchParams(location.search);
 
-let db, rates = {}, shown, timer;
+let db, rates = {}, shown, timer, markets, usual, foot; // usual: the tax setting a market starts with
 const rows = (sql, bind = []) => db.exec({ sql, bind: bind.length ? bind : undefined, rowMode: 'object', returnValue: 'resultRows' });
 const money = (v, c) => v.toLocaleString('en', { style: 'currency', currency: c });
-const conv = o => o.cur == f.cur.value ? o.price : o.eur && rates[f.cur.value] ? o.eur * rates[f.cur.value] : null;
+const ex = () => !f.tax.hidden && f.tax.value == 'ex';
+const val = o => ex() ? o.net : o.price, eur = o => ex() ? o.neteur : o.eur; // one offer
+const P = () => ex() ? 'o.net' : 'o.price', E = () => ex() ? 'o.neteur' : 'o.eur'; // the same in SQL
+const conv = o => o.cur == f.cur.value ? val(o) : eur(o) && rates[f.cur.value] ? eur(o) * rates[f.cur.value] : null;
 
 async function open() {
   const m = f.m.value;
@@ -50,8 +54,11 @@ async function open() {
   const curs = rows('select cur, count(*) n from offer group by cur order by n desc').map(r => r.cur);
   options(f.cur, curs.map(c => [c, 'In ' + c]), url.get('cur') || curs[0]);
   f.cur.hidden = curs.length < 2 || !curs.every(c => rates[c]);
-  $('nav a').search = '?m=' + encodeURIComponent(m);
-  $('#foot').replaceChildren(`Updated ${nice(meta.updated)}. Prices ${meta.tax}, before shipping.` + (f.cur.hidden ? ' ' : ` Converted at the ECB rate of ${nice(meta.fx_date)}. `),
+  f.tax.hidden = !rows('select max(tax) t from offer')[0].t;
+  usual = markets.find(x => x.id == m).world ? 'ex' : 'listed';
+  f.tax.value = url.get('tax') || usual;
+  if (!markets.find(x => x.id == m).world) $('nav a').search = '?m=' + encodeURIComponent(m);
+  foot = () => $('#foot').replaceChildren(`Updated ${nice(meta.updated)}. ` + (ex() ? 'Prices without tax, before shipping. For European shops we take off VAT at the country\u2019s official rate, so small errors are possible.' : `Prices ${meta.tax}, before shipping.`) + (f.cur.hidden ? ' ' : ` Converted at the ECB rate of ${nice(meta.fx_date)}. `),
     el('a', { href: m + '/search.db', download: m + '.db' }, `Download the SQLite database (${(n / 1e6).toFixed(1)} MB)`), '.');
   for (const k of ['cat', 'shop', 'cond']) options(f[k], [[url.get(k) || '', '']], url.get(k) || ''); // draw() fills these in
   form.hidden = false;
@@ -71,8 +78,8 @@ function conditions() {
   if (f.cat.value) c.cat = ['i.cat = ?', f.cat.value];
   if (f.shop.value) c.shop = ['o.shop = ?', f.shop.value];
   if (f.cond.value) c.cond = ['o.cond = ?', f.cond.value];
-  if (f.min.value) c.min = [rate ? `o.eur * ${rate} >= ?` : 'o.price >= ?', +f.min.value - .005];
-  if (f.max.value) c.max = [rate ? `o.eur * ${rate} <= ?` : 'o.price <= ?', +f.max.value + .005];
+  if (f.min.value) c.min = [rate ? `${E()} * ${rate} >= ?` : P() + ' >= ?', +f.min.value - .005];
+  if (f.max.value) c.max = [rate ? `${E()} * ${rate} <= ?` : P() + ' <= ?', +f.max.value + .005];
   if (f.multi.checked) c.multi = ['i.shops > 1'];
   if (f.stock.checked) c.stock = ['o.out = 0'];
   return c;
@@ -87,37 +94,40 @@ function facet(name, col, all, c, label = v => v) {
   if (value && !list.some(r => r.v == value)) list.push({ v: value, n: 0 });
   options(f[name], [['', all], ...list.map(r => [r.v, `${label(r.v)} (${r.n})`])], value);
 }
+const country = c => new Intl.DisplayNames('en', { type: 'region' }).of(c);
 const cap = s => s[0].toUpperCase() + s.slice(1), bare = s => s.replace(/^www\./, '');
 
 function draw() {
+  foot();
   const c = conditions(), [w, b] = where(c);
   facet('cat', 'i.cat', 'All categories', c, cap);
   facet('shop', 'o.shop', 'All shops', c, bare);
   facet('cond', 'o.cond', 'New and used', c, cap);
   f.cond.hidden = rows('select count(distinct cond) n from offer')[0].n < 2;
-  const order = { cheap: 'lo is null, lo', gap: 'i.gap desc', drop: 'fall is null, fall' }[f.sort.value] || (c.q ? 'best' : 'i.shops desc');
+  const order = { cheap: 'lo is null, lo', gap: (ex() ? 'i.netgap' : 'i.gap') + ' desc', drop: 'fall is null, fall' }[f.sort.value] || (c.q ? 'best' : 'i.regions desc, i.shops desc');
   const n = rows(`select count(distinct o.item) n ${w}`, b)[0].n;
   const ranked = c.q && !f.sort.value; // rank the text hits once, not per offer
-  const hits = rows(`${ranked ? 'with hit(id, r) as materialized (select rowid, rank from fts where fts match ?) ' : ''}select i.*, count(distinct o.shop) here, count(distinct o.row) vars, min(o.eur) lo, max(o.eur) hi, min(o.price) lop, max(o.price) hip, min(o.cur) cur,
+  const hits = rows(`${ranked ? 'with hit(id, r) as materialized (select rowid, rank from fts where fts match ?) ' : ''}select i.*, count(distinct o.shop) here, count(distinct o.row) vars, min(${E()}) lo, max(${E()}) hi, min(${P()}) lop, max(${P()}) hip, min(o.cur) cur,
     min(case when o.was > o.price then o.price / o.was end) fall, ${ranked ? 'min(hit.r)' : '0'} best ${ranked ? w.replace('from offer o', 'from hit join offer o on o.id = hit.id') : w} group by i.id order by ${order}, i.shops desc, i.name collate nocase limit ${shown}`, ranked ? [c.q[1], ...b] : b);
   $('#count').textContent = n ? plural(n, 'product') : !rows('select count(*) n from item')[0].n ? 'Still gathering prices for this market.' : f.multi.checked ? 'Nothing found in two or more shops. Untick that box to see every product.' : 'Nothing found. Try fewer words or filters.';
   $('#list').replaceChildren(...hits.map(h => item(h, w, b)), ...(n > shown ? [el('button', { type: 'button', onclick: () => { shown += 40; draw() } }, 'Show more')] : []));
   const on = Object.keys(c).filter(k => k != 'q').length;
   $('#more').textContent = on ? `Filters (${on})` : 'Filters';
   const q = new URLSearchParams();
-  for (const [k, v] of new FormData(form)) if (v && !(k == 'cur' && v == f.cur.options[0].value)) q.set(k, v == 'on' ? '1' : v);
+  for (const [k, v] of new FormData(form)) if (v && !(k == 'cur' && v == f.cur.options[0].value) && !(k == 'tax' && (v == usual || f.tax.hidden))) q.set(k, v == 'on' ? '1' : v);
   history.replaceState(null, '', '?' + q);
 }
 function item(h, w, b) {
   const r = rates[f.cur.value], lo = r && h.lo ? h.lo * r : h.lop, hi = r && h.hi ? h.hi * r : h.hip, cur = r && h.lo ? f.cur.value : h.cur;
   const note = [plural(h.here, 'shop'), plural(h.vars, 'variant')];
-  if (f.sort.value == 'gap' && h.gap >= 1) note.push(`${Math.round(h.gap)}% apart`);
+  const gap = ex() ? h.netgap : h.gap;
+  if (f.sort.value == 'gap' && gap >= 1) note.push(`${Math.round(gap)}% apart`);
   if (f.sort.value == 'drop' && h.fall) note.push(`down ${Math.round((1 - h.fall) * 100)}%`);
   const d = el('details', {}, el('summary', {}, el('span', {}, h.name, el('small', { className: 'soft' }, note.join(', '))),
     el('span', {}, money(lo, cur) + (hi - lo > .005 ? ' to ' + money(hi, cur) : ''))));
   d.ontoggle = () => {
     if (!d.open || d.children.length > 1) return;
-    const offers = rows('select o.*, (select min(price) from price where offer = o.id) low from offer o where item = ? order by row, price', [h.id]);
+    const offers = rows('select o.*, (select min(price) from price where offer = o.id) low from offer o where item = ? order by row, ' + P(), [h.id]);
     for (const o of offers) if (o.low < o.price - .005) o.lowDay = rows('select max(day) d from price where offer = ? and price = ?', [o.id, o.low])[0].d;
     const match = new Set(rows(`select distinct o.row r ${w}${w.includes(' where ') ? ' and' : ' where'} o.item = ?`, [...b, h.id]).map(x => x.r));
     const total = new Set(offers.map(o => o.row)).size, box = el('div');
@@ -128,9 +138,9 @@ function item(h, w, b) {
   return d;
 }
 function table(offers) {
-  const cols = [...new Set(offers.map(o => o.shop))], by = Map.groupBy(offers, o => o.row);
+  const cols = [...new Set(offers.map(o => o.shop))], land = Object.fromEntries(offers.map(o => [o.shop, o.country])), lands = new Set(Object.values(land)).size > 1, by = Map.groupBy(offers, o => o.row);
   const units = { pc: 'piece', yd: 'yard', m: 'metre', kg: 'kg', l: 'litre' };
-  return el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Variant'), ...cols.map(s => el('th', {}, bare(s))))),
+  return el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Variant'), ...cols.map(s => el('th', {}, bare(s), ...(lands ? [el('small', {}, country(land[s]))] : []))))),
     el('tbody', {}, ...[...by.values()].map(os => {
       const buy = os.filter(o => !o.out && conv(o) != null), low = new Set(buy.map(o => o.shop)).size > 1 ? Math.min(...buy.map(conv)) : null;
       return el('tr', {}, el('td', {}, os[0].label || 'Standard', ...(os[0].cond != 'new' ? [el('small', {}, cap(os[0].cond))] : [])), ...cols.map(s => {
@@ -139,11 +149,14 @@ function table(offers) {
         const v = conv(o), best = low != null && !o.out && v != null && v == low && buy.some(x => conv(x) > low + .005), notes = [];
         if (best) notes.push('lowest');
         if (o.out) notes.push('out of stock');
-        if (o.cur != f.cur.value && v != null) notes.push(money(o.price, o.cur));
+        const net = p => ex() ? p * o.net / o.price : p; // older prices, at today's rate
+        if (o.cur != f.cur.value && v != null) notes.push(money(val(o), o.cur));
+        if (ex() && o.tax) notes.push(`${money(o.price, o.cur)} with ${o.tax}% VAT`);
+        if (!ex() && o.calc) notes.push(`shop shows ${money(o.net, o.cur)} without VAT`);
         if (o.qty && o.qty != 1 && v != null) notes.push(`${(v / o.qty).toLocaleString('en', { style: 'currency', currency: f.cur.value, maximumFractionDigits: 3 })} per ${units[o.unit]}`);
-        if (o.was) notes.push(`${o.price > o.was ? 'up' : 'down'} from ${money(o.was, o.cur)}, ${nice(o.since)}`);
-        if (o.lowDay) notes.push(`was ${money(o.low, o.cur)} on ${nice(o.lowDay)}`);
-        return el('td', { className: best ? 'low' : o.out ? 'out' : '' }, el('a', { href: o.url, rel: 'nofollow noopener' }, v != null ? money(v, f.cur.value) : money(o.price, o.cur)), ...notes.map(t => el('small', {}, t)));
+        if (o.was) notes.push(`${o.price > o.was ? 'up' : 'down'} from ${money(net(o.was), o.cur)}, ${nice(o.since)}`);
+        if (o.lowDay) notes.push(`was ${money(net(o.low), o.cur)} on ${nice(o.lowDay)}`);
+        return el('td', { className: best ? 'low' : o.out ? 'out' : '' }, el('a', { href: o.url, rel: 'nofollow noopener' }, v != null ? money(v, f.cur.value) : money(val(o), o.cur)), ...notes.map(t => el('small', {}, t)));
       }));
     }))));
 }
@@ -156,7 +169,7 @@ form.addEventListener('input', e => {
   timer = setTimeout(draw, e.target.type == 'search' || e.target.type == 'number' ? 120 : 0);
 });
 try {
-  const markets = await (await get('markets.json')).json();
+  markets = await (await get('markets.json')).json();
   options(f.m, markets.map(m => [m.id, m.name]), url.get('m') || markets.reduce((a, b) => b.products > a.products ? b : a).id);
   f.m.hidden = markets.length < 2;
   for (const k of ['q', 'sort', 'min', 'max']) if (url.has(k)) f[k].value = url.get(k);

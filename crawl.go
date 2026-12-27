@@ -4,14 +4,13 @@ import (
 	"cmp"
 	"context"
 	"errors"
-	"math"
 	"math/rand/v2"
-	"slices"
 	"strings"
 	"sync"
 )
 
 type App struct {
+	parts []*App // the regions, when this compares them
 	cfg   *Config
 	st    *Store
 	f     *Fetcher
@@ -398,44 +397,4 @@ func (a *App) explore(ctx context.Context, s *Shop, panel []*Product) (w walk) {
 		}
 	}
 	return w
-}
-
-// Standard VAT rates where shops must show consumers prices with VAT.
-var vat = map[string]float64{"DE": .19, "DK": .25, "GB": .2, "NL": .21, "NO": .25, "SE": .25}
-
-// dropNetShops rejects shops whose pages carry prices without VAT, which can't
-// be compared with the rest. They give themselves away: 832.50 is an odd price,
-// but with 20% VAT it is 999.
-func (a *App) dropNetShops() {
-	round := func(p float64, currency string) bool {
-		cents := int(math.Round(p*100)) % 100
-		return cents == 0 || (currency == "EUR" || currency == "GBP") && slices.Contains([]int{50, 90, 95, 98, 99}, cents)
-	}
-	for _, s := range a.st.Shops {
-		rate := vat[s.Country]
-		if rate == 0 || s.Status != "active" {
-			continue
-		}
-		var own []*Product
-		n, net := 0, 0
-		for _, p := range a.st.Products {
-			if p.Host != s.Host || p.Retired != "" || len(p.Variants) == 0 {
-				continue
-			}
-			own = append(own, p)
-			if o := a.st.last[p.VID(p.Variants[0])][1]; o.Price > 0 {
-				n++
-				if !round(o.Price, s.Currency) && round(o.Price*(1+rate), s.Currency) {
-					net++
-				}
-			}
-		}
-		if n >= 20 && float64(net) > .4*float64(n) {
-			a.logf("%s: prices look like they exclude VAT, leaving it out", s.Host)
-			s.Status = "rejected"
-			for _, p := range own {
-				p.Retired = a.today
-			}
-		}
-	}
 }
