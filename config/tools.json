@@ -14,7 +14,7 @@
   },
   "categories": [
     {"name": "Batteries and chargers", "weight": 1, "match": "\\b(batter(y|ies)( packs?)?|batteries?|chargers?|chargeurs?|starter kits?|akkus?|ersatzakku|ladegerate?|batteri(er)?|batteripakker?|batteripack|laddare|ladere?|accu'?s?|accupacks?|opladers?|starterset)$"},
-    {"name": "Combo kits", "weight": 1, "match": "\\b(combo kits?|(\\d+)[- ]?(tool|piece|pc) (combo|kit)|twin ?packs?|combi kits?|packs? outils?|coffrets?|\\w*maschinenset|verktygspaket|maskinpakke|maskinsett?|combosets?|powerpack)\\b"},
+    {"name": "Combo kits", "weight": 1, "match": "\\b(combo kits?|(\\d+)[- ]?(tool|piece|pc) (combo|kit)|twin ?packs?|combi kits?|packs? outils?|\\w*maschinenset|verktygspaket|maskinpakke|maskinsett?|combosets?|powerpack)\\b"},
     {"name": "Drills and drivers", "weight": 2, "match": "\\b(drills?|drill drivers?|impact (drivers?|wrench(es)?)|hammer drills?|rotary hammers?|screwdrivers?|combi drills?|perceuses?|visseuses?|perforateurs?|boulonneuses?|cles? a chocs?|\\w*bohrmaschinen?|\\w*schrauber|\\w*bohrhammer|\\w*skruvdragare|\\w*borrmaskin(er)?|\\w*borrhammare|\\w*mutterdragare|\\w*skrutrekker|\\w*drill|\\w*bormaskiner?|\\w*boremaskine?r?|\\w*skruemaskiner?|\\w*borhammer|\\w*boormachines?|\\w*schroefmachines?|\\w*boorhamers?|slagmoersleutels?)\\b"},
     {"name": "Saws", "weight": 1.5, "match": "\\b(\\w* ?saws?|scies?|\\w*sagen?|\\w*sag(ar)?|\\w*save?|\\w*sager|\\w*zagen?|\\w*zaag|jigsaws?)\\b"},
     {"name": "Sanders and grinders", "weight": 1.5, "match": "\\b(sanders?|(angle|bench|die)? ?grinders?|polishers?|ponceuses?|meuleuses?|polisseuses?|\\w*schleifer|\\w*slipmaskin(er)?|\\w*slip|\\w*sliper?|\\w*slibere?|\\w*vinkelsliber|\\w*schuurmachines?|\\w*slijpers?|\\w*slijptol(len)?|\\w*excenterslip)\\b"},

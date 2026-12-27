@@ -177,7 +177,7 @@ var (
 	}{
 		{"refurbished", regexp.MustCompile(`(?i)\b(refurb\w*|generaluberholt\w*|wiederaufbereitet\w*|rekonditionera[dt]\w*|renoverad\w*|reconditionne\w*|renewed|recertified|reconditioned|RefurbishedCondition)\b`)},
 		{"open box", regexp.MustCompile(`(?i)\b(open[- ]box|ex[- ]display|b-ware|fyndvara|demoex(emplar)?|vorfuhr\w*|deballe\w*)\b`)},
-		{"used", regexp.MustCompile(`(?i)\b(used|begagna[dt]\w*|gebraucht\w*|brukt|brugt|gebruikt|tweedehands|occasion|seconde[- ]main|pre[- ]?(owned|played|loved)|second[- ]?hand|loose (cart\w*|disc|disk)|complete in box|cib|(cart|cartridge|disc|disk|game) only|no (box|manual|case)|UsedCondition|DamagedCondition)\b`)},
+		{"used", regexp.MustCompile(`(?i)\b(used|begagna[dt]\w*|gebraucht\w*|brukt|brugt|gebruikt|tweedehands|d.occasion|seconde[- ]main|pre[- ]?(owned|played|loved)|second[- ]?hand|loose (cart\w*|disc|disk)|complete in box|cib|(cart|cartridge|disc|disk|game) only|no (box|manual|case)|UsedCondition|DamagedCondition)\b`)},
 	}
 )
 

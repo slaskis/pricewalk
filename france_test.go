@@ -26,6 +26,9 @@ func TestFrance(t *testing.T) {
 		{"tools-eu", "Bosch Perceuse visseuse 18V", "Drills and drivers"},
 		{"tools-eu", "Makita Scie circulaire 18V", "Saws"},
 		{"tools-eu", "DeWalt Meuleuse d'angle", "Sanders and grinders"},
+		{"coffee-eu", "The Espresso - Medium Roast 500g", "Beans and ground"},
+		{"audio-eu", "Soundbar supports Dolby Atmos", "Soundbars"},
+		{"tools-eu", "Bosch Perceuse visseuse 18V coffret", "Drills and drivers"},
 		{"toys-eu", "Asmodee Jeu de société Catan", "Board games"},
 		{"toys-eu", "Jellycat Peluche Lapin", "Dolls and soft toys"},
 	} {
@@ -40,12 +43,25 @@ func TestFrance(t *testing.T) {
 			t.Errorf("%s %q: excluded", c[0], c[1])
 		}
 	}
+	for _, c := range [][2]string{
+		{"coffee-eu", "Thé vert bio 100g"},
+		{"audio-eu", "Support mural enceinte Sonos"},
+		{"appliances-eu", "Bosch Opvaskemaskine"},
+	} {
+		cfg, err := loadMarket(c[0])
+		if err != nil {
+			t.Fatal(err)
+		}
+		if cfg.exclude == nil || !cfg.exclude.MatchString(fold(c[1])) {
+			t.Errorf("%s %q: expected excluded", c[0], c[1])
+		}
+	}
 	for in, want := range map[string]bool{"FR /fr/x": false, "FR /fr-fr/x": false, "FR /fr-be/x": true, "FR /en/x": true} {
 		if got := foreign(in[:2], in[3:]); got != want {
 			t.Errorf("%s: %v", in, got)
 		}
 	}
-	for in, want := range map[string]string{"Reconditionné": "refurbished", "Déballé": "open box", "Occasion": "used", "Seconde main": "used", "Neuf": ""} {
+	for in, want := range map[string]string{"Reconditionné": "refurbished", "Déballé": "open box", "D'occasion": "used", "Special Occasion Blend": "", "Seconde main": "used", "Neuf": ""} {
 		if got := condition(in, "X", "/x", ""); got != want {
 			t.Errorf("%s: %q", in, got)
 		}
