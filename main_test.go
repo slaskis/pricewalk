@@ -886,8 +886,8 @@ func BenchmarkLexicon(b *testing.B) {
 
 func TestForeign(t *testing.T) {
 	for in, want := range map[string]bool{"DE /en/product/1": true, "DE /produkt/1": false, "SE /se/x": false, "SE /no/x": true, "SE /sv-se/x": false, "CA /en-us/x": true,
-		"CA /en-ca/x": false, "CA /fr/x": true, "US /products/x": false, "GB /uk": false, "GB /tv/x": false,
-		"AT /at/x": false, "AT /de-at/x": false, "AT /de/x": false, "AT /en/x": true,
+		"CA /en-ca/x": false, "CA /fr/x": true, "US /products/x": false, "US /co-op/x": false, "GB /uk": false, "GB /en-uk/x": false, "GB /tv/x": false,
+		"AT /at/x": false, "AT /de-at/x": false, "AT /at-de/x": false, "AT /de/x": false, "AT /de-de/x": true, "AT /en/x": true,
 		"IE /ie/x": false, "IE /en-ie/x": false, "IE /en-gb/x": true, "IE /de/x": true} {
 		if got := foreign(in[:2], in[3:]); got != want {
 			t.Errorf("%s: %v", in, got)
