@@ -28,7 +28,7 @@ The Open Price Index is an experimental price index for everyday goods, built fr
 - Pack sizes are used where the name states them, so a smaller pack at the same price is a rise. For pet supplies that includes weight and volume. When only the size changes, and by more than three times, it was almost certainly read wrong before, so the product starts over instead of moving the index.
 - Used, refurbished and open-box offers are in the data but not in the index.
 - The band around each value shows how much it rests on the shops and products we happened to find. We compute the index 100 more times with random weights for shops and for products within them, and show the middle 90%. It doesn't cover what all our shops have in common, such as allowing crawlers.
-- A chained index can drift when products join between a sale and its end. As a check, each category's last value is also computed by fitting all months at once (time-product dummies), which drifts less. It is `fitted` in `index.json`. On 27 December 2026 the largest gap was 1.8 points, inside the band.
+- A chained index can drift when products join between a sale and its end. As a check, each category's last value is also computed by fitting all months at once (time-product dummies), which drifts less. It is `fitted` in `index.json`. On 27 December 2026 the largest gap was 7.7 points, for puzzles in Europe: 122.4 chained and 130.1 fitted, with a band from 104 to 142. Many of one Dutch shop's archived prices were about 60% below today's, which looks like an old sale. The next largest gap was 2.2 points.
 
 ## Next to official statistics
 
