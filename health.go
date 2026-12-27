@@ -72,8 +72,13 @@ func replay(cfg *Config, products []*Product, obs []Obs, now []Series, today str
 // ratio on the last day. That is a sale on everything, or a shop that began to
 // leave out VAT or to show another currency. Each step is far too small for the
 // guard on single prices.
+//
+// It also compares a new shop's first live prices with its last archived ones.
+// There one ratio for many products means an old sale, or prices we read wrong,
+// and the index takes it for a rise or a fall. Few archived pages are as old as
+// each other, so fewer products have to agree, and less exactly. Archived pages
+// can be read some days after the first live ones, hence the week.
 func lockstep(products []*Product, obs []Obs) (out []string) {
-	const enough, share, same = 8, .4, .01
 	day := ""
 	for _, o := range obs {
 		if o.Src == "" && !o.made {
@@ -90,42 +95,67 @@ func lockstep(products []*Product, obs []Obs) (out []string) {
 			byID[p.VID(v)] = p
 		}
 	}
-	prev, moved := map[string]Obs{}, map[string]map[*Product]float64{}
+	prev, old := map[string]Obs{}, map[string]Obs{}
+	moved, since := map[string]map[*Product]float64{}, map[string]map[*Product]float64{}
+	add := func(to map[string]map[*Product]float64, p *Product, ratio float64) {
+		if to[p.Host] == nil {
+			to[p.Host] = map[*Product]float64{}
+		}
+		to[p.Host][p] = math.Log(ratio) // one vote per product
+	}
 	for _, o := range obs {
 		p := byID[o.ID]
-		if p == nil || o.Src != "" || o.made {
+		if p == nil || o.made {
 			continue
 		}
-		if q, ok := prev[o.ID]; ok && o.Date == day && q.Price != o.Price {
-			if moved[p.Host] == nil {
-				moved[p.Host] = map[*Product]float64{}
+		if o.Src != "" {
+			old[o.ID] = o
+			continue
+		}
+		if q, ok := prev[o.ID]; ok {
+			if o.Date == day && q.Price != o.Price {
+				add(moved, p, o.Price/q.Price)
 			}
-			moved[p.Host][p] = math.Log(o.Price / q.Price) // one vote per product
+		} else if q, ok := old[o.ID]; ok && q.Currency == o.Currency && daysSince(o.Date, day) < 7 {
+			add(since, p, o.Price/q.Price)
 		}
 		prev[o.ID] = o
 	}
 	for host, m := range moved {
-		var r []float64
-		for _, v := range m {
-			r = append(r, v)
-		}
-		slices.Sort(r)
-		best, at := 0, 0.0
-		for i, j := 0, 0; j < len(r); j++ {
-			for r[j]-r[i] > same {
-				i++
-			}
-			if j-i+1 > best {
-				best, at = j-i+1, r[(i+j)/2]
-			}
-		}
-		if best >= enough && float64(best) >= share*float64(size[host]) {
+		if n, by := inStep(m, .01); n >= 8 && float64(n) >= .4*float64(size[host]) {
 			out = append(out, fmt.Sprintf("%s: %d of %d products moved by about %+.0f%% on %s. A sale, or do we read its prices wrong?",
-				host, best, size[host], (math.Exp(at)-1)*100, day))
+				host, n, size[host], by, day))
+		}
+	}
+	for host, m := range since {
+		if n, by := inStep(m, .02); n >= 8 && float64(n) >= .25*float64(len(m)) {
+			out = append(out, fmt.Sprintf("%s: %d of %d products with an archived price are now about %+.0f%% from it. An old sale, or do we read its prices wrong?",
+				host, n, len(m), by))
 		}
 	}
 	slices.Sort(out)
 	return out
+}
+
+// inStep counts the products that moved by the same ratio, give or take, and
+// says how much that was in percent. Prices that stayed don't count.
+func inStep(m map[*Product]float64, same float64) (best int, percent float64) {
+	var r []float64
+	for _, v := range m {
+		if v != 0 {
+			r = append(r, v)
+		}
+	}
+	slices.Sort(r)
+	for i, j := 0, 0; j < len(r); j++ {
+		for r[j]-r[i] > same {
+			i++
+		}
+		if j-i+1 > best {
+			best, percent = j-i+1, (math.Exp(r[(i+j)/2])-1)*100
+		}
+	}
+	return best, percent
 }
 
 // HealthReport is written to health.json at publish time so thin countries,
