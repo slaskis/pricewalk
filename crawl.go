@@ -316,7 +316,7 @@ type walk struct {
 	err                    error
 }
 
-// explore is a loaded-dice walk over the shop's own links. Each step draws a
+// explore is a loaded-dice walk over the shop's own links and sitemap. Each step draws a
 // handful at random and takes the most promising: links that look like products
 // other shops sell, then ones found deep in the shop, then category names.
 func (a *App) explore(ctx context.Context, s *Shop, panel []*Product) (w walk) {
@@ -366,7 +366,21 @@ func (a *App) explore(ctx context.Context, s *Shop, panel []*Product) (w walk) {
 		if err != nil {
 			continue
 		}
-		w.loaded++
+		if w.loaded++; w.loaded == 1 { // the front door is open, so ask for the list
+			list, score := a.listed(ctx, s, seen, rng)
+			for _, x := range list {
+				seen[x.path] = true
+				k := link{path: x.path, depth: 3, score: 3, match: score[x.path] > 0}
+				k.score += 5 * score[x.path]
+				if x.product {
+					k.score += 2
+				}
+				if a.cfg.onTopic(x.path) {
+					k.score += 3
+				}
+				pool = append(pool, k)
+			}
+		}
 		seen[path] = true
 		b := sample{path, body, l.from}
 		if a.consider(s, b) {
