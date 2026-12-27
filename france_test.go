@@ -33,6 +33,12 @@ func TestFrance(t *testing.T) {
 		{"coffee-eu", "The Espresso - Medium Roast 500g", "Beans and ground"},
 		{"audio-eu", "Soundbar supports Dolby Atmos", "Soundbars"},
 		{"tools-eu", "Bosch Perceuse visseuse 18V coffret", "Drills and drivers"},
+		{"appliances-eu", "Ninja Foodi Air Fryer Oven with Rotisserie", "Food preparation"},
+		{"appliances-eu", "Cuisinart Griddler Indoor BBQ Grill", "Food preparation"},
+		{"games-eu", "Warhammer 40,000: Space Marine 2 - PS5", "PlayStation"},
+		{"games-eu", "Backbone One Controller for iPhone", "Accessories"},
+		{"games-eu", "Lenovo Legion Go 8AHP2 AMD Ryzen Z2 Handheld Gaming Console", "Consoles"},
+		{"games-eu", "ASUS ROG Ally Ryzen Z1 Handheld Gaming Console", "Consoles"},
 		{"toys-eu", "Asmodee Jeu de société Catan", "Board games"},
 		{"toys-eu", "Jellycat Peluche Lapin", "Dolls and soft toys"},
 	} {
@@ -48,13 +54,26 @@ func TestFrance(t *testing.T) {
 		}
 	}
 	for _, c := range [][2]string{
+		{"appliances-eu", "Severin elektrisch barbecue tafelgrill"},
+		{"games-eu", "Total War: Warhammer III"},
+	} {
+		cfg, err := loadMarket(c[0])
+		if err != nil {
+			t.Fatal(err)
+		}
+		if cfg.exclude != nil && cfg.exclude.MatchString(fold(c[1])) {
+			t.Errorf("%s %q: should not be excluded", c[0], c[1])
+		}
+	}
+	for _, c := range [][2]string{
 		{"coffee-eu", "Thé vert bio 100g"},
 		{"audio-eu", "Support mural enceinte Sonos"},
 		{"appliances-eu", "Bosch Opvaskemaskine"},
-		{"appliances-eu", "Weber Propane Gas Grill BBQ"},
+		{"appliances-eu", "Weber Propane Gas Grill"},
 		{"appliances-eu", "Staub Cast Iron Dutch Oven"},
 		{"games-eu", "NVIDIA GeForce RTX 5070 Grafikkarte"},
-		{"games-eu", "Warhammer 40K Starter Deck Box"},
+		{"games-eu", "AMD Ryzen 7 9800X3D Processor"},
+		{"games-eu", "Warhammer AoS Starter Deck Box"},
 	} {
 		cfg, err := loadMarket(c[0])
 		if err != nil {
