@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"math/rand/v2"
+	"slices"
 	"strings"
 	"sync"
 )
@@ -19,6 +20,8 @@ type App struct {
 	rng   func(host string) *rand.Rand
 	mu    sync.Mutex // guards st and lex
 	lex   *Lexicon
+	read  int // product pages read in this run
+	low   int // those whose price is only the lowest of several
 }
 
 type sample struct{ path, body, foundOn string }
@@ -37,6 +40,7 @@ func (a *App) crawl(ctx context.Context) {
 		}
 	}
 	wg.Wait()
+	a.logf("%d of %d product pages give only the lowest of several prices", a.low, a.read)
 }
 
 // page loads a page as a local shopper would see it. Shopify shops guess the
@@ -231,6 +235,10 @@ func (a *App) record(p *Product, pg *Page, date, src string) int {
 		n++
 	}
 	if src == "" && n > 0 {
+		a.read++
+		if slices.ContainsFunc(pg.Offers, func(o Offer) bool { return o.from }) {
+			a.low++
+		}
 		p.Misses = 0
 		for i := range p.Variants {
 			p.Variants[i].Gone = !here[p.Variants[i].Key]

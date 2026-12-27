@@ -1094,3 +1094,32 @@ func TestSoldOutWaits(t *testing.T) {
 		t.Errorf("long gone: %v", got)
 	}
 }
+
+func TestAmbiguousPrices(t *testing.T) {
+	for _, c := range []struct {
+		raw, cur, shown string
+		want            float64
+	}{
+		{"1.290", "EUR", "1.290,00 €", 1290}, {"1.290", "SEK", "1&nbsp;290 kr", 1290}, {"1.290", "NOK", "1290,-", 1290},
+		{"1.290", "EUR", "1,29 €", 1.29}, {"1.290", "EUR", "1,29 € (statt 1.290 Punkte)", 1.29}, {"1.290", "EUR", "", 1.29},
+		{"149.000", "SEK", "149 kr", 149}, {"149.000", "DKK", "149,00 kr.", 149}, {"149.990", "SEK", "149,99 kr", 149.99},
+		{"12.500", "NOK", "kr 12 500", 12500}, {"1.290", "EUR", "Art. 81.290,5", 1.29}, {"1.299", "EUR", "", 1299}, {"1.290", "USD", "1.290,00", 1.29},
+	} {
+		ld := fmt.Sprintf(`<script type="application/ld+json">{"@type":"Product","name":"Mixer","offers":{"price":"%s","priceCurrency":"%s"}}</script>`, c.raw, c.cur)
+		og := fmt.Sprintf(`<meta property="og:title" content="Mixer"><meta property="product:price:amount" content="%s"><meta property="product:price:currency" content="%s">`, c.raw, c.cur)
+		for _, body := range []string{ld, og} {
+			p := extract(body+"<p>"+c.shown+"</p>", "/p/mixer", nil)
+			if p == nil || p.Offers[0].Price != c.want {
+				t.Errorf("%s %s shown as %q: %+v, want %v", c.raw, c.cur, c.shown, p, c.want)
+			}
+		}
+	}
+	p := extract(`<script type="application/ld+json">{"@type":"Product","name":"Mixer","offers":{"@type":"AggregateOffer","lowPrice":10,"highPrice":20,"priceCurrency":"EUR"}}</script>`, "/p/mixer", nil)
+	if p == nil || p.Offers[0].Price != 10 || !p.Offers[0].from {
+		t.Errorf("lowest of several: %+v", p)
+	}
+	p = extract(`<script type="application/ld+json">{"@type":"Product","name":"Mixer","offers":{"lowPrice":"999","highPrice":"1.299","priceCurrency":"EUR"}}</script>`, "/p/mixer", nil)
+	if p == nil || !p.Offers[0].from {
+		t.Errorf("999 to 1.299: %+v", p)
+	}
+}
