@@ -1175,3 +1175,39 @@ func TestMinShops(t *testing.T) {
 		t.Errorf("should start when the second shop joins: %+v", s[0].Points)
 	}
 }
+
+func TestCoffeeExcludes(t *testing.T) {
+	cfg, err := loadMarket("coffee-eu")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range []string{
+		"Aleman 2 manuell espressomaskin",
+		"NESPRESSO Vertuo Next kapselmaskin",
+		"Wilfa WSPL-3B kaffetrakter",
+		"1Zpresso K-Ultra Manuella Kaffekvarnar",
+		"Fellow Aiden precisionskaffebryggare",
+		"Durgol Swiss Koffiepad Ontkalker",
+		"Hario V60 kaffefilter 100 stk",
+		"Filterpapper för V60 Bryggare",
+		"54mm Bottomless Portafilter",
+		"Motta Espresso Tamper 58 mm",
+		"Coffee Gift Vouchers",
+	} {
+		if !cfg.exclude.MatchString(fold(s)) {
+			t.Errorf("expected excluded: %q", s)
+		}
+	}
+	for _, s := range []string{
+		"Brazil Bom Jardim Nº 397 (Replacement for Brazil Guima Nº 303)",
+		"Filter Coffee Ethiopia 500g",
+		"Lavazza Espresso Beans 1kg",
+		"Nespresso Compatible Capsules 50pk",
+		"Välsmakande bryggkaffe mellanrost 450g",
+		"Kvarnmalet kaffe 500g",
+	} {
+		if cfg.exclude.MatchString(fold(s)) {
+			t.Errorf("should not exclude: %q", s)
+		}
+	}
+}
