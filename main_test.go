@@ -628,7 +628,7 @@ func TestDataset(t *testing.T) {
 	st := &Store{Products: []*Product{a, b, junk}, last: map[string][2]Obs{}}
 	obs := []Obs{{Date: "2025-01-01", ID: a.VID(v[0]), Price: 9.5, Src: "cc"}, {Date: "2026-01-01", ID: b.VID(v[0]), Price: 12, Qty: 3, Unit: "pc", Out: true}, {Date: "2026-01-01", ID: junk.VID(v[0]), Price: 1}}
 	dir := t.TempDir()
-	if err := writeDataset(dir, "m", "2026-01-02", cfg, st, obs, []Series{{Region: "ALL", Points: []Point{{"2026-01-01", 100, 5}}}}, []Series{{Region: "ALL", Points: []Point{{"2026-01-01", 100, 5}}}}); err != nil {
+	if err := writeDataset(dir, "m", "2026-01-02", cfg, st, obs, []Series{{Region: "ALL", Points: []Point{{Date: "2026-01-01", Value: 100, N: 5}}}}, []Series{{Region: "ALL", Points: []Point{{Date: "2026-01-01", Value: 100, N: 5}}}}); err != nil {
 		t.Fatal(err)
 	}
 	z, err := zip.OpenReader(dir + "/openpriceindex-m.zip")

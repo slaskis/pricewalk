@@ -9,13 +9,16 @@ import (
 type Point struct {
 	Date  string  `json:"d"`
 	Value float64 `json:"v"`
-	N     int     `json:"n"` // products behind this step
+	N     int     `json:"n"`            // products behind this step
+	Low   float64 `json:"lo,omitempty"` // the band, where it is not just the value
+	High  float64 `json:"hi,omitempty"`
 }
 
 type Series struct {
 	Region   string  `json:"region"`
 	Category string  `json:"category"` // empty for the headline
 	Points   []Point `json:"points"`
+	Fitted   float64 `json:"fitted,omitempty"` // the last value by another method, for categories
 }
 
 type Mover struct {
@@ -109,9 +112,9 @@ func buildIndex(cfg *Config, products []*Product, obs []Obs, today string) ([]Se
 			byID[p.VID(v)] = p
 		}
 	}
-	weights := map[string]float64{}
+	share := map[string]float64{}
 	for _, c := range cfg.Categories {
-		weights[c.Name] = c.Weight
+		share[c.Name] = c.Weight
 	}
 	regions := []string{"ALL"}
 	for c := range cfg.Countries {
@@ -121,17 +124,23 @@ func buildIndex(cfg *Config, products []*Product, obs []Obs, today string) ([]Se
 
 	type cat struct {
 		level   float64
+		draws   weights
 		members map[string]bool
+		spells  map[*Product]int
+		logs    map[*Product]float64
+		snaps   []snapshot
 		out     *Series
 	}
 	var series []Series
 	var movers []Mover
+	lots := newLottery()
 	for _, region := range regions {
 		head := Series{Region: region}
 		headLevel := 0.0
+		var headDraws weights
 		cats := map[string]*cat{}
 		for _, c := range cfg.Categories {
-			cats[c.Name] = &cat{members: map[string]bool{}, out: &Series{Region: region, Category: c.Name}}
+			cats[c.Name] = &cat{members: map[string]bool{}, spells: map[*Product]int{}, logs: map[*Product]float64{}, out: &Series{Region: region, Category: c.Name}}
 		}
 		track := map[string]*tracker{}
 		hist := map[string][]Obs{} // accepted prices, for the movers list
@@ -174,6 +183,7 @@ func buildIndex(cfg *Config, products []*Product, obs []Obs, today string) ([]Se
 				isFresh[id] = true
 			}
 			sum, wsum, total := 0.0, 0.0, 0
+			var sums weights
 			for _, c := range cfg.Categories { // fixed order keeps runs identical
 				k := cats[c.Name]
 				var ids []string
@@ -183,22 +193,27 @@ func buildIndex(cfg *Config, products []*Product, obs []Obs, today string) ([]Se
 					}
 				}
 				sort.Strings(ids)
-				sums, counts := map[*Product]float64{}, map[*Product]float64{}
+				move, counts := map[*Product]float64{}, map[*Product]float64{}
 				var ps []*Product
 				for _, id := range ids {
 					p := byID[id]
 					if counts[p] == 0 {
 						ps = append(ps, p)
 					}
-					sums[p] += moved[id] // zero when carried forward
+					move[p] += moved[id] // zero when carried forward
 					counts[p]++
 				}
 				m, n := 0.0, len(ps)
 				for _, p := range ps {
-					m += sums[p] / counts[p] / float64(n)
+					move[p] /= counts[p]
+					m += move[p] / float64(n)
+					k.logs[p] += move[p]
 				}
 				for _, id := range fresh {
-					if byID[id].Category == c.Name {
+					if p := byID[id]; p.Category == c.Name {
+						if counts[p] == 0 {
+							k.spells[p]++
+						}
 						k.members[id] = true
 					}
 				}
@@ -212,31 +227,55 @@ func buildIndex(cfg *Config, products []*Product, obs []Obs, today string) ([]Se
 				size := len(alive)
 				if started && n > 0 {
 					k.level += m
-					sum += weights[c.Name] * m
-					wsum += weights[c.Name]
+					sum += share[c.Name] * m
+					wsum += share[c.Name]
+					w := lots.step(ps, move)
+					for i := range w {
+						k.draws[i] += w[i]
+						sums[i] += share[c.Name] * w[i]
+					}
 				}
 				if started || size >= cfg.MinProducts {
-					k.out.Points = append(k.out.Points, Point{date, round(100 * math.Exp(k.level)), size})
+					k.out.Points = append(k.out.Points, point(date, k.level, k.draws, size))
 					total += size
+					snap := snapshot{date, map[spell]float64{}}
+					for p := range alive {
+						snap.levels[spell{p, k.spells[p]}] = k.logs[p]
+					}
+					// The start, then the last day of each month.
+					if j := len(k.snaps) - 1; j > 0 && k.snaps[j].date[:7] == date[:7] {
+						k.snaps[j] = snap
+					} else {
+						k.snaps = append(k.snaps, snap)
+					}
 				}
 			}
 			if wsum > 0 {
 				headLevel += sum / wsum
+				for i := range sums {
+					headDraws[i] += sums[i] / wsum
+				}
 			}
 			if total > 0 {
-				head.Points = append(head.Points, Point{date, round(100 * math.Exp(headLevel)), total})
+				head.Points = append(head.Points, point(date, headLevel, headDraws, total))
 			}
 		}
 		// Prices are stored when they change, so quiet days end flat.
 		settle := func(s *Series) {
 			if n := len(s.Points); n > 0 && s.Points[n-1].Date < today {
-				s.Points = append(s.Points, Point{today, s.Points[n-1].Value, s.Points[n-1].N})
+				p := s.Points[n-1]
+				p.Date = today
+				s.Points = append(s.Points, p)
 			}
 		}
 		settle(&head)
 		series = append(series, head)
 		for _, c := range cfg.Categories {
-			settle(cats[c.Name].out)
+			k := cats[c.Name]
+			settle(k.out)
+			if len(k.out.Points) > 0 {
+				k.out.Fitted = fitted(k.snaps)
+			}
 			series = append(series, *cats[c.Name].out)
 		}
 		if region == "ALL" {
