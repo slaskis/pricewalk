@@ -47,7 +47,7 @@ All markets run in one process with one timer per shop, so a shop in several mar
 
 Shops that price by visitor location are asked for their home country, since GitHub's machines are in the US.
 
-It follows robots.txt, names itself and links to the repo, and waits at least 10 seconds between pages. A shop that turns it away is left alone for the day, and for good after three days in a row. To drop a shop, set its `status` to `refused` in `data/<market>/shops.json`. Check the terms of the shops you follow.
+It follows robots.txt, reads the sitemap that a shop publishes for search engines, names itself and links to the repo, and waits at least 10 seconds between pages. A shop that turns it away is left alone for the day, and for good after three days in a row. To drop a shop, set its `status` to `refused` in `data/<market>/shops.json`. Check the terms of the shops you follow.
 
 ## Add a market
 
