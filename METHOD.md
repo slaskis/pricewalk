@@ -30,6 +30,10 @@ The Open Price Index is an experimental price index for everyday goods, built fr
 - The band around each value shows how much it rests on the shops and products we happened to find. We compute the index 100 more times with random weights for shops and for products within them, and show the middle 90%. It doesn't cover what all our shops have in common, such as allowing crawlers.
 - A chained index can drift when products join between a sale and its end. As a check, each category's last value is also computed by fitting all months at once (time-product dummies), which drifts less. It is `fitted` in `index.json`. On 27 December 2026 the largest gap was 1.8 points, inside the band.
 
+## Next to official statistics
+
+For Germany, Denmark, the Netherlands, Norway and Sweden, the site shows Eurostat's price index (HICP, dataset [prc_hicp_minr](https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr)) for the same COICOP class. It rests on much better samples, so where the two part for long, ours is probably wrong. Its classes are often wider than our topics: sporting equipment is more than fishing gear. It is only shown beside our index, never mixed into it.
+
 ## Matching between shops
 
 Offers are matched by barcode, then by brand and maker's code, then by a language model that compares the remaining likely pairs. New and used are never matched. Editions, platforms and pack sizes must agree too, except that a shared barcode is trusted when only the wording differs and the prices are within 25%. Matching is not used in the index, so a wrong match cannot move it.
@@ -50,4 +54,4 @@ Each category has a COICOP 2018 code (a series that spans several has their comm
 
 ## Licence
 
-The data is released under CC0 1.0: use it for anything, with no conditions. Credit is welcome but not required. CC0 can only waive the rights this project itself holds. Product names and trademarks belong to their owners, and shops may hold rights of their own in their catalogues.
+Eurostat's figures are theirs, under CC BY 4.0. Everything else is ours: the data is released under CC0 1.0: use it for anything, with no conditions. Credit is welcome but not required. CC0 can only waive the rights this project itself holds. Product names and trademarks belong to their owners, and shops may hold rights of their own in their catalogues.

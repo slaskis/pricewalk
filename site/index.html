@@ -57,6 +57,17 @@ function show(data, markets, market) {
     const plot = el('div', { id: 'plot' });
     const rows = cats.filter(c => at(c).length).map(c => { const p = at(c); return el('tr', {}, el('td', {}, c || 'All categories'), el('td', {}, p.at(-1).v.toFixed(1)), el('td', {}, pct(change(p, 30))), el('td', {}, pct(change(p, 365))), el('td', {}, String(p.at(-1).n))) });
     const table = (heads, rows) => el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, ...heads.map(h => el('th', {}, h)))), el('tbody', {}, ...rows)));
+    // Eurostat's index for the same kind of goods, by country, with ours next to it.
+    const official = data.official || [], own = official.filter(o => o.category == cat), beside = own.length ? own : official.filter(o => !o.category);
+    const yardstick = () => {
+      if (!beside.length) return [];
+      const year = o => { const e = o.points.at(-1), f = o.points.find(p => p.m == (e.m.slice(0, 4) - 1) + e.m.slice(4)); return f ? (e.v / f.v - 1) * 100 : null };
+      const ours = c => { const s = series.find(s => s.region == c && s.category == (own.length ? cat : '')); return s ? change(s.points, 365) : null };
+      const month = new Date(beside[0].points.at(-1).m + '-01T00:00Z').toLocaleDateString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      return [el('h2', {}, 'Next to official statistics'),
+        table(['Country', 'Eurostat, 1 year', 'Ours, 1 year'], beside.map(o => el('tr', {}, el('td', {}, countryName(o.country)), el('td', {}, pct(year(o))), el('td', {}, pct(ours(o.country)))))),
+        el('p', { className: 'soft' }, 'Eurostat measures “' + beside[0].label.toLowerCase() + '”, which can be wider than what we follow. Its latest month is ' + month + '.' + (beside.some(o => ours(o.country) == null) ? ' Ours needs a year of prices first.' : '') + ' Source: ', el('a', { href: 'https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr' }, 'Eurostat, prc_hicp_minr'), ', our calculation of the change.')];
+    };
     const money = (v, c) => v.toLocaleString('en', { style: 'currency', currency: c });
     const moves = data.movers || [];
     app.replaceChildren(
@@ -67,6 +78,7 @@ function show(data, markets, market) {
       el('h2', {}, 'By category'), table(['Category', 'Index', '30 days', '1 year', 'Products'], rows),
       ...(moves.length ? [el('h2', {}, 'Biggest moves, last 30 days or so'), table(['Product', 'Change per unit'], moves.map(m =>
         el('tr', {}, el('td', {}, el('a', { href: m.url, rel: 'nofollow noopener' }, m.name), el('div', { className: 'soft' }, `${money(m.from, m.currency)} to ${money(m.to, m.currency)}, ${m.host}`)), el('td', {}, pct(m.pct)))))] : []),
+      ...yardstick(),
       el('h2', {}, 'How to read it'),
       el('p', {}, 'Each product is only ever compared with itself, in its own currency. Products come and go without moving the line, and a smaller pack at the same price counts as a rise.' + (vat && !net ? ' Prices include VAT. Leaving it out would give the same line, since no VAT rate has changed in this period.' : '')),
       el('p', { className: 'soft' }, `${data.products} products from ${data.shops} shops, ${data.prices.toLocaleString('en')} prices. Dates before this project began come from Common Crawl, so they are sparse and only cover products still sold when it started.`));

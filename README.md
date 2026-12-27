@@ -84,7 +84,7 @@ To add a market, give its config the right COICOP 2018 sub-class in `coicop`. A 
 
 ## Licence
 
-The code is [MIT](LICENSE). The data, meaning everything under `data/` and the published downloads, is [CC0](data/LICENSE): no conditions. CC0 only waives the rights this project holds, not any that shops may have in their own catalogues.
+The code is [MIT](LICENSE). The data, meaning everything under `data/` and the published downloads, is [CC0](data/LICENSE): no conditions. The exception is `data/official.json` and the `official` part of `index.json`, which are from Eurostat under CC BY 4.0. CC0 only waives the rights this project holds, not any that shops may have in their own catalogues.
 
 ## Search
 

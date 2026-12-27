@@ -93,13 +93,16 @@ func run(config, only, data, site, check string, crawl, hist time.Duration) erro
 			a.sortProducts(ctx)
 			a.matchProducts(ctx)
 		})
-		ctx, stop := context.WithTimeout(context.Background(), time.Minute)
+		ctx, stop := context.WithTimeout(context.Background(), 3*time.Minute)
 		if all, err := fxRates(ctx, f); err != nil {
 			log.Printf("exchange rates: %v", err)
 		} else {
 			for _, a := range apps {
 				a.st.FX = all.only(a.cfg.Countries)
 			}
+		}
+		if err := updateOfficial(ctx, f, data, today, cfgs); err != nil {
+			log.Printf("official prices: %v", err)
 		}
 		stop()
 		save()
@@ -137,8 +140,10 @@ func run(config, only, data, site, check string, crawl, hist time.Duration) erro
 			World    bool   `json:"world,omitempty"` // compares regions, and has no index
 		}
 		var list []entry
+		var official Official
+		errs = append(errs, readJSON(filepath.Join(data, "official.json"), &official))
 		for _, a := range apps {
-			if err := publish(a.cfg, a.st, filepath.Join(site, a.cfg.Market), today); err != nil {
+			if err := publish(a.cfg, a.st, &official, filepath.Join(site, a.cfg.Market), today); err != nil {
 				errs = append(errs, fmt.Errorf("publishing %s: %w", a.cfg.Market, err))
 				continue
 			}
@@ -206,13 +211,13 @@ func seeded(today string) func(string) *rand.Rand {
 	}
 }
 
-func publish(cfg *Config, st *Store, dir, today string) error {
+func publish(cfg *Config, st *Store, official *Official, dir, today string) error {
 	obs, err := st.observations()
 	if err != nil {
 		return err
 	}
 	obs = st.withTax(cfg, obs, today)
-	out := Output{Name: cfg.title(), Topic: cfg.Topic, Tax: cfg.Tax, Coicop: cfg.Coicop, Updated: today}
+	out := Output{Name: cfg.title(), Topic: cfg.Topic, Tax: cfg.Tax, Coicop: cfg.Coicop, Updated: today, Official: official.beside(cfg)}
 	hosts := map[string]bool{}
 	for _, p := range st.Products {
 		if p.Retired == "" && p.Category != unsorted {

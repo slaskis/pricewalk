@@ -16,6 +16,7 @@ type Country struct {
 	Language string               // Accept-Language header
 	Locales  string               // space-padded URL locale prefixes belonging to this country
 	Dotted   bool                 // shops often write thousands with dots, e.g. 1.299
+	HICP     bool                 // Eurostat publishes its official price index; it stopped for the UK in 2020
 	VAT      map[string][]vatStep // kind -> steps; nil for prices shown before tax
 }
 
@@ -34,27 +35,27 @@ var countries = map[string]Country{
 		VAT: map[string][]vatStep{"": {{"", 20}}, "food": {{"", 0}}}, // food here means what we follow: coffee
 	},
 	"DE": {
-		Name: "Germany", Currency: "EUR", Dotted: true,
+		Name: "Germany", Currency: "EUR", Dotted: true, HICP: true,
 		Language: "de-DE,de;q=0.9,en;q=0.5", Locales: " de ",
 		VAT: map[string][]vatStep{"": {{"", 19}}, "food": {{"", 7}}, "petfood": {{"", 7}}},
 	},
 	"DK": {
-		Name: "Denmark", Currency: "DKK", Dotted: true,
+		Name: "Denmark", Currency: "DKK", Dotted: true, HICP: true,
 		Language: "da-DK,da;q=0.9,en;q=0.5", Locales: " dk da ",
 		VAT: map[string][]vatStep{"": {{"", 25}}},
 	},
 	"NL": {
-		Name: "the Netherlands", Currency: "EUR", Dotted: true,
+		Name: "the Netherlands", Currency: "EUR", Dotted: true, HICP: true,
 		Language: "nl-NL,nl;q=0.9,en;q=0.5", Locales: " nl ",
 		VAT: map[string][]vatStep{"": {{"", 21}}, "food": {{"", 9}}},
 	},
 	"NO": {
-		Name: "Norway", Currency: "NOK", Dotted: true,
+		Name: "Norway", Currency: "NOK", Dotted: true, HICP: true,
 		Language: "nb-NO,nb;q=0.9,no;q=0.8,en;q=0.5", Locales: " no nb nn ",
 		VAT: map[string][]vatStep{"": {{"", 25}}, "food": {{"", 15}}},
 	},
 	"SE": {
-		Name: "Sweden", Currency: "SEK", Dotted: true,
+		Name: "Sweden", Currency: "SEK", Dotted: true, HICP: true,
 		Language: "sv-SE,sv;q=0.9,en;q=0.5", Locales: " se sv ",
 		VAT: map[string][]vatStep{"": {{"", 25}}, "food": {{"", 12}, {"2026-04-01", 6}, {"2028-01-01", 12}}},
 	},
