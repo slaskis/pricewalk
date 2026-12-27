@@ -147,14 +147,16 @@ func run(config, only, data, site, check string, crawl, hist time.Duration) erro
 			World    bool   `json:"world,omitempty"` // compares regions, and has no index
 		}
 		var list []entry
+		var health []MarketHealth
 		var official Official
 		errs = append(errs, readJSON(filepath.Join(data, "official.json"), &official))
 		for _, a := range apps {
-			out, err := publish(a.cfg, a.st, &official, filepath.Join(site, a.cfg.Market), today)
+			out, mh, err := publish(a.cfg, a.st, &official, filepath.Join(site, a.cfg.Market), today)
 			if err != nil {
 				errs = append(errs, fmt.Errorf("publishing %s: %w", a.cfg.Market, err))
 				continue
 			}
+			health = append(health, mh)
 			list = append(list, entry{
 				ID: a.cfg.Market, Name: a.cfg.title(), Topic: a.cfg.Name, Region: a.cfg.Region.Name,
 				Products: out.Products, Shops: out.Shops, Prices: out.Prices,
@@ -176,6 +178,9 @@ func run(config, only, data, site, check string, crawl, hist time.Duration) erro
 		slices.SortFunc(list, func(a, b entry) int { return strings.Compare(a.Name, b.Name) })
 		b, err := json.Marshal(list)
 		errs = append(errs, err, writeFile(filepath.Join(site, "markets.json"), b))
+		slices.SortFunc(health, func(a, b MarketHealth) int { return strings.Compare(a.Market, b.Market) })
+		hb, err := json.Marshal(HealthReport{Updated: today, Markets: health})
+		errs = append(errs, err, writeFile(filepath.Join(site, "health.json"), hb), writeStepSummary(formatHealth(health, today)))
 	}
 	return errors.Join(errs...)
 }
@@ -220,10 +225,10 @@ func seeded(today string) func(string) *rand.Rand {
 	}
 }
 
-func publish(cfg *Config, st *Store, official *Official, dir, today string) (Output, error) {
+func publish(cfg *Config, st *Store, official *Official, dir, today string) (Output, MarketHealth, error) {
 	obs, err := st.observations()
 	if err != nil {
-		return Output{}, err
+		return Output{}, MarketHealth{}, err
 	}
 	obs = st.withTax(cfg, obs, today)
 	out := Output{Name: cfg.title(), Topic: cfg.Topic, Tax: cfg.Tax, Coicop: cfg.Coicop, Updated: today, Official: official.beside(cfg)}
@@ -258,17 +263,18 @@ func publish(cfg *Config, st *Store, official *Official, dir, today string) (Out
 	for _, w := range append(replay(cfg, st.Products, obs, out.Series, today), lockstep(st.Products, obs)...) {
 		cfg.warn("%s", w)
 	}
+	mh := marketHealth(cfg, st, obs, out.Series, today)
 	b, err := json.Marshal(out)
 	if err != nil {
-		return Output{}, err
+		return Output{}, MarketHealth{}, err
 	}
 	if err := writeFile(filepath.Join(dir, "index.json"), b); err != nil {
-		return Output{}, err
+		return Output{}, MarketHealth{}, err
 	}
 	if err := writeDataset(dir, filepath.Base(dir), today, cfg, st, obs, out.Series, net); err != nil {
-		return Output{}, err
+		return Output{}, MarketHealth{}, err
 	}
-	return out, writeSearch(dir, buildCompare(cfg, st, obs, today), obs)
+	return out, mh, writeSearch(dir, buildCompare(cfg, st, obs, today), obs)
 }
 
 func checkURL(f *Fetcher, raw string) error {
