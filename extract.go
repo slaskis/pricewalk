@@ -3,6 +3,7 @@ package main
 import (
 	"cmp"
 	"encoding/json"
+	"fmt"
 	"html"
 	"log"
 	"math"
@@ -17,6 +18,8 @@ type Offer struct {
 	Price    float64
 	Currency string
 	Out      bool
+	alt      float64 // the other way to read the price, where the page has to tell
+	from     bool    // the lowest of several prices
 }
 
 type Page struct {
@@ -131,7 +134,17 @@ func extract(body, path string, rule *Rule) (pg *Page) {
 	seen := map[string]bool{}
 	codes := shopifyCodes(body)
 	var keep []Offer
+	shown := ""
 	for _, o := range p.Offers {
+		if o.alt > 0 {
+			if shown == "" {
+				shown = tagRe.ReplaceAllString(hiddenRe.ReplaceAllString(body, " "), " ")
+				shown = html.UnescapeString(shown)
+			}
+			if shows(shown, o.alt) && !shows(shown, o.Price) {
+				o.Price = o.alt
+			}
+		}
 		o.GTIN = cmp.Or(o.GTIN, codes[o.Key])
 		if cur != "" {
 			o.Currency = cur
@@ -571,7 +584,9 @@ func addOffers(p *Page, v any, base Variant) {
 		if u := variant.FindStringSubmatch(text(m["url"])); u != nil {
 			o.Key = u[1]
 		}
-		o.Price = priceIn(text(first(m["price"], m["lowPrice"])), text(m["priceCurrency"]))
+		price := text(first(m["price"], m["lowPrice"]))
+		o.Price, o.alt = priceIn(price, o.Currency), otherwise(price, o.Currency)
+		o.from = text(m["price"]) == "" && priceIn(text(m["highPrice"]), o.Currency) > o.Price
 		if o.Price == 0 {
 			for _, s := range list(m["priceSpecification"]) {
 				sm, _ := s.(map[string]any)
@@ -616,7 +631,7 @@ func fromMeta(body string) *Page {
 		price, cur = m["price"], m["pricecurrency"]
 	}
 	if v := priceIn(price, cur); v > 0 && m["og:title"] != "" {
-		return &Page{Name: text(m["og:title"]), Offers: []Offer{{Variant: Variant{Key: "single"}, Price: v, Currency: strings.ToUpper(cur)}}}
+		return &Page{Name: text(m["og:title"]), Offers: []Offer{{Variant: Variant{Key: "single"}, Price: v, alt: otherwise(price, cur), Currency: strings.ToUpper(cur)}}}
 	}
 	return nil
 }
@@ -651,7 +666,8 @@ func fromRule(body, path string, r *Rule) *Page {
 
 // priceIn reads a price meant for machines, where a dot should be the decimal
 // sign. Some shops on the continent still write 1.299 for 1299. A last zero may
-// be padding, as in 149.000, so those stay as they are.
+// be padding, as in 149.000, so those stay as they are unless the page says
+// otherwise.
 func priceIn(s, currency string) float64 {
 	if dottedCurrency(currency) {
 		if t := strings.TrimSpace(s); dotted.MatchString(t) && !strings.HasSuffix(t, "0") {
@@ -660,6 +676,35 @@ func priceIn(s, currency string) float64 {
 	}
 	return parsePrice(s)
 }
+
+// otherwise is the thousands in a price such as 1.290, which priceIn takes for 1.29.
+func otherwise(s, currency string) float64 {
+	s = strings.TrimSpace(s)
+	if v := priceIn(s, currency); v == 0 || !strings.HasSuffix(s, "0") || !dotted.MatchString(s) || strings.Count(s, ".") > 1 {
+		return 0
+	}
+	if !dottedCurrency(currency) {
+		return 0
+	}
+	return parsePrice(strings.ReplaceAll(s, ".", ""))
+}
+
+// shows tells if a text for people has this price: 1.290, 1 290,00 or 1290 kr
+// for 1290, and 1,29 for 1.29.
+func shows(text string, price float64) bool {
+	whole, frac := math.Modf(math.Round(price*100) / 100)
+	w := strconv.FormatFloat(whole, 'f', 0, 64)
+	for i := len(w) - 3; i > 0; i -= 3 {
+		w = w[:i] + `[.\s\x{a0}\x{202f}\x{2009}']?` + w[i:]
+	}
+	end := `(?:[.,](?:00|-|–)|[^\d.,]|[.,]\D|$)`
+	if c := int(math.Round(frac * 100)); c > 0 {
+		end = fmt.Sprintf(`[.,]%02d(?:\D|$)`, c)
+	}
+	return regexp.MustCompile(`(?:^|[^\d.,])` + w + end).MatchString(text)
+}
+
+var hiddenRe = regexp.MustCompile(`(?is)<(?:script|style|template)\b.*?</(?:script|style|template)>`)
 
 // parsePrice reads 1299.00, "1,299.00", "$12" and "1 299,00".
 func parsePrice(s string) float64 {
