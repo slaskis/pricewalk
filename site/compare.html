@@ -163,6 +163,7 @@ function table(offers) {
 }
 
 const topicSel = $('#topic');
+const go = id => { location.search = '?m=' + encodeURIComponent(id) + (f.q.value.trim() ? '&q=' + encodeURIComponent(f.q.value.trim()) : '') }; // the other filters may not exist there
 const topicOf = m => m.topic || m.name.split(', ')[0], regionOf = m => m.region || m.name.split(', ').slice(1).join(', ');
 $('#more').onclick = e => e.target.setAttribute('aria-expanded', form.classList.toggle('open'));
 form.addEventListener('input', e => {
@@ -170,10 +171,10 @@ form.addEventListener('input', e => {
     const suffix = f.m.value.slice(f.m.value.lastIndexOf('-'));
     const list = markets.filter(m => topicOf(m) == topicSel.value);
     const next = list.find(m => m.id.endsWith(suffix)) || list.find(m => !m.world) || list[0];
-    location.search = '?m=' + encodeURIComponent(next.id);
+    go(next.id);
     return;
   }
-  if (e.target == f.m) { location.search = '?m=' + encodeURIComponent(f.m.value); return }
+  if (e.target == f.m) { go(f.m.value); return }
   shown = 40;
   clearTimeout(timer);
   timer = setTimeout(draw, e.target.type == 'search' || e.target.type == 'number' ? 120 : 0);
