@@ -69,6 +69,10 @@ Optional config for topics that need it:
 
 Used, refurbished and open-box offers are recognised from the option, name, address or page data. They are compared only with each other and stay out of the index. A shop that sells used goods without saying so can't be told apart.
 
+The words and patterns apply to every country, so a word for one language can
+change how products in another are read. `./compare.sh` lists every stored
+product that is read differently than on `main`.
+
 ## Files
 
     config/<topic>.json           what to follow, and in which regions
