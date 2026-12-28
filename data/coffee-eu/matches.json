@@ -1,4 +1,16 @@
 {
+ "discountcoffee.ie/products/colombian-coffee-bags-100x10g|www.stokescoffee.com/products/coffee-bags": [],
+ "discountcoffee.ie/products/lavazza-crema-e-aroma-coffee-beans-1kg|koffiezone.nl/nl/lavazza-crema-e-aroma-koffiebonen-1kg.html": [
+  [
+   "49068574703939",
+   "single"
+  ]
+ ],
+ "discountcoffee.ie/products/lavazza-crema-e-aroma-coffee-beans-1kg|koffiezone.nl/nl/lavazza-expert-crema-e-aroma-bonen-1kg.html": [],
+ "discountcoffee.ie/products/swiss-water-decaf-coffee-beans-1kg|ravecoffee.co.uk/products/swiss-water-decaf-nespresso-compatible-pods": [],
+ "discountcoffee.ie/products/wanted-christmas-blend-coffee-beans-1kg|www.stokescoffee.com/products/christmas-blend": [],
+ "discountcoffee.ie/products/wanted-swiss-water-decaf-coffee-bags-10x10g|ravecoffee.co.uk/products/swiss-water-decaf-nespresso-compatible-pods": [],
+ "discountcoffee.ie/products/wanted-swiss-water-decaf-coffee-bags-10x10g|www.stokescoffee.com/products/coffee-bags-decaf-coffee": [],
  "grind.co.uk/products/200g-bag-house|www.cremashop.dk/da/products/crema/coffee/house-blend/1149": [],
  "grind.co.uk/products/bean-or-ground-coffee-christmas-blend|www.stokescoffee.com/products/christmas-blend": [],
  "grind.co.uk/products/whole-bean-coffee|ravecoffee.co.uk/products/copy-of-test-roast-whole-bean-only-light-roast": [],
@@ -12,6 +24,7 @@
  "johanochnystrom.se/products/fika|www.cremashop.dk/da/products/crema/bundle-crema-house-blend-and-gringo-daily-brew-and-johan-nystrom-fika": [],
  "johanochnystrom.se/products/fika|www.cremashop.dk/da/products/crema/bundle-crema-house-blend-and-gringo-daily-brew-and-johan-nystrom-fika/11934": [],
  "johanochnystrom.se/products/julkaffe|www.cremashop.dk/da/products/johan-nystrom/fika/4045": [],
+ "johanochnystrom.se/products/la-bomba|www.cremashop.dk/da/products/johan-nystrom/espresso-la-bomba/430": [],
  "koffiezone.nl/nl/costa-signature-blend-koffiebonen-1-kg.html|ravecoffee.co.uk/products/signature-blend": [],
  "koffiezone.nl/nl/illy-classico-gemalen-koffie-blik-250-gram.html|www.cremashop.dk/da/products/illy/classico-filter": [
   [
@@ -27,6 +40,7 @@
  "koffiezone.nl/nl/lucaffe-classic-bonen-geweldig-in-elke-vorm.html|www.cremashop.dk/da/products/lucaffe/classic/330": [],
  "koffiezone.nl/nl/passalacqua-caffe-cremador-bonen-1-kg.html|www.cremashop.dk/da/products/passalacqua/cremador/158": [],
  "koffiezone.nl/nl/passalacqua-caffe-mehari-bonen-1-kg.html|www.cremashop.dk/da/products/passalacqua/mehari/490": [],
+ "koffiezone.nl/nl/segafredo-speciale-espresso-koffiebonen-1-kg.html|www.komplett.no/product/1340600/hjem-fritid/kaffe/kaffeboenner/segafredo-intermezzo-1kg-hele-kaffeboenner": [],
  "ravecoffee.co.uk/products/christmas-blend-number-22|www.stokescoffee.com/products/christmas-blend": [],
  "ravecoffee.co.uk/products/signature-decaf-blend-compostable-coffee-bags-10-pack|www.stokescoffee.com/products/coffee-bags-decaf-coffee": [],
  "www.cremashop.dk/da/products/espresso-house/signature-brew-espresso/13546|www.komplett.no/product/1335592/hjem-fritid/kaffe/kaffeboenner/espresso-house-signature-brew-500g": [],
@@ -36,5 +50,8 @@
  "www.cremashop.dk/da/products/espresso-house/signature-brew/13545|www.komplett.no/product/1335592/hjem-fritid/kaffe/kaffeboenner/espresso-house-signature-brew-500g": [],
  "www.cremashop.dk/da/products/espresso-house/signature-brew/13545|www.komplett.no/product/1335606/hjem-fritid/kaffe/kaffeboenner/espresso-house-signature-espresso-500g": [],
  "www.cremashop.dk/da/products/espresso-house/signature-brew|www.komplett.no/product/1335592/hjem-fritid/kaffe/kaffeboenner/espresso-house-signature-brew-500g": [],
- "www.cremashop.dk/da/products/espresso-house/signature-brew|www.komplett.no/product/1335606/hjem-fritid/kaffe/kaffeboenner/espresso-house-signature-espresso-500g": []
+ "www.cremashop.dk/da/products/espresso-house/signature-brew|www.komplett.no/product/1335606/hjem-fritid/kaffe/kaffeboenner/espresso-house-signature-espresso-500g": [],
+ "www.cremashop.dk/da/products/starbucks/nespresso-breakfast-blend/13309|www.komplett.no/product/1174732/hjem-fritid/kaffe/kaffekapsler/starbucks-house-blend": [],
+ "www.cremashop.dk/da/products/starbucks/nespresso-breakfast-blend|www.komplett.no/product/1174732/hjem-fritid/kaffe/kaffekapsler/starbucks-house-blend": [],
+ "www.electrodepot.fr/dosettes-cafe-dolce-gusto-cafe-au-lait.html|www.komplett.no/product/1174733/hjem-fritid/kaffe/kaffekapsler/nescaf-dolce-gusto-caf-au-lait-big-pack": []
 }

@@ -14,7 +14,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "query": "country=CA"
  },
  {
@@ -23,7 +23,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.thelittledollhousecompany.com",
@@ -31,7 +31,12 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28",
+  "rule": {
+   "price_re": "class=\"productPriceBottomPrice[^\"]*\"[^\u003e]*\u003e\\s*\u003cspan[^\u003e]*\\bproductBasePrice\\b[^\u003e]*\u003e[^0-9\u003c]*([0-9][0-9,]*(?:\\.[0-9]{2})?)\\s*\u003c/span\u003e",
+   "url_re": "^/[^?#]*-p-[0-9]+/?$"
+  },
+  "learned": "2026-12-28"
  },
  {
   "host": "www.deserres.ca",
@@ -39,7 +44,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.renaud-bray.com",
@@ -47,7 +52,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.mindgamesandtoys.com",
@@ -64,7 +69,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "query": "country=US"
  },
  {
@@ -73,7 +78,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.manhattantoy.com",
@@ -81,7 +86,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "shop.thebabypenguin.com",
@@ -98,6 +103,6 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  }
 ]

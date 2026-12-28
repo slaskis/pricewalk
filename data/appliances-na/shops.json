@@ -34,7 +34,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.thebrick.com",
@@ -42,7 +42,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "vacuumsplus.ca",
@@ -50,8 +50,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27",
-  "refusals": 1
+  "read": "2026-12-28"
  },
  {
   "host": "www.target.com",
@@ -78,7 +77,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.williams-sonoma.com",
@@ -95,7 +94,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.crateandbarrel.com",
@@ -110,10 +109,10 @@
   "host": "www.linenchest.com",
   "country": "CA",
   "currency": "CAD",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-26",
-  "read": "2026-12-27",
-  "dry_runs": 2,
+  "read": "2026-12-28",
+  "dry_runs": 3,
   "learned": "2026-12-27"
  },
  {
@@ -140,7 +139,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.homehardware.ca",
@@ -158,8 +157,8 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27",
-  "dry_runs": 1,
+  "read": "2026-12-28",
+  "dry_runs": 2,
   "learned": "2026-12-27"
  },
  {
@@ -168,7 +167,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "metrokitchen.com",
@@ -185,7 +184,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "taappliance.com",
@@ -204,7 +203,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "espressooutlet.com",
@@ -212,7 +211,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "query": "country=US"
  },
  {
@@ -221,7 +220,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "electronicexpress.com",
@@ -239,7 +238,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.simpleboutique.ca",
@@ -247,7 +246,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.dysoncanada.ca",
@@ -255,8 +254,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27",
-  "refusals": 1
+  "read": "2026-12-28"
  },
  {
   "host": "www.breville.com",
@@ -264,7 +262,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.midea.com",
@@ -272,7 +270,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "zwilling.com",
@@ -280,7 +278,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "learned": "2026-12-27"
  },
  {
@@ -289,7 +287,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "learned": "2026-12-27"
  },
  {
@@ -298,7 +296,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.evacuumsandmore.com",
@@ -306,7 +304,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.starks.com",
@@ -314,7 +312,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.cookswarehouse.com",
@@ -322,7 +320,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.editorialist.com",

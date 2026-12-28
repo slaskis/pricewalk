@@ -5,7 +5,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "query": "country=DE"
  },
  {
@@ -14,7 +14,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.hifi-profis-da.de",
@@ -22,7 +22,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.recordcase.de",
@@ -30,7 +30,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.visunext.de",
@@ -38,7 +38,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.lydspecialisten.dk",
@@ -64,7 +64,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.ccproshop.dk",
@@ -72,7 +72,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.proshop.dk",
@@ -98,7 +98,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "stoneaudio.co.uk",
@@ -106,7 +106,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "net": true,
   "query": "country=GB"
  },
@@ -125,7 +125,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "knibble.nl",
@@ -142,7 +142,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.audiocenteret.com",
@@ -150,7 +150,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.soundground.no",
@@ -167,7 +167,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.kjell.com",
@@ -175,16 +175,16 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "se.teufelaudio.com",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-27",
-  "read": "2026-12-27",
-  "dry_runs": 2
+  "read": "2026-12-28",
+  "dry_runs": 3
  },
  {
   "host": "www.muziker.se",
@@ -201,6 +201,103 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
+ },
+ {
+  "host": "shop.hifi-design.at",
+  "country": "AT",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-28",
+  "read": "2026-12-28",
+  "refusals": 1
+ },
+ {
+  "host": "www.easylounge.com",
+  "country": "FR",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-28",
+  "read": "2026-12-28"
+ },
+ {
+  "host": "www.son-video.com",
+  "country": "FR",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-28",
+  "read": "2026-12-28"
+ },
+ {
+  "host": "trianglehifi.fr",
+  "country": "FR",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-28",
+  "read": "2026-12-28"
+ },
+ {
+  "host": "www.ldlc.com",
+  "country": "FR",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-28",
+  "read": "2026-12-28"
+ },
+ {
+  "host": "www.towerrecords.ie",
+  "country": "IE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-28",
+  "read": "2026-12-28",
+  "refusals": 1
+ },
+ {
+  "host": "www.hifihut.ie",
+  "country": "IE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-28",
+  "read": "2026-12-28"
+ },
+ {
+  "host": "www.thelisteningsuite.ie",
+  "country": "IE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-28",
+  "read": "2026-12-28",
+  "refusals": 1
+ },
+ {
+  "host": "www.seanhennessy.ie",
+  "country": "IE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-28",
+  "read": "2026-12-28",
+  "rule": {
+   "price_re": "class=\"productpageprice jumbotron\"\u003e\\s*(?:\u003cspan[^\u003e]*\u003e\u003c/span\u003e\\s*)*€([0-9][0-9.,]*)\u003c/div\u003e",
+   "url_re": "^/[a-z0-9-]*[a-z][0-9][a-z0-9-]*$"
+  },
+  "learned": "2026-12-28"
+ },
+ {
+  "host": "www.savins.ie",
+  "country": "IE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-28",
+  "read": "2026-12-28",
+  "refusals": 1
+ },
+ {
+  "host": "www.toc.ie",
+  "country": "IE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-28",
+  "read": "2026-12-28"
  }
 ]

@@ -30,7 +30,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.jnlgame.com",
@@ -38,7 +38,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.videogamesplus.ca",
@@ -46,7 +46,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "query": "country=CA"
  },
  {
@@ -55,7 +55,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.bestbuy.com",
@@ -82,7 +82,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.costco.ca",
@@ -90,7 +90,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "learned": "2026-12-26"
  },
  {
@@ -118,7 +118,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "gameforceboulder.com",
@@ -133,11 +133,10 @@
   "host": "videogame-wizards.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-27",
-  "read": "2026-12-27",
-  "refusals": 1,
-  "dry_runs": 2
+  "read": "2026-12-28",
+  "dry_runs": 3
  },
  {
   "host": "lavideogames.com",
@@ -154,7 +153,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.microcenter.com",

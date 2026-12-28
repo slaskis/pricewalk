@@ -5,7 +5,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-25",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.tackledirect.com",
@@ -22,7 +22,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-25",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "anglingsports.ca",
@@ -30,7 +30,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-25",
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "query": "country=CA"
  },
  {
@@ -39,7 +39,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-25",
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "query": "country=CA"
  },
  {
@@ -48,8 +48,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-25",
-  "read": "2026-12-26",
-  "refusals": 2
+  "read": "2026-12-28"
  },
  {
   "host": "www.basspro.com",
@@ -65,7 +64,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-25",
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "query": "country=US",
   "learned": "2026-12-26"
  },
@@ -75,7 +74,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-25",
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "learned": "2026-12-25"
  },
  {
@@ -84,7 +83,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-25",
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "query": "country=CA"
  },
  {
@@ -93,7 +92,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-25",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "shop.flyfishersplace.com",
@@ -101,7 +100,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-25",
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "query": "country=US"
  },
  {
@@ -119,7 +118,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "myflyshop.com",
@@ -146,7 +145,8 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-27",
+  "refusals": 1
  },
  {
   "host": "driftoutfitters.com",
@@ -154,7 +154,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "thefirstcast.ca",
@@ -171,7 +171,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.discounttackle.com",
@@ -179,7 +179,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "clearlakebaitandtackle.com",
@@ -187,7 +187,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "fishingonline.com",
@@ -195,7 +195,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  },
  {
   "host": "www.omniafishing.com",
@@ -212,6 +212,6 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-27"
+  "read": "2026-12-28"
  }
 ]
