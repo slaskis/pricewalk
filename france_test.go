@@ -83,7 +83,8 @@ func TestFrance(t *testing.T) {
 			t.Errorf("%s %q: expected excluded", c[0], c[1])
 		}
 	}
-	for in, want := range map[string]bool{"FR /fr/x": false, "FR /fr-fr/x": false, "FR /fr-be/x": true, "FR /en/x": true} {
+	for in, want := range map[string]bool{"FR /fr/x": false, "FR /fr-fr/x": false, "FR /fr-be/x": true, "FR /en/x": true,
+		"AT /ee/et/x": true, "AT /at/de/x": false, "DE /de/en/x": true, "DE /de/de/x": false, "DE /si/sl/x": true, "CA /en/ca/x": false, "DE /tv/us/x": false, "DE /ar-us/x": true} {
 		if got := foreign(in[:2], in[3:]); got != want {
 			t.Errorf("%s: %v", in, got)
 		}

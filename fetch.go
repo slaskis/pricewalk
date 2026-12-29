@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -22,6 +23,7 @@ var errRobots = errors.New("disallowed by robots.txt")
 
 type Fetcher struct {
 	client   *http.Client
+	pause    time.Duration // before trying again to reach a shop
 	agent    string
 	delay    time.Duration
 	mu       sync.Mutex
@@ -34,6 +36,7 @@ type Fetcher struct {
 func newFetcher(agent string, delay time.Duration, rt http.RoundTripper) *Fetcher {
 	return &Fetcher{
 		agent: agent, delay: delay, next: map[string]time.Time{}, robots: map[string]*Robots{}, closed: map[string]bool{}, sitemaps: map[string]*sitemap{},
+		pause: 20 * time.Second,
 		client: &http.Client{Transport: rt, Timeout: 40 * time.Second, CheckRedirect: func(r *http.Request, via []*http.Request) error {
 			if len(via) > 5 || bareHost(r.URL.Host) != bareHost(via[0].URL.Host) {
 				return errors.New("redirected off site")
@@ -47,12 +50,12 @@ func bareHost(h string) string {
 	return strings.TrimSuffix(strings.TrimPrefix(strings.ToLower(h), "www."), ":443")
 }
 
-var localeRe = regexp.MustCompile(`(?i)^/([a-z]{2})(?:[-_]([a-z]{2}))?(?:/|$)`)
+var localeRe = regexp.MustCompile(`(?i)^/([a-z]{2})(?:([-_/])([a-z]{2}))?(?:/|$)`)
 
-const locales = " en fr de sv se no nb nn da dk fi nl be it es pt pl cs cz sk hu at ch uk gb us ca ie eu au nz jp "
+const locales = " en fr de sv se no nb nn da dk fi nl be it es pt pl cs cz sk hu at ch uk gb us ca ie eu au nz jp ee et lv lt gr ro bg hr si sl "
 
 // foreign spots the parts of a shop meant for other countries or languages, such
-// as /en/ in a German shop, or /de-de/ in an Austrian one. They repeat the same
+// as /en/ in a German shop, or /de-de/ or /ee/et/ in an Austrian one. They repeat the same
 // products, or show another country's prices and VAT.
 func foreign(country, path string) bool {
 	m := localeRe.FindStringSubmatch(path)
@@ -60,7 +63,10 @@ func foreign(country, path string) bool {
 		return false
 	}
 	own := countries[country].Locales
-	a, b := strings.ToLower(m[1]), strings.ToLower(m[2])
+	a, b := strings.ToLower(m[1]), strings.ToLower(m[3])
+	if m[2] == "/" && !strings.Contains(locales, " "+a+" ") {
+		return false // a shelf such as /tv/us/
+	}
 	for _, x := range []string{a, b} {
 		x = " " + x + " "
 		if x != "  " && strings.Contains(locales, x) && !strings.Contains(own, x) {
@@ -94,6 +100,12 @@ func (f *Fetcher) wait(ctx context.Context, host string, d time.Duration) error 
 	}
 }
 
+// unreached tells whether a request failed before it got to the shop.
+func unreached(err error) bool {
+	var op *net.OpError
+	return errors.As(err, &op) && op.Op == "dial"
+}
+
 func (f *Fetcher) get(ctx context.Context, u string, hdr map[string]string, limit int64) (int, *url.URL, []byte, error) {
 	req, err := http.NewRequestWithContext(ctx, "GET", u, nil)
 	if err != nil {
@@ -104,6 +116,15 @@ func (f *Fetcher) get(ctx context.Context, u string, hdr map[string]string, limi
 		req.Header.Set(k, v)
 	}
 	res, err := f.client.Do(req)
+	// Hundreds of shops are looked up at once when a run starts, and some of
+	// those lookups fail. That is our trouble, so ask again before giving up.
+	for i := 1; i <= 2 && unreached(err) && ctx.Err() == nil; i++ {
+		select {
+		case <-ctx.Done():
+		case <-time.After(time.Duration(i) * f.pause):
+			res, err = f.client.Do(req)
+		}
+	}
 	if err != nil {
 		return 0, nil, nil, err
 	}

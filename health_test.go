@@ -54,6 +54,9 @@ func TestLockstep(t *testing.T) {
 	if got := lockstep(ps, day(20, func(i int) float64 { return 1 + float64(i-90)/100 })); len(got) != 0 {
 		t.Errorf("each its own way: %v", got)
 	}
+	if got := lockstep(ps, day(20, func(int) float64 { return 1.002 })); len(got) != 0 {
+		t.Errorf("following the exchange rate: %v", got)
+	}
 
 	// Archived prices from a sale, against the first live ones.
 	archived := func(n int, live string) []Obs {
