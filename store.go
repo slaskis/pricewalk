@@ -312,6 +312,11 @@ func (c *Config) onTopic(path string) bool {
 	return slices.ContainsFunc(c.Categories, func(k Category) bool { return k.re.MatchString(path) })
 }
 
+// shelf is the category an address names, if any.
+func (c *Config) shelf(path string) string {
+	return c.classify(strings.NewReplacer("-", " ", "/", " ", "_", " ", ".", " ").Replace(path), "")
+}
+
 func (c *Config) classify(name, foundOn string) string {
 	for _, k := range c.Categories {
 		if k.re.MatchString(fold(name)) {

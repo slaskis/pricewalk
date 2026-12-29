@@ -292,7 +292,8 @@ func (a *App) consider(s *Shop, b sample) bool {
 	return a.record(p, pg, a.today, "") > 0
 }
 
-func (a *App) full(host string) bool {
+// counts is how many products we follow in each category of a shop.
+func (a *App) counts(host string) map[string]int {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	n := map[string]int{}
@@ -301,6 +302,11 @@ func (a *App) full(host string) bool {
 			n[p.Category]++
 		}
 	}
+	return n
+}
+
+func (a *App) full(host string) bool {
+	n := a.counts(host)
 	for _, c := range a.cfg.Categories {
 		if n[c.Name] < a.cfg.PerShopCategory {
 			return false
@@ -331,6 +337,17 @@ func (a *App) explore(ctx context.Context, s *Shop, panel []*Product) (w walk) {
 		depth      int
 		score      float64
 		match      bool
+		shelf      string
+	}
+	// Links to goods we have enough of from this shop come after the others. Such
+	// a page is mostly thrown away, unless another shop sells the same thing.
+	have := a.counts(s.Host)
+	enough := func(shelf string) bool { return shelf != unsorted && have[shelf] >= a.cfg.PerShopCategory }
+	promise := func(l link) float64 {
+		if !l.match && enough(l.shelf) {
+			return l.score - 4
+		}
+		return l.score
 	}
 	pool := []link{{path: "/"}}
 	seen := map[string]bool{"/": true}
@@ -349,7 +366,7 @@ func (a *App) explore(ctx context.Context, s *Shop, panel []*Product) (w walk) {
 		if i < 0 {
 			i = rng.IntN(len(pool))
 			for range 7 {
-				if j := rng.IntN(len(pool)); pool[j].score > pool[i].score {
+				if j := rng.IntN(len(pool)); promise(pool[j]) > promise(pool[i]) {
 					i = j
 				}
 			}
@@ -367,10 +384,10 @@ func (a *App) explore(ctx context.Context, s *Shop, panel []*Product) (w walk) {
 			continue
 		}
 		if w.loaded++; w.loaded == 1 { // the front door is open, so ask for the list
-			list, score := a.listed(ctx, s, seen, rng)
+			list, score := a.listed(ctx, s, seen, enough, rng)
 			for _, x := range list {
 				seen[x.path] = true
-				k := link{path: x.path, depth: 3, score: 3, match: score[x.path] > 0}
+				k := link{path: x.path, depth: 3, score: 3, match: score[x.path] > 0, shelf: a.cfg.shelf(x.path)}
 				k.score += 5 * score[x.path]
 				if x.product {
 					k.score += 2
@@ -385,6 +402,7 @@ func (a *App) explore(ctx context.Context, s *Shop, panel []*Product) (w walk) {
 		b := sample{path, body, l.from}
 		if a.consider(s, b) {
 			w.added++
+			have = a.counts(s.Host)
 			if l.match {
 				w.matched++
 			}
@@ -397,7 +415,7 @@ func (a *App) explore(ctx context.Context, s *Shop, panel []*Product) (w walk) {
 				continue
 			}
 			seen[to] = true
-			x := link{path: to, from: path, depth: l.depth + 1}
+			x := link{path: to, from: path, depth: l.depth + 1, shelf: a.cfg.shelf(to)}
 			x.score = float64(min(x.depth, 3))
 			if strings.Contains(to, "/products/") {
 				x.score += 2

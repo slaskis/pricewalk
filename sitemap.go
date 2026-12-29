@@ -162,12 +162,13 @@ func fileRank(u string) int {
 // listed picks what is worth a visit for this market: pages that look like
 // products other shops sell, then ones that name our goods. In a shop where
 // many names do, the others are likely ours too, such as a reel called Stradic.
-func (a *App) listed(ctx context.Context, s *Shop, known map[string]bool, rng *rand.Rand) (out []siteLink, matched map[string]float64) {
+// Goods the shop has enough of come last.
+func (a *App) listed(ctx context.Context, s *Shop, known map[string]bool, enough func(shelf string) bool, rng *rand.Rand) (out []siteLink, matched map[string]float64) {
 	const most = 600
 	start := time.Now()
 	m := a.f.sitemap(ctx, s, a.rng(s.Host+"/sitemap"))
 	matched = map[string]float64{}
-	var named, rest []siteLink
+	var named, rest, last []siteLink
 	goods, ours := 0, 0
 	for _, l := range m.links {
 		on := a.cfg.onTopic(l.path)
@@ -187,6 +188,8 @@ func (a *App) listed(ctx context.Context, s *Shop, known map[string]bool, rng *r
 		case score >= similar:
 			matched[l.path] = score
 			out = append(out, l)
+		case on && enough(a.cfg.shelf(l.path)):
+			last = append(last, l)
 		case on:
 			named = append(named, l)
 		case l.product:
@@ -206,6 +209,7 @@ func (a *App) listed(ctx context.Context, s *Shop, known map[string]bool, rng *r
 	if ours*10 >= goods && goods > 0 {
 		out = append(out, rest...)
 	}
+	out = append(out, last...)
 	out = out[:min(len(out), most)]
 	if m.files > 0 {
 		a.logf("%s: %d pages in %d sitemap files, %d worth a visit, %d known elsewhere (%s)",
