@@ -5,7 +5,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "www.quebecacoustic.com",
@@ -22,7 +22,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "vinylsound.ca",
@@ -30,7 +30,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28",
+  "read": "2026-12-29",
   "query": "country=CA"
  },
  {
@@ -39,7 +39,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "audioadvisor.com",
@@ -47,7 +47,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "houseofstereo.com",
@@ -55,7 +55,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28",
+  "read": "2026-12-29",
   "query": "country=US"
  },
  {
@@ -64,7 +64,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "www.turntablelab.com",
@@ -72,7 +72,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "upscaleaudio.com",
@@ -80,7 +80,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28",
+  "read": "2026-12-29",
   "query": "country=US"
  },
  {
@@ -98,7 +98,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28",
+  "read": "2026-12-29",
   "query": "country=US"
  }
 ]

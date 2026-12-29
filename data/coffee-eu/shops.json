@@ -24,7 +24,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "www.bueromarkt-ag.de",
@@ -41,7 +41,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "www.cremashop.dk",
@@ -49,7 +49,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "www.nespresso.com",
@@ -85,7 +85,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "ravecoffee.co.uk",
@@ -93,7 +93,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "origincoffee.co.uk",
@@ -101,7 +101,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28",
+  "read": "2026-12-29",
   "query": "country=GB"
  },
  {
@@ -110,7 +110,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "www.cworks.co.uk",
@@ -118,7 +118,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "www.liminicoffee.co.uk",
@@ -136,7 +136,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "grind.co.uk",
@@ -144,7 +144,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28",
+  "read": "2026-12-29",
   "query": "country=GB"
  },
  {
@@ -163,7 +163,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "www.koffiecentrale.nl",
@@ -180,7 +180,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "www.deonlinedrogist.nl",
@@ -206,7 +206,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "www.delonghi.com",
@@ -214,7 +214,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "www.komplett.no",
@@ -222,7 +222,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28",
+  "read": "2026-12-29",
   "rule": {
    "price_re": "id=\"cash-price-container\"[\\s\\S]*?class=\"product-price-now\"\u003e([^\u003c]+)\u003c/span\u003e",
    "url_re": "^/product/[0-9]+/[^?#]+$"
@@ -235,7 +235,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "barista-espresso.se",
@@ -243,7 +243,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "www.roastmarket.at",
@@ -251,8 +251,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-28",
-  "refusals": 1
+  "read": "2026-12-29"
  },
  {
   "host": "www.greenweez.com",
@@ -260,8 +259,8 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-28",
-  "refusals": 1
+  "read": "2026-12-29",
+  "refusals": 2
  },
  {
   "host": "www.electrodepot.fr",
@@ -269,7 +268,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "discountcoffee.ie",
@@ -277,7 +276,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-28",
+  "read": "2026-12-29",
   "query": "country=IE"
  },
  {
@@ -286,7 +285,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  },
  {
   "host": "wicklowwaywines.ie",
@@ -294,8 +293,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-28",
-  "refusals": 1
+  "read": "2026-12-29"
  },
  {
   "host": "huntoffice.ie",
@@ -303,6 +301,6 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-28"
+  "read": "2026-12-29"
  }
 ]
