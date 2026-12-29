@@ -113,7 +113,8 @@ func lockstep(products []*Product, obs []Obs) (out []string) {
 			continue
 		}
 		if q, ok := prev[o.ID]; ok {
-			if o.Date == day && q.Price != o.Price {
+			// Smaller steps are a shop following the exchange rate.
+			if o.Date == day && math.Abs(o.Price/q.Price-1) > .01 {
 				add(moved, p, o.Price/q.Price)
 			}
 		} else if q, ok := old[o.ID]; ok && q.Currency == o.Currency && daysSince(o.Date, day) < 7 {
