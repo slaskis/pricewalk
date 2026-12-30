@@ -1217,3 +1217,109 @@ func TestCoffeeExcludes(t *testing.T) {
 		}
 	}
 }
+
+func TestObserveConfirmsJump(t *testing.T) {
+	cfg := &Config{}
+	newStore := func(obs ...Obs) *Store {
+		t.Helper()
+		dir := t.TempDir()
+		st, err := openStore(dir, cfg, "2026-12-30")
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, o := range obs {
+			st.observe(o)
+		}
+		if err := st.save(); err != nil {
+			t.Fatal(err)
+		}
+		st, err = openStore(dir, cfg, "2026-12-31")
+		if err != nil {
+			t.Fatal(err)
+		}
+		return st
+	}
+
+	// 1. Common Crawl price followed by >3x live jump must confirm on next crawl,
+	// then deduplicate on the crawl after that.
+	id := "shop.co.uk/line#single"
+	st := newStore(
+		Obs{Date: "2026-12-07", ID: id, Price: 2.89, Currency: "GBP", Src: "cc"},
+		Obs{Date: "2026-12-28", ID: id, Price: 12.99, Currency: "GBP"},
+	)
+	st.observe(Obs{Date: "2026-12-31", ID: id, Price: 12.99, Currency: "GBP"})
+	if len(st.newObs) != 1 {
+		t.Fatalf("cc->live jump not confirmed on next crawl: newObs=%d", len(st.newObs))
+	}
+	st.observe(Obs{Date: "2027-01-01", ID: id, Price: 12.99, Currency: "GBP"})
+	if len(st.newObs) != 1 {
+		t.Fatalf("confirmed price was not deduplicated: newObs=%d", len(st.newObs))
+	}
+
+	// 2. Backfilling a CC price after the first live price (same session) still
+	// arms confirmation for the next live crawl.
+	st2 := newStore(Obs{Date: "2026-12-28", ID: id, Price: 12.99, Currency: "GBP"})
+	st2.observe(Obs{Date: "2026-12-07", ID: id, Price: 2.89, Currency: "GBP", Src: "cc"})
+	st2.newObs = nil
+	st2.observe(Obs{Date: "2026-12-31", ID: id, Price: 12.99, Currency: "GBP"})
+	if len(st2.newObs) != 1 {
+		t.Fatalf("in-memory cc backfill did not arm confirmation: newObs=%d", len(st2.newObs))
+	}
+
+	// 3. Normal cc->live move (<3x), pack-size-only jump, and expired CC (>histCarry)
+	// should all deduplicate cleanly.
+	cases := []struct {
+		name string
+		obs  []Obs
+		next Obs
+	}{
+		{
+			name: "normal cc move",
+			obs: []Obs{
+				{Date: "2026-12-07", ID: id, Price: 10, Currency: "GBP", Src: "cc"},
+				{Date: "2026-12-28", ID: id, Price: 12.99, Currency: "GBP"},
+			},
+			next: Obs{Date: "2026-12-31", ID: id, Price: 12.99, Currency: "GBP"},
+		},
+		{
+			name: "pack jump only",
+			obs: []Obs{
+				{Date: "2026-12-07", ID: id, Price: 12, Currency: "GBP", Qty: 1, Unit: "ea", Src: "cc"},
+				{Date: "2026-12-28", ID: id, Price: 12, Currency: "GBP", Qty: 12, Unit: "ea"},
+			},
+			next: Obs{Date: "2026-12-31", ID: id, Price: 12, Currency: "GBP", Qty: 12, Unit: "ea"},
+		},
+		{
+			name: "stale cc beyond histCarry",
+			obs: []Obs{
+				{Date: "2025-01-01", ID: id, Price: 2.89, Currency: "GBP", Src: "cc"},
+				{Date: "2026-12-28", ID: id, Price: 12.99, Currency: "GBP"},
+			},
+			next: Obs{Date: "2026-12-31", ID: id, Price: 12.99, Currency: "GBP"},
+		},
+	}
+	for _, tc := range cases {
+		s := newStore(tc.obs...)
+		s.observe(tc.next)
+		if len(s.newObs) != 0 {
+			t.Errorf("%s: expected dedup, got newObs=%d", tc.name, len(s.newObs))
+		}
+	}
+
+	// 4. Live >3x jump across a sold-out gap confirms on next crawl.
+	stOut := newStore(
+		Obs{Date: "2026-12-26", ID: id, Price: 10, Currency: "GBP"},
+		Obs{Date: "2026-12-27", ID: id, Price: 10, Currency: "GBP", Out: true},
+		Obs{Date: "2026-12-28", ID: id, Price: 40, Currency: "GBP"},
+	)
+	stOut.observe(Obs{Date: "2026-12-31", ID: id, Price: 40, Currency: "GBP"})
+	if len(stOut.newObs) != 1 {
+		t.Fatalf("live jump across sold-out gap not confirmed: newObs=%d", len(stOut.newObs))
+	}
+
+	// 5. Archived-only variant keeps slot 1 empty so live callers (vat/match) never read CC as live.
+	stCC := newStore(Obs{Date: "2026-12-07", ID: id, Price: 2.89, Currency: "GBP", Src: "cc"})
+	if stCC.last[id][1].ID != "" {
+		t.Fatalf("expected empty live slot for cc-only variant, got %+v", stCC.last[id][1])
+	}
+}
