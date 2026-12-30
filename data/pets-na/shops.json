@@ -5,7 +5,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.petmax.ca",
@@ -13,7 +13,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.chewy.com",
@@ -39,7 +39,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "exoticwings.ca",
@@ -47,7 +47,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.petsmart.com",
@@ -55,7 +55,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.petfood.express",
@@ -77,7 +77,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "rawpawspetfood.com",
@@ -85,7 +85,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29",
+  "read": "2026-12-30",
   "query": "country=US"
  },
  {
@@ -104,7 +104,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "sherbrookecanin.com",
@@ -112,7 +112,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29",
+  "read": "2026-12-30",
   "query": "country=CA"
  },
  {
@@ -121,7 +121,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "houstonrawpetfood.com",
@@ -129,7 +129,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.onlynaturalpet.com",
@@ -137,7 +137,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "agrifeedpetsupply.com",
@@ -145,7 +145,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.thehungrypuppy.com",
@@ -153,7 +153,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.mypetcarnivore.com",
@@ -161,7 +161,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.maddiespet.com",
@@ -198,11 +198,28 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29",
+  "read": "2026-12-30",
   "rule": {
    "price_re": "\u003cspan id=\"price-value-\\d+\" class=\"price-value-\\d+\"\u003e\\s*\\$([\\d,]+\\.\\d{2})\\s*\u003c/span\u003e",
    "url_re": "^/[^/]+-[^/]+-[^/]+-(?:food-for-cats|cat-food-mixer|cat-food|cat-treats)/?$"
   },
   "learned": "2026-12-27"
+ },
+ {
+  "host": "fr.bigcountryraw.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "shop.phillipspet.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30",
+  "learned": "2026-12-30"
  }
 ]

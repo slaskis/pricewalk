@@ -14,7 +14,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.rossmann.de",
@@ -32,7 +32,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.avxperten.dk",
@@ -40,7 +40,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.alternate.dk",
@@ -48,7 +48,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.proshop.dk",
@@ -65,7 +65,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.jemogfix.dk",
@@ -83,7 +83,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.thedyslexiashop.co.uk",
@@ -91,7 +91,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.bigjigstoys.co.uk",
@@ -99,7 +99,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29",
+  "read": "2026-12-30",
   "query": "country=GB"
  },
  {
@@ -108,7 +108,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.bcc.nl",
@@ -116,7 +116,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "speedcube.nl",
@@ -124,7 +124,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "toppy.nl",
@@ -132,7 +132,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "kruidvat.nl",
@@ -158,7 +158,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "lekekassen.no",
@@ -166,7 +166,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "godpris.no",
@@ -192,7 +192,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "webshop.skansen.se",
@@ -200,7 +200,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29",
+  "read": "2026-12-30",
   "rule": {
    "price_re": "\u003ch1 class=\"heading-2[^\"]*\"\u003e[^\u003c]*\u003c/h1\u003e\u003cdiv class=\"flex items-baseline[^\"]*\"\u003e\u003cdiv class=\"\"\u003e([0-9][0-9\\s\\x{00A0}\\x{202F}.,]*?)[\\s\\x{00A0}\\x{202F}]*SEK\u003c/div\u003e",
    "url_re": "^/[^/]+/[^/]+/[^/]+-[^/]+$"
@@ -213,7 +213,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.jula.se",
@@ -230,7 +230,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.clasohlson.com",
@@ -238,7 +238,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.elgiganten.se",
@@ -255,25 +255,25 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.alza.at",
   "country": "AT",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-28",
-  "read": "2026-12-29",
-  "refusals": 2
+  "read": "2026-12-30",
+  "refusals": 3
  },
  {
   "host": "www.booztlet.com",
   "country": "AT",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-28",
-  "read": "2026-12-29",
-  "refusals": 2
+  "read": "2026-12-30",
+  "refusals": 3
  },
  {
   "host": "www.latelierdutrain.com",
@@ -281,7 +281,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.ludum.fr",
@@ -289,16 +289,16 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.greenweez.com",
   "country": "FR",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-28",
-  "read": "2026-12-29",
-  "refusals": 2
+  "read": "2026-12-30",
+  "refusals": 3
  },
  {
   "host": "www.cogstoysandgames.ie",
@@ -306,25 +306,25 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.worldofwondertoys.ie",
   "country": "IE",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-28",
-  "read": "2026-12-29",
-  "refusals": 2
+  "read": "2026-12-30",
+  "refusals": 3
  },
  {
   "host": "www.micksgarage.com",
   "country": "IE",
   "currency": "EUR",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-28",
-  "read": "2026-12-29",
-  "dry_runs": 2,
+  "read": "2026-12-30",
+  "dry_runs": 3,
   "learned": "2026-12-28"
  },
  {
@@ -333,7 +333,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.abcschoolsupplies.ie",
@@ -341,7 +341,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.did.ie",
@@ -349,15 +349,190 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.diceandcounters.com",
   "country": "IE",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-28",
-  "read": "2026-12-29",
-  "refusals": 2
+  "read": "2026-12-30",
+  "refusals": 3
+ },
+ {
+  "host": "www.alternate.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "www.otto.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "www.baur.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "mypram.com",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "shop.miniatur-wunderland.com",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "spielzeug-paradies-shop.de",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "www.spilskabet.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "www.carouselshop.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "www.gltc.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "www.gaugemasterretail.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "www.wonderlandmodels.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "www.action.com",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30",
+  "refusals": 1
+ },
+ {
+  "host": "www.mediamarkt.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30",
+  "refusals": 1
+ },
+ {
+  "host": "www.lekeproffen.no",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "www.naturogfritid.no",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30",
+  "refusals": 1
+ },
+ {
+  "host": "www.proshop.no",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30",
+  "refusals": 1
+ },
+ {
+  "host": "www.lego.com",
+  "country": "NO",
+  "currency": "NOK",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30",
+  "refusals": 1
+ },
+ {
+  "host": "www.worldofboardgames.com",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "www.alphaspel.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "www.playoteket.com",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30",
+  "refusals": 1
+ },
+ {
+  "host": "www.inet.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30",
+  "refusals": 1
  }
 ]

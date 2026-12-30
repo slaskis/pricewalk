@@ -34,8 +34,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29",
-  "refusals": 1
+  "read": "2026-12-30"
  },
  {
   "host": "www.thebrick.com",
@@ -43,16 +42,16 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "vacuumsplus.ca",
   "country": "CA",
   "currency": "CAD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
-  "read": "2026-12-28",
-  "refusals": 2
+  "read": "2026-12-30",
+  "refusals": 3
  },
  {
   "host": "www.target.com",
@@ -79,7 +78,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.williams-sonoma.com",
@@ -96,7 +95,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.crateandbarrel.com",
@@ -141,7 +140,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.homehardware.ca",
@@ -159,7 +158,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29",
+  "read": "2026-12-30",
   "learned": "2026-12-27"
  },
  {
@@ -168,7 +167,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "metrokitchen.com",
@@ -185,7 +184,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "taappliance.com",
@@ -204,7 +203,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "espressooutlet.com",
@@ -212,7 +211,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29",
+  "read": "2026-12-30",
   "query": "country=US"
  },
  {
@@ -221,7 +220,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "electronicexpress.com",
@@ -239,7 +238,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.simpleboutique.ca",
@@ -247,7 +246,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.dysoncanada.ca",
@@ -255,8 +254,8 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29",
-  "refusals": 1
+  "read": "2026-12-30",
+  "refusals": 2
  },
  {
   "host": "www.breville.com",
@@ -264,7 +263,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.midea.com",
@@ -272,7 +271,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "zwilling.com",
@@ -280,7 +279,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29",
+  "read": "2026-12-30",
   "learned": "2026-12-27"
  },
  {
@@ -289,7 +288,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29",
+  "read": "2026-12-30",
   "learned": "2026-12-27"
  },
  {
@@ -298,7 +297,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.evacuumsandmore.com",
@@ -306,7 +305,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.starks.com",
@@ -314,7 +313,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.cookswarehouse.com",
@@ -322,7 +321,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "www.editorialist.com",
@@ -332,5 +331,39 @@
   "added": "2026-12-27",
   "read": "2026-12-27",
   "refusals": 3
+ },
+ {
+  "host": "www.leons.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "www.shopatstop.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30",
+  "query": "country=CA"
+ },
+ {
+  "host": "www.cuisinart.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "bookstore.ubc.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30",
+  "query": "country=CA"
  }
 ]

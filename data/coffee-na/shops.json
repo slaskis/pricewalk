@@ -5,7 +5,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "eightouncecoffee.ca",
@@ -13,7 +13,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "coffeeaddicts.ca",
@@ -21,7 +21,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "whosbrewshop.com",
@@ -29,7 +29,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "coffeebros.com",
@@ -37,7 +37,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "wholelattelove.com",
@@ -45,7 +45,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "terrakaffe.com",
@@ -53,7 +53,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-29"
+  "read": "2026-12-30"
  },
  {
   "host": "thewaytocoffee.com",
@@ -64,5 +64,80 @@
   "read": "2026-12-28",
   "dry_runs": 3,
   "learned": "2026-12-27"
+ },
+ {
+  "host": "www.homecoffeesolutions.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "well.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "www.mec.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30",
+  "refusals": 1
+ },
+ {
+  "host": "www.nespresso.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30",
+  "dry_runs": 1,
+  "learned": "2026-12-30"
+ },
+ {
+  "host": "www.partnerscoffee.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "sfbaycoffee.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "www.freshroastedcoffee.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "storyville.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
+ },
+ {
+  "host": "shop.justlovecoffee.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2026-12-30",
+  "read": "2026-12-30"
  }
 ]

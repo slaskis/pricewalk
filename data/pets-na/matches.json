@@ -227,6 +227,20 @@
  "agrifeedpetsupply.com/products/earth-animal-no-hide-chicken-chews|www.onlynaturalpet.com/products/earth-animal-no-hide-beef-single-chew-for-dogs": [],
  "agrifeedpetsupply.com/products/earth-animal-no-hide-chicken-chews|www.onlynaturalpet.com/products/earth-animal-no-hide-easily-digestible-rawhide-alternative-dog-chews": [],
  "agrifeedpetsupply.com/products/earth-animal-no-hide-venison-chews|houstonrawpetfood.com/products/no-hide-venison-dog-chews": [],
+ "agrifeedpetsupply.com/products/fromm-family-adult-gold-dry-dog-food|www.onlynaturalpet.com/products/fromm-adult-gold-dry-dog-food": [
+  [
+   "1642695393309",
+   "41358620393508"
+  ],
+  [
+   "1642695426077",
+   "41358620360740"
+  ],
+  [
+   "1642695491613",
+   "41358620327972"
+  ]
+ ],
  "agrifeedpetsupply.com/products/fromm-family-adult-gold-dry-dog-food|www.petmax.ca/products/fromm-gold-adult-dog-food": [],
  "agrifeedpetsupply.com/products/fromm-four-star-grain-free-chicken-pate-cat-food|houstonrawpetfood.com/products/fromm-four-star-grain-free-chicken-duck-pate-canned-cat-food": [],
  "agrifeedpetsupply.com/products/fromm-gold-indoor-dry-cat-food|ashariopets.ca/products/fromm-gold-hairball-control-adult-dry-cat-food": [],
@@ -249,6 +263,13 @@
  ],
  "agrifeedpetsupply.com/products/hay-blends-western-timothy-orchard|www.brindlepets.ca/products/oxbow-western-timothy-hay": [],
  "agrifeedpetsupply.com/products/higgins-sunburst%C2%AE-gourmet-natural-treats-fruit-to-nuts|exoticwings.ca/products/higgins-sunburst-treats-fruit-to-nuts": [],
+ "agrifeedpetsupply.com/products/higgins-vita-seed%C2%AE-cockatiel-blend|exoticwings.ca/products/higgins-vita-seed-cockatiel": [
+  [
+   "5364449706013",
+   "29761124892775"
+  ]
+ ],
+ "agrifeedpetsupply.com/products/higgins-vita-seed%C2%AE-finch-blend|exoticwings.ca/products/higgins-vita-seed-finch": [],
  "agrifeedpetsupply.com/products/higgins-worldly-cuisines%C2%AE-spice-market|exoticwings.ca/products/higgins-worldly-cuisines-spice-market": [
   [
    "5365248032797",
@@ -289,8 +310,34 @@
    "43599652159715"
   ]
  ],
+ "agrifeedpetsupply.com/products/open-farm-wild-caught-salmon-dry-cat-food|ashariopets.ca/products/open-farm-grain-free-salmon-cat-food": [
+  [
+   "44126109761770",
+   "52814117208382"
+  ]
+ ],
+ "agrifeedpetsupply.com/products/open-farm-wild-caught-salmon-dry-cat-food|houstonrawpetfood.com/products/open-farm-grain-free-wild-caught-salmon-recipe-dry-cat-food": [
+  [
+   "44126109761770",
+   "43599833694435"
+  ],
+  [
+   "44126109794538",
+   "43599833727203"
+  ]
+ ],
  "agrifeedpetsupply.com/products/orijen-original-grain-free-dry-dog-food|exoticwings.ca/products/orijen-original-dog-food": [],
  "agrifeedpetsupply.com/products/orijen-original-grain-free-dry-dog-food|www.onlynaturalpet.com/products/orijen-grain-free-dry-dog-food": [],
+ "agrifeedpetsupply.com/products/orijen-six-fish-grain-free-dry-cat-food|exoticwings.ca/products/orijen-six-fish-cat-food": [
+  [
+   "1642412376093",
+   "32001205305447"
+  ],
+  [
+   "1642412408861",
+   "32001205338215"
+  ]
+ ],
  "agrifeedpetsupply.com/products/orijen-six-fish-grain-free-dry-cat-food|houstonrawpetfood.com/products/grain-free-six-fish-dry-cat-food": [
   [
    "1642412376093",
@@ -301,12 +348,14 @@
    "43606440444131"
   ]
  ],
+ "agrifeedpetsupply.com/products/oxbow-timothy-carrot|exoticwings.ca/products/oxbow-timothy-carrot": [],
  "agrifeedpetsupply.com/products/small-fruit-veggie-3oz|exoticwings.ca/products/higgins-sunburst-treats-fruits-veggies-small": [
   [
    "44195934241002",
    "44149284405551"
   ]
  ],
+ "agrifeedpetsupply.com/products/stella-chewys-red-meat-raw-blend-kibble|stellaandchewys.com/products/wholesome-grains-raw-blend-baked-kibble-red-meat-recipe": [],
  "agrifeedpetsupply.com/products/tuscan-dream-treat-2oz|exoticwings.ca/products/higgins-worldly-cuisines-tuscan-dream-gourmet-cockable-bird-food-2-5lbs": [
   [
    "44195932995818",
@@ -406,6 +455,15 @@
    "41358620065828"
   ]
  ],
+ "ashariopets.ca/products/fromm-gold-large-breed-adult-dog-food|houstonrawpetfood.com/products/fromm-heartland-gold-grain-free-large-breed-adult-dry-dog-food": [],
+ "ashariopets.ca/products/fromm-gold-large-breed-adult-dog-food|www.onlynaturalpet.com/products/fromm-adult-gold-dry-dog-food": [],
+ "ashariopets.ca/products/fromm-gold-large-breed-adult-dog-food|www.onlynaturalpet.com/products/fromm-heartland-gold-large-breed-adult-dry-dog-food": [],
+ "ashariopets.ca/products/fromm-gold-large-breed-adult-dog-food|www.onlynaturalpet.com/products/fromm-large-breed-adult-gold-dry-dog-food": [
+  [
+   "52822239052094",
+   "41358621081636"
+  ]
+ ],
  "ashariopets.ca/products/fromm-gold-large-breed-adult-dog-food|www.petmax.ca/products/fromm-gold-adult-dog-food": [],
  "ashariopets.ca/products/fromm-gold-large-breed-adult-dog-food|www.thehungrypuppy.com/products/fromm-gold-adult-dry-dog-food": [],
  "ashariopets.ca/products/fromm-gold-large-breed-adult-dog-food|www.thehungrypuppy.com/products/fromm-gold-adult-dry-dog-food/%27%20+%20home%20+%20%27": [],
@@ -433,6 +491,7 @@
    "20323218161767"
   ]
  ],
+ "ashariopets.ca/products/fromm-small-breed-gold-dog-food|www.onlynaturalpet.com/products/fromm-adult-gold-dry-dog-food": [],
  "ashariopets.ca/products/fromm-small-breed-gold-dog-food|www.onlynaturalpet.com/products/fromm-small-breed-adult-gold-dry-dog-food": [
   [
    "52822239347006",
@@ -659,6 +718,9 @@
   ]
  ],
  "ashariopets.ca/products/safari-self-cleaning-slicker-brush-cat|www.brindlepets.ca/products/safari-self-cleaning-slicker-brush": [],
+ "ashariopets.ca/products/tilted-barn-canadian-bacon-miniwags-dog-treats-100-grams|www.petmax.ca/products/tilted-barn-canadian-bacon-dog-treats": [],
+ "ashariopets.ca/products/tilted-barn-canadian-lamb-dog-treats|www.petmax.ca/products/tilted-barn-canadian-lamb-miniwags-dog-treats": [],
+ "ashariopets.ca/products/tilted-barn-pet-co-canadian-bacon-miniwags-dog-treats-100-g|www.petmax.ca/products/tilted-barn-canadian-bacon-dog-treats": [],
  "exoticwings.ca/products/acana-heritage-light-fit-dog-food|www.brindlepets.ca/products/heritage-light-fit": [
   [
    "32143162212455",
@@ -697,6 +759,30 @@
  "exoticwings.ca/products/orijen-regional-red-cat-food|www.petmax.ca/products/orijen-regional-red-entree-wet-cat-food-recipe": [],
  "exoticwings.ca/products/orijen-senior-dog-food|www.onlynaturalpet.com/products/orijen-grain-free-dry-dog-food": [],
  "exoticwings.ca/products/orijen-senior-dog-food|www.onlynaturalpet.com/products/orijen-grain-free-senior-dry-dog-food": [],
+ "exoticwings.ca/products/orijen-six-fish-cat-food|houstonrawpetfood.com/products/grain-free-six-fish-dry-cat-food": [
+  [
+   "32001205305447",
+   "43606440411363"
+  ],
+  [
+   "32001205338215",
+   "43606440444131"
+  ]
+ ],
+ "exoticwings.ca/products/oxbow-timothy-carrot|www.brindlepets.ca/products/oxbow-timothy-hay-carrot": [
+  [
+   "30284878872679",
+   "42783275516040"
+  ]
+ ],
+ "exoticwings.ca/products/oxbow-timothy-tunnel|www.brindlepets.ca/products/oxbow-timothy-hay-tunnel": [
+  [
+   "30284956172391",
+   "42783248679048"
+  ]
+ ],
+ "exoticwings.ca/products/oxbow-timothy-tunnel|www.petsmart.com/small-pet/toys-and-habitat-accessories/tunnels-and-hideouts/oxbow-timothy-hay-club-small-animal-tunnel-and-hideout-14532.html": [],
+ "exoticwings.ca/products/oxbow-timothy-tunnel|www.petsmart.com/small-pet/toys-and-habitat-accessories/tunnels-and-hideouts/oxbow-timothy-hay-club-small-animal-tunnel-and-hideout-5145376.html": [],
  "exoticwings.ca/products/vital-essentials-chicken-hearts-freeze-dried-dog-treat-2oz|www.brindlepets.ca/products/vital-essentials-freeze-dried-chicken-hearts-for-cats": [],
  "exoticwings.ca/products/vital-essentials-minnows-freeze-dried-dog-treat|www.brindlepets.ca/products/vital-essentials-freeze-dried-minnows-for-cats": [],
  "exoticwings.ca/products/worlds-best-cat-litter-low-tracking-dust-control-formula-28-lbs|www.onlynaturalpet.com/products/worlds-best-cat-litter-low-tracking-dust-control": [],
@@ -718,6 +804,7 @@
  ],
  "houstonrawpetfood.com/products/freeze-dried-regional-red-cat-treats|www.petmax.ca/products/orijen-freeze-dried-cat-treats-regional-red": [],
  "houstonrawpetfood.com/products/freeze-dried-regional-red-cat-treats|www.petmax.ca/products/orijen-freeze-dried-dog-treats-regional-red": [],
+ "houstonrawpetfood.com/products/fromm-ancient-gold-adult-dry-dog-food|www.onlynaturalpet.com/products/fromm-adult-gold-dry-dog-food": [],
  "houstonrawpetfood.com/products/fromm-four-star-chicken-a-la-veg-dry-cat-food|www.onlynaturalpet.com/products/fromm-four-star-chicken-a-la-veg-grain-inclusive-recipe-dry-cat-food": [],
  "houstonrawpetfood.com/products/fromm-four-star-grain-free-game-bird-recipe-dry-cat-food|www.onlynaturalpet.com/products/fromm-four-star-chicken-au-frommage-grain-free-recipe-dry-cat-food": [
   [
@@ -735,6 +822,7 @@
    "41358619967524"
   ]
  ],
+ "houstonrawpetfood.com/products/fromm-gold-grain-inclusive-adult-dry-dog-food|www.onlynaturalpet.com/products/fromm-adult-gold-dry-dog-food": [],
  "houstonrawpetfood.com/products/fromm-gold-grain-inclusive-adult-dry-dog-food|www.petmax.ca/products/fromm-gold-adult-dog-food": [],
  "houstonrawpetfood.com/products/fromm-gold-grain-inclusive-large-breed-puppy-dry-dog-food|www.onlynaturalpet.com/products/fromm-large-breed-puppy-gold-dry-dog-food": [],
  "houstonrawpetfood.com/products/fromm-gold-healthy-weight-dry-cat-food|www.onlynaturalpet.com/products/fromm-healthy-weight-gold-dry-cat-food": [
@@ -757,6 +845,18 @@
    "41358620065828"
   ]
  ],
+ "houstonrawpetfood.com/products/fromm-heartland-gold-grain-free-large-breed-adult-dry-dog-food|www.onlynaturalpet.com/products/fromm-adult-gold-dry-dog-food": [],
+ "houstonrawpetfood.com/products/fromm-heartland-gold-grain-free-large-breed-adult-dry-dog-food|www.onlynaturalpet.com/products/fromm-heartland-gold-adult-dry-dog-food": [],
+ "houstonrawpetfood.com/products/fromm-heartland-gold-grain-free-large-breed-adult-dry-dog-food|www.onlynaturalpet.com/products/fromm-large-breed-adult-gold-dry-dog-food": [],
+ "houstonrawpetfood.com/products/fromm-heartland-gold-grain-free-large-breed-adult-dry-dog-food|www.petmax.ca/products/fromm-gold-adult-dog-food": [],
+ "houstonrawpetfood.com/products/fromm-heartland-gold-grain-free-large-breed-adult-dry-dog-food|www.thehungrypuppy.com/products/fromm-gold-adult-dry-dog-food": [],
+ "houstonrawpetfood.com/products/fromm-heartland-gold-grain-free-large-breed-adult-dry-dog-food|www.thehungrypuppy.com/products/fromm-gold-adult-dry-dog-food/%27%20+%20home%20+%20%27": [],
+ "houstonrawpetfood.com/products/fromm-heartland-gold-grain-free-large-breed-adult-dry-dog-food|www.thehungrypuppy.com/products/fromm-gold-adult-dry-dog-food/%7B%7Burl%7D%7D": [],
+ "houstonrawpetfood.com/products/fromm-heartland-gold-grain-free-large-breed-adult-dry-dog-food|www.thehungrypuppy.com/products/fromm-gold-adult-dry-dog-food/tag": [],
+ "houstonrawpetfood.com/products/fromm-heartland-gold-grain-free-large-breed-adult-dry-dog-food|www.thehungrypuppy.com/products/fromm-gold-large-breed-adult-dry-dog-food": [],
+ "houstonrawpetfood.com/products/fromm-heartland-gold-grain-free-large-breed-adult-dry-dog-food|www.thehungrypuppy.com/products/fromm-gold-large-breed-adult-dry-dog-food/%27%20+%20home%20+%20%27": [],
+ "houstonrawpetfood.com/products/fromm-heartland-gold-grain-free-large-breed-adult-dry-dog-food|www.thehungrypuppy.com/products/fromm-gold-large-breed-adult-dry-dog-food/%7B%7Burl%7D%7D": [],
+ "houstonrawpetfood.com/products/fromm-heartland-gold-grain-free-large-breed-adult-dry-dog-food|www.thehungrypuppy.com/products/fromm-gold-large-breed-adult-dry-dog-food/tag": [],
  "houstonrawpetfood.com/products/grain-free-freeze-dried-tundra-cat-treats|www.brindlepets.ca/products/freeze-dried-tundra-treats": [],
  "houstonrawpetfood.com/products/grain-free-freeze-dried-tundra-cat-treats|www.onlynaturalpet.com/products/orijen-freeze-dried-cat-treats-1": [
   [
@@ -912,9 +1012,12 @@
  ],
  "houstonrawpetfood.com/products/stella-chewys-grain-free-chick-chick-chicken-dinner-morsels-freeze-dried-raw-cat-food|www.onlynaturalpet.com/products/stella-chewys-grain-free-freeze-dried-cat-food": [],
  "houstonrawpetfood.com/products/stella-chewys-raw-coated-kibble-cage-free-chicken-recipe-dry-cat-food|stellaandchewys.com/products/raw-coated-kibble-kitten-cage-free-chicken-recipe": [],
+ "houstonrawpetfood.com/products/stella-chewys-sea-licious-salmon-cod-dinner-morsels-grain-free-freeze-dried-raw-cat-food|www.onlynaturalpet.com/products/stella-chewys-grain-free-freeze-dried-cat-food": [],
+ "well.ca/products/catit-fish-dinner-with-tuna-carrot_280694.html|www.petmax.ca/products/catit-wet-cat-food-fish-dinner-with-tuna-carrot": [],
  "well.ca/products/catit-go-natural-pea-husk-clumping_303748.html|www.brindlepets.ca/products/catit-go-natural-pea-husk-clumping-cat-litter-12-3-lbs": [],
  "well.ca/products/catit-go-natural-pea-husk-clumping_303748.html|www.petmax.ca/products/catit-go-natural-pea-husk-multi-cat-clumping-litter-vanilla-scented-6-4-kg": [],
  "well.ca/products/catit-go-natural-pea-husk-clumping_303749.html|www.brindlepets.ca/products/catit-go-natural-pea-husk-clumping-cat-litter-12-3-lbs": [],
+ "well.ca/products/catit-nibbly-grills-cat-treats_343385.html|www.petmax.ca/products/catit-nibbly-grills-treats-chicken-shrimp": [],
  "well.ca/products/catit-nibbly-jerky-cat-treats_343383.html|www.petmax.ca/products/catit-nibbly-jerky-treats-chicken-fish": [],
  "well.ca/products/fresh-news-cat-litter_57107.html|www.brindlepets.ca/products/fresh-news-cat-litter-25-lbs": [],
  "well.ca/products/fresh-news-cat-litter_57107.html|www.petmax.ca/products/fresh-news-premium-paper-cat-litter": [],
@@ -973,10 +1076,14 @@
  "www.brindlepets.ca/products/orijen-regional-red|www.petmax.ca/products/orijen-pate-wet-dog-regional-red-with-liver": [],
  "www.brindlepets.ca/products/orijen-regional-red|www.petmax.ca/products/orijen-regional-red-dry-dog-food-recipe": [],
  "www.brindlepets.ca/products/orijen-regional-red|www.petmax.ca/products/orijen-wet-dog-regional-red-stew-recipe": [],
+ "www.brindlepets.ca/products/oxbow-timothy-hay-tunnel|www.petsmart.com/small-pet/toys-and-habitat-accessories/tunnels-and-hideouts/oxbow-timothy-hay-club-small-animal-tunnel-and-hideout-14532.html": [],
+ "www.brindlepets.ca/products/oxbow-timothy-hay-tunnel|www.petsmart.com/small-pet/toys-and-habitat-accessories/tunnels-and-hideouts/oxbow-timothy-hay-club-small-animal-tunnel-and-hideout-5145376.html": [],
  "www.brindlepets.ca/products/oxbow-western-timothy-hay|www.petsmart.com/small-pet/food-treats-and-hay/hay/oxbow-foraging-hay-blend-teff-and-western-timothy-hay---rabbit-and-guinea-pig-food-5377491.html": [],
  "www.brindlepets.ca/products/oxbow-western-timothy-hay|www.petsmart.com/small-pet/food-treats-and-hay/hay/oxbow-western-timothy-hay---rabbit-and-guinea-pig-food---15oz-40lb-5134288.html": [],
  "www.brindlepets.ca/products/oxbow-western-timothy-hay|www.petsmart.com/small-pet/food-treats-and-hay/hay/oxbow-western-timothy-hay---rabbit-and-guinea-pig-food---15oz-40lb-5174852.html": [],
  "www.brindlepets.ca/products/oxbow-western-timothy-hay|www.petsmart.com/small-pet/food-treats-and-hay/hay/oxbow-western-timothy-hay-and-orchard-grass---rabbit-and-guinea-pig-food---15oz-90oz-5271550.html": [],
+ "www.brindlepets.ca/products/royal-canin-digestive-care-cat-food|www.petsmart.com/cat/food-and-treats/wet-food/single-cans/royal-canin-feline-care-nutrition-digestive-care-adult-cat---slices-in-gravy-wet-food-51-oz-81507.html": [],
+ "www.brindlepets.ca/products/royal-canin-digestive-care-cat-food|www.petsmart.com/cat/food-and-treats/wet-food/single-cans/royal-canin-feline-care-nutrition-digestive-care-adult-cat-wet-food---thin-slices-in-gravy-3-oz-5182530.html": [],
  "www.brindlepets.ca/products/ruffwear-dog-harness-front-range|www.onlynaturalpet.com/products/ruffwear-front-range-flex-dog-harness": [],
  "www.brindlepets.ca/products/ruffwear-dog-harness-front-range|www.onlynaturalpet.com/products/ruffwear-front-range-harness-for-dogs": [
   [
@@ -1095,6 +1202,64 @@
    "40933445206052"
   ]
  ],
+ "www.onlynaturalpet.com/products/fromm-adult-gold-dry-dog-food|www.petmax.ca/products/fromm-gold-adult-dog-food": [],
+ "www.onlynaturalpet.com/products/fromm-adult-gold-dry-dog-food|www.thehungrypuppy.com/products/fromm-gold-adult-dry-dog-food": [
+  [
+   "41358620327972",
+   "19806437113953"
+  ],
+  [
+   "41358620360740",
+   "19806437081185"
+  ],
+  [
+   "41358620393508",
+   "19806437048417"
+  ]
+ ],
+ "www.onlynaturalpet.com/products/fromm-adult-gold-dry-dog-food|www.thehungrypuppy.com/products/fromm-gold-adult-dry-dog-food/%27%20+%20home%20+%20%27": [
+  [
+   "41358620327972",
+   "19806437113953"
+  ],
+  [
+   "41358620360740",
+   "19806437081185"
+  ],
+  [
+   "41358620393508",
+   "19806437048417"
+  ]
+ ],
+ "www.onlynaturalpet.com/products/fromm-adult-gold-dry-dog-food|www.thehungrypuppy.com/products/fromm-gold-adult-dry-dog-food/%7B%7Burl%7D%7D": [
+  [
+   "41358620327972",
+   "19806437113953"
+  ],
+  [
+   "41358620360740",
+   "19806437081185"
+  ],
+  [
+   "41358620393508",
+   "19806437048417"
+  ]
+ ],
+ "www.onlynaturalpet.com/products/fromm-adult-gold-dry-dog-food|www.thehungrypuppy.com/products/fromm-gold-adult-dry-dog-food/tag": [
+  [
+   "41358620327972",
+   "19806437113953"
+  ],
+  [
+   "41358620360740",
+   "19806437081185"
+  ],
+  [
+   "41358620393508",
+   "19806437048417"
+  ]
+ ],
+ "www.onlynaturalpet.com/products/fromm-adult-gold-dry-dog-food|www.thehungrypuppy.com/products/fromm-gold-large-breed-adult-dry-dog-food": [],
  "www.onlynaturalpet.com/products/greenies-pill-pockets-medicine-delivery-system-cat-treats|www.petmax.ca/products/greenies-pill-pockets-for-dogs": [],
  "www.onlynaturalpet.com/products/orijen-freeze-dried-cat-treats-1|www.petmax.ca/products/orijen-freeze-dried-cat-treats-original": [
   [

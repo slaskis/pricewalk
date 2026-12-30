@@ -1,4 +1,5 @@
 {
+ "hifi.shop/products/audeze-lcd-xc|sg-akustik.de/shop/audeze-lcd-xc-creator-package": [],
  "hifi.shop/products/audeze-lcd-xc|www.hifihut.ie/products/audeze-lcd-xc-closed-back-hedphones-maple": [],
  "hifi.shop/products/beyerdynamic-dt-990-pro-x|www.gear4music.se/sv/Hem-Audio/beyerdynamic-DT-990-Pro-Black-Special-Edition-Headphones-250-Ohms/2TAL": [],
  "hifi.shop/products/beyerdynamic-dt-990-pro-x|www.gear4music.se/sv/Inspelning-and-datorer/beyerdynamic-DT-990-Pro-horlurar-250-Ohm/7AE": [],
@@ -76,10 +77,14 @@
   ]
  ],
  "hifi.shop/products/dali-sonik-cinema|www.hifihut.ie/products/dali-sonik-cinema-lcr-speaker-single": [],
+ "hifi.shop/products/dali-sub-e-9-f|www.easylounge.com/products/dali-sub-e-9-f-blanc-satin-152773": [],
+ "hifi.shop/products/dali-sub-e-9-f|www.easylounge.com/products/dali-sub-e-9-f-noir-satin-152774": [],
  "hifi.shop/products/devialet-dione-op-ra|stoneaudio.co.uk/products/devialet-dione": [],
  "hifi.shop/products/devialet-dione-op-ra|www.hifi-profis-da.de/products/devialet-dione": [],
  "hifi.shop/products/devialet-dione|stoneaudio.co.uk/products/devialet-dione": [],
  "hifi.shop/products/devialet-dione|www.hifi-profis-da.de/products/devialet-dione": [],
+ "hifi.shop/products/devialet-phantom-ultimate-108-db|sg-akustik.de/shop/devialet-phantom-ultimate-108-db": [],
+ "hifi.shop/products/devialet-phantom-ultimate-108-db|sg-akustik.de/shop/devialet-tree-phantom-ultimate-108-db-stueck": [],
  "hifi.shop/products/devialet-phantom-ultimate-108-db|stoneaudio.co.uk/products/devialet-phantom-ultimate-108-db": [],
  "hifi.shop/products/devialet-phantom-ultimate-108-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-108-dB-Drahtloser-Lautsprecher-einzeln-Licht-Pearl/7GST": [],
  "hifi.shop/products/devialet-phantom-ultimate-108-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-108-dB-Wireless-Lautsprecher-Paar-Deep-Forest/7J09": [],
@@ -106,7 +111,16 @@
   ]
  ],
  "hifi.shop/products/devialet-phantom-ultimate-108-db|www.easylounge.com/products/devialet-tree-phantom-ultimate-108-db-deep-forest-197540": [],
+ "hifi.shop/products/devialet-phantom-ultimate-108-db|www.easylounge.com/products/devialet-tree-phantom-ultimate-108-db-light-pearl-197539": [],
+ "hifi.shop/products/devialet-phantom-ultimate-98-db|sg-akustik.de/shop/devialet-gecko-phantom-ultimate-98-db": [],
+ "hifi.shop/products/devialet-phantom-ultimate-98-db|sg-akustik.de/shop/devialet-tree-phantom-ultimate-98-db-stueck": [],
  "hifi.shop/products/devialet-phantom-ultimate-98-db|stoneaudio.co.uk/products/devialet-phantom-ultimate-98-db": [],
+ "hifi.shop/products/devialet-phantom-ultimate-98-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-98-dB-Drahtloser-Lautsprecher-Einzeln-Pulse-Blue/8H0U": [
+  [
+   "53921411694858",
+   "single"
+  ]
+ ],
  "hifi.shop/products/devialet-phantom-ultimate-98-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-98-dB-Drahtloser-Lautsprecher-einzeln-Light-Pearl/7GTH": [],
  "hifi.shop/products/devialet-phantom-ultimate-98-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-98-dB-Kabelloser-Lautsprecher-Paar-Pulse-Blue/8IJK": [],
  "hifi.shop/products/devialet-phantom-ultimate-98-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-98-dB-Wireless-Lautsprecher-Paar-Deep-Forest/7J0C": [],
@@ -117,6 +131,36 @@
  "hifi.shop/products/devialet-phantom-ultimate-98-db|www.av.com/de/en/Speakers/Devialet-Phantom-Ultimate-98-dB-Wireless-Speaker-Pair-Pulse-Blue/8IJK": [],
  "hifi.shop/products/devialet-phantom-ultimate-98-db|www.av.com/de/en/Speakers/Devialet-Phantom-Ultimate-98-dB-Wireless-Speaker-Single-Deep-Forest/7GTI": [],
  "hifi.shop/products/devialet-phantom-ultimate-98-db|www.av.com/de/en/Speakers/Devialet-Phantom-Ultimate-98-dB-Wireless-Speaker-Single-Light-Pearl/7GTH": [],
+ "hifi.shop/products/devialet-phantom-ultimate-98-db|www.easylounge.com/products/devialet-gecko-phantom-ultimate-98-db-deep-forest-197560": [],
+ "hifi.shop/products/devialet-phantom-ultimate-98-db|www.easylounge.com/products/devialet-gecko-phantom-ultimate-98-db-light-pearl-197558": [],
+ "hifi.shop/products/devialet-phantom-ultimate-98-db|www.easylounge.com/products/devialet-phantom-ultimate-98-db-deep-forest-197552": [
+  [
+   "53953591542026",
+   "62927744958794"
+  ]
+ ],
+ "hifi.shop/products/devialet-phantom-ultimate-98-db|www.easylounge.com/products/devialet-phantom-ultimate-98-db-opera-de-paris-197553": [
+  [
+   "53953591607562",
+   "62927706947914"
+  ]
+ ],
+ "hifi.shop/products/devialet-phantom-ultimate-98-db|www.easylounge.com/products/devialet-phantom-ultimate-98-db-pulse-blue-208415": [
+  [
+   "53921411694858",
+   "63576426217802"
+  ]
+ ],
+ "hifi.shop/products/devialet-phantom-ultimate-98-db|www.easylounge.com/products/devialet-tree-phantom-ultimate-98-db-deep-forest-197555": [],
+ "hifi.shop/products/devialet-tree-phantom-ultimate-98-db|sg-akustik.de/shop/devialet-tree-phantom-ultimate-98-db-stueck": [],
+ "hifi.shop/products/devialet-tree-phantom-ultimate-98-db|stoneaudio.co.uk/products/devialet-phantom-ultimate-98-db": [],
+ "hifi.shop/products/devialet-tree-phantom-ultimate-98-db|www.easylounge.com/products/devialet-tree-phantom-ultimate-98-db-deep-forest-197555": [
+  [
+   "53953591410954",
+   "62927679390026"
+  ]
+ ],
+ "hifi.shop/products/hifiman-sundara-silver|sg-akustik.de/shop/hifiman-sundara-silver": [],
  "hifi.shop/products/kef-kube-12-mie|www.hifihub.no/nettbutikk/hoyttalere/subwoofere/kef-kube-12-mie/": [],
  "hifi.shop/products/kef-ls50-wireless-ii-paar|www.hifi-profis-da.de/products/kef-ls50-wireless-ii-paar": [
   [
@@ -187,6 +231,7 @@
    "54752756662595"
   ]
  ],
+ "hifi.shop/products/pro-ject-t1-evo-bt|www.recordcase.de/pro-ject-t1-evo": [],
  "hifi.shop/products/pro-ject-t2-w|www.av.com/de/de/Hi-Fi/Pro-Ject-T2-Plattenspieler-Nussbaum/6DCY": [],
  "hifi.shop/products/pro-ject-t2-w|www.av.com/de/de/Hi-Fi/Pro-Ject-T2-Plattenspieler-Satin-White/6DCX": [],
  "hifi.shop/products/pro-ject-t2-w|www.av.com/de/de/Hi-Fi/Pro-Ject-T2-Super-Phono-Plattenspieler-WeiB/6DD2": [],
@@ -195,6 +240,42 @@
  "hifi.shop/products/pro-ject-t2-w|www.recordcase.de/pro-ject-t2-super-phono": [],
  "hifi.shop/products/pro-ject-t2-w|www.recordcase.de/pro-ject-t2-w-black-b-stock": [],
  "hifi.shop/products/sennheiser-ambeo-soundbar-max-sb01-eu|www.hifi-profis-da.de/products/sennheiser-ambeo-max-soundbar": [],
+ "hifi.shop/products/sonus-faber-olympica-iii-g3-paar|sg-akustik.de/shop/sonus-faber-olympica-iii-g3-stueck": [],
+ "sg-akustik.de/shop/devialet-gecko-phantom-ultimate-98-db|stoneaudio.co.uk/products/devialet-phantom-ultimate-98-db": [],
+ "sg-akustik.de/shop/devialet-gecko-phantom-ultimate-98-db|www.easylounge.com/products/devialet-gecko-phantom-ultimate-98-db-deep-forest-197560": [],
+ "sg-akustik.de/shop/devialet-gecko-phantom-ultimate-98-db|www.easylounge.com/products/devialet-gecko-phantom-ultimate-98-db-light-pearl-197558": [],
+ "sg-akustik.de/shop/devialet-phantom-ultimate-108-db|stoneaudio.co.uk/products/devialet-phantom-ultimate-108-db": [],
+ "sg-akustik.de/shop/devialet-phantom-ultimate-108-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-108-dB-Drahtloser-Lautsprecher-einzeln-Licht-Pearl/7GST": [],
+ "sg-akustik.de/shop/devialet-phantom-ultimate-108-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-108-dB-Wireless-Lautsprecher-Paar-Deep-Forest/7J09": [],
+ "sg-akustik.de/shop/devialet-phantom-ultimate-108-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-108-dB-Wireless-Lautsprecher-Paar-Light-Pearl/7J07": [],
+ "sg-akustik.de/shop/devialet-phantom-ultimate-108-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-108-dB-Wireless-Lautsprecher-Paar-Opera-de-Paris/7J0A": [],
+ "sg-akustik.de/shop/devialet-phantom-ultimate-108-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-108-dB-Wireless-Lautsprecher-einzeln-Deep-Forest/7GSX": [],
+ "sg-akustik.de/shop/devialet-phantom-ultimate-108-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-108-dB-Wireless-Lautsprecher-einzeln-Opera-de-Paris/7GSY": [],
+ "sg-akustik.de/shop/devialet-phantom-ultimate-108-db|www.easylounge.com/products/devialet-phantom-ultimate-108-db-deep-forest-197536": [],
+ "sg-akustik.de/shop/devialet-phantom-ultimate-108-db|www.easylounge.com/products/devialet-phantom-ultimate-108-db-opera-de-paris-197537": [],
+ "sg-akustik.de/shop/devialet-phantom-ultimate-108-db|www.easylounge.com/products/devialet-tree-phantom-ultimate-108-db-deep-forest-197540": [],
+ "sg-akustik.de/shop/devialet-phantom-ultimate-108-db|www.easylounge.com/products/devialet-tree-phantom-ultimate-108-db-light-pearl-197539": [],
+ "sg-akustik.de/shop/devialet-tree-phantom-ultimate-108-db-stueck|stoneaudio.co.uk/products/devialet-phantom-ultimate-108-db": [],
+ "sg-akustik.de/shop/devialet-tree-phantom-ultimate-98-db-stueck|stoneaudio.co.uk/products/devialet-phantom-ultimate-98-db": [],
+ "sg-akustik.de/shop/hifiman-sundara-closed-back|www.easylounge.com/products/hifiman-sundara-closed-back-174194": [
+  [
+   "single",
+   "62928059924810"
+  ]
+ ],
+ "sg-akustik.de/shop/hifiman-sundara-closed-back|www.son-video.com/article/nomade-casques-et-ecouteurs-casques-gamer/hifiman/sundara-closed-back-plus-boom-mic": [],
+ "sg-akustik.de/shop/hifiman-sundara-closed-back|www.son-video.com/article/nomade-casques-et-ecouteurs-casques-hi-fi/hifiman/sundara-ferme": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "sg-akustik.de/shop/hifiman-sundara-silver|www.son-video.com/article/nomade-casques-et-ecouteurs-casques-hi-fi/hifiman/sundara-v4-silver": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "stoneaudio.co.uk/products/ac-dc-turntable|www.recordcase.de/pro-ject-ac-dc-limited-edition-turntable": [],
  "stoneaudio.co.uk/products/audio-technica-at-lp70xbt-turntable|www.hifihut.ie/products/audio-technica-at-lp70xbt-bluetooth-turntable": [
   [
@@ -202,6 +283,13 @@
    "49257126953283"
   ]
  ],
+ "stoneaudio.co.uk/products/audio-technica-at-lp70xbt-turntable|www.towerrecords.ie/products/audio-technica-at-lp70xbt": [],
+ "stoneaudio.co.uk/products/devialet-phantom-ii-98-db|www.hifi-profis-da.de/products/devialet-phantom-ii-98-db": [],
+ "stoneaudio.co.uk/products/devialet-phantom-ii-98-db|www.hifi-profis-da.de/products/devialet-phantom-ii-98-db-opera": [],
+ "stoneaudio.co.uk/products/devialet-phantom-ultimate-108-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-108-dB-Drahtloser-Lautsprecher-einzeln-Licht-Pearl/7GST": [],
+ "stoneaudio.co.uk/products/devialet-phantom-ultimate-108-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-108-dB-Wireless-Lautsprecher-Paar-Deep-Forest/7J09": [],
+ "stoneaudio.co.uk/products/devialet-phantom-ultimate-108-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-108-dB-Wireless-Lautsprecher-Paar-Light-Pearl/7J07": [],
+ "stoneaudio.co.uk/products/devialet-phantom-ultimate-108-db|www.av.com/de/de/Redner/Devialet-Phantom-Ultimate-108-dB-Wireless-Lautsprecher-Paar-Opera-de-Paris/7J0A": [],
  "stoneaudio.co.uk/products/elvis-turntable|www.recordcase.de/pro-ject-elvis-turntable": [],
  "stoneaudio.co.uk/products/kef-xio-soundbar|www.hifi-profis-da.de/products/xio-soundbar": [
   [
