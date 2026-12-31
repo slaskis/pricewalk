@@ -24,7 +24,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.bueromarkt-ag.de",
@@ -41,7 +41,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.cremashop.dk",
@@ -49,7 +49,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.nespresso.com",
@@ -85,7 +85,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "ravecoffee.co.uk",
@@ -93,7 +93,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "origincoffee.co.uk",
@@ -101,7 +101,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30",
+  "read": "2026-12-31",
   "query": "country=GB"
  },
  {
@@ -110,7 +110,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.cworks.co.uk",
@@ -118,7 +118,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.liminicoffee.co.uk",
@@ -136,7 +136,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "grind.co.uk",
@@ -144,7 +144,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30",
+  "read": "2026-12-31",
   "query": "country=GB"
  },
  {
@@ -163,7 +163,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.koffiecentrale.nl",
@@ -180,7 +180,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.deonlinedrogist.nl",
@@ -206,7 +206,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.delonghi.com",
@@ -214,7 +214,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.komplett.no",
@@ -222,7 +222,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30",
+  "read": "2026-12-31",
   "rule": {
    "price_re": "id=\"cash-price-container\"[\\s\\S]*?class=\"product-price-now\"\u003e([^\u003c]+)\u003c/span\u003e",
    "url_re": "^/product/[0-9]+/[^?#]+$"
@@ -235,7 +235,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "barista-espresso.se",
@@ -243,7 +243,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.roastmarket.at",
@@ -251,7 +251,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.greenweez.com",
@@ -268,7 +268,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "discountcoffee.ie",
@@ -276,7 +276,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-30",
+  "read": "2026-12-31",
   "query": "country=IE"
  },
  {
@@ -285,7 +285,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "wicklowwaywines.ie",
@@ -293,7 +293,9 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-30"
+  "read": "2026-12-31",
+  "dry_runs": 1,
+  "learned": "2026-12-31"
  },
  {
   "host": "huntoffice.ie",
@@ -301,7 +303,8 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-30"
+  "read": "2026-12-31",
+  "refusals": 1
  },
  {
   "host": "www.tchibo.de",
@@ -309,7 +312,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.kaufland.de",
@@ -317,8 +320,8 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30",
-  "refusals": 1
+  "read": "2026-12-31",
+  "refusals": 2
  },
  {
   "host": "www.formland.com",
@@ -326,8 +329,8 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30",
-  "dry_runs": 1
+  "read": "2026-12-31",
+  "dry_runs": 2
  },
  {
   "host": "biokapslen.dk",
@@ -335,7 +338,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.redber.co.uk",
@@ -343,7 +346,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30",
+  "read": "2026-12-31",
   "query": "country=GB"
  },
  {
@@ -352,7 +355,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30",
+  "read": "2026-12-31",
   "query": "country=GB"
  },
  {
@@ -361,7 +364,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.darkwoodscoffee.co.uk",
@@ -369,7 +372,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.realfoods.co.uk",
@@ -377,7 +380,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.bettys.co.uk",
@@ -385,7 +388,8 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30"
+  "read": "2026-12-31",
+  "learned": "2026-12-31"
  },
  {
   "host": "www.ah.nl",
@@ -393,8 +397,8 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30",
-  "refusals": 1
+  "read": "2026-12-31",
+  "refusals": 2
  },
  {
   "host": "www.kruidvat.nl",
@@ -402,8 +406,8 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30",
-  "refusals": 1
+  "read": "2026-12-31",
+  "refusals": 2
  },
  {
   "host": "www.123inkt.nl",
@@ -411,7 +415,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.onlinekoffie.com",
@@ -419,7 +423,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.roastmarket.nl",
@@ -427,7 +431,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "behemoth-store.com",
@@ -435,7 +439,85 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30",
+  "read": "2026-12-31",
   "query": "country=NO"
+ },
+ {
+  "host": "www.gurkerl.at",
+  "country": "AT",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-31",
+  "read": "2026-12-31",
+  "refusals": 1
+ },
+ {
+  "host": "www.tchibo.at",
+  "country": "AT",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-31",
+  "read": "2026-12-31"
+ },
+ {
+  "host": "www.eduscho.at",
+  "country": "AT",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-31",
+  "read": "2026-12-31",
+  "refusals": 1
+ },
+ {
+  "host": "www.mediamarkt.at",
+  "country": "AT",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-31",
+  "read": "2026-12-31",
+  "refusals": 1
+ },
+ {
+  "host": "www.cartenoire.fr",
+  "country": "FR",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-31",
+  "read": "2026-12-31"
+ },
+ {
+  "host": "www.truffaut.com",
+  "country": "FR",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-31",
+  "read": "2026-12-31",
+  "refusals": 1
+ },
+ {
+  "host": "www.natureetdecouvertes.com",
+  "country": "FR",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-31",
+  "read": "2026-12-31"
+ },
+ {
+  "host": "www.auchan.fr",
+  "country": "FR",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-31",
+  "read": "2026-12-31",
+  "refusals": 1
+ },
+ {
+  "host": "shop.supervalu.ie",
+  "country": "IE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2026-12-31",
+  "read": "2026-12-31",
+  "refusals": 1
  }
 ]

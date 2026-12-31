@@ -5,7 +5,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "contractorcave.ca",
@@ -13,7 +13,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "canucktools.ca",
@@ -21,7 +21,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.equipementpolar.com",
@@ -29,7 +29,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "acmetools.com",
@@ -55,7 +55,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "toolup.com",
@@ -63,7 +63,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.ringsend.com",
@@ -89,7 +89,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.hanessupply.com",
@@ -106,7 +106,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30",
+  "read": "2026-12-31",
   "query": "country=CA"
  },
  {
@@ -115,7 +115,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.leevalley.com",
@@ -123,8 +123,8 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30",
-  "refusals": 1
+  "read": "2026-12-31",
+  "refusals": 2
  },
  {
   "host": "gemplers.com",
@@ -132,7 +132,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "www.hartvillehardware.com",
@@ -140,7 +140,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30"
+  "read": "2026-12-31"
  },
  {
   "host": "heydensupply.com",
@@ -148,6 +148,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30"
+  "read": "2026-12-30",
+  "refusals": 1
  }
 ]

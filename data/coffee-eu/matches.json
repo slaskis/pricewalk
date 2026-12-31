@@ -4,6 +4,7 @@
  "discountcoffee.ie/products/illy-espresso-decaf-ground-coffee-250g|www.onlinekoffie.com/products/illy-dacaf-250g": [],
  "discountcoffee.ie/products/illy-intenso-espresso-bold-dark-roast-ground-coffee-250g|www.onlinekoffie.com/products/illy-espresso-intenso": [],
  "discountcoffee.ie/products/illy-intenso-espresso-bold-dark-roast-ground-coffee-250g|www.roastmarket.at/illy-espresso-intenso-250g.html": [],
+ "discountcoffee.ie/products/illy-intenso-espresso-bold-dark-roast-ground-coffee-250g|www.roastmarket.nl/illy-espresso-intenso-250g.html": [],
  "discountcoffee.ie/products/lavazza-brown-crema-aroma-coffee-beans-1kg|www.roastmarket.at/lavazza-crema-e-aroma-1kg.html": [],
  "discountcoffee.ie/products/lavazza-crema-e-aroma-coffee-beans-1kg|koffiezone.nl/nl/lavazza-crema-e-aroma-koffiebonen-1kg.html": [
   [
@@ -20,6 +21,12 @@
   ]
  ],
  "discountcoffee.ie/products/lavazza-qualita-oro-beans-1kg|www.roastmarket.at/lavazza-qualita-oro-1kg.html": [
+  [
+   "50093984940355",
+   "single"
+  ]
+ ],
+ "discountcoffee.ie/products/lavazza-qualita-oro-beans-1kg|www.roastmarket.nl/lavazza-qualita-oro-1kg.html": [
   [
    "50093984940355",
    "single"
@@ -64,6 +71,7 @@
  "koffiezone.nl/nl/caffe-borbone-selection-espresso-intenso-bonen-1kg.html|www.roastmarket.at/caffe-borbone-selection-espresso-intenso-vorteilspaket-4kg.html": [],
  "koffiezone.nl/nl/caffe-borbone-selection-espresso-intenso-bonen-1kg.html|www.roastmarket.nl/caffe-borbone-selection-espresso-intenso-1kg.html": [],
  "koffiezone.nl/nl/costa-signature-blend-koffiebonen-1-kg.html|ravecoffee.co.uk/products/signature-blend": [],
+ "koffiezone.nl/nl/crema-e-gusto-classico-bonen-1kg.html|www.roastmarket.at/lavazza-crema-e-gusto-classico-1kg.html": [],
  "koffiezone.nl/nl/crema-e-gusto-classico-bonen-1kg.html|www.roastmarket.nl/lavazza-crema-e-gusto-classico-1kg.html": [],
  "koffiezone.nl/nl/dolce-gusto-latte-macchiato-caramel-30-1515-capsul.html|www.komplett.no/product/1184790/hjem-fritid/kaffe/kaffekapsler/starbucks-caramel-macchiato": [],
  "koffiezone.nl/nl/illy-classico-gemalen-koffie-blik-250-gram.html|www.cremashop.dk/da/products/illy/classico-filter": [
@@ -99,6 +107,7 @@
    "single"
   ]
  ],
+ "koffiezone.nl/nl/lavazza-crema-e-gusto-espresso-classico-bonen-1kg.html|www.roastmarket.at/lavazza-crema-e-gusto-classico-1kg.html": [],
  "koffiezone.nl/nl/lavazza-crema-e-gusto-espresso-classico-bonen-1kg.html|www.roastmarket.nl/lavazza-crema-e-gusto-classico-1kg.html": [],
  "koffiezone.nl/nl/lavazza-dolce-caffe-crema-bonen-1kg-1.html|www.roastmarket.at/lavazza-caffe-crema-dolce-1kg.html": [
   [
@@ -115,6 +124,12 @@
  "koffiezone.nl/nl/lavazza-expert-crema-e-aroma-bonen-1kg.html|www.onlinekoffie.com/products/lavazza-crema-e-aroma-1kg": [],
  "koffiezone.nl/nl/lavazza-expert-crema-e-aroma-bonen-1kg.html|www.roastmarket.at/lavazza-crema-e-aroma-1kg.html": [],
  "koffiezone.nl/nl/lavazza-oro-koffiebonen-1kg.html|www.roastmarket.at/lavazza-qualita-oro-1kg.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "koffiezone.nl/nl/lavazza-oro-koffiebonen-1kg.html|www.roastmarket.nl/lavazza-qualita-oro-1kg.html": [
   [
    "single",
    "single"
@@ -168,25 +183,31 @@
  "www.cremashop.dk/da/products/lucaffe/classic/325|www.roastmarket.at/lucaffe-classic-1kg.html": [],
  "www.cremashop.dk/da/products/lucaffe/classic/325|www.roastmarket.at/lucaffe-classic-250g-dose.html": [],
  "www.cremashop.dk/da/products/lucaffe/classic/325|www.roastmarket.at/lucaffe-classic-gemahlen-250g-dose.html": [],
+ "www.cremashop.dk/da/products/lucaffe/classic/325|www.roastmarket.nl/lucaffe-classic-250g-blik.html": [],
  "www.cremashop.dk/da/products/lucaffe/classic/325|www.roastmarket.nl/lucaffe-classic-gemalen-250g-blik.html": [],
  "www.cremashop.dk/da/products/lucaffe/classic/329|www.roastmarket.at/lucaffe-classic-1kg.html": [],
  "www.cremashop.dk/da/products/lucaffe/classic/329|www.roastmarket.at/lucaffe-classic-250g-dose.html": [],
  "www.cremashop.dk/da/products/lucaffe/classic/329|www.roastmarket.at/lucaffe-classic-gemahlen-250g-dose.html": [],
+ "www.cremashop.dk/da/products/lucaffe/classic/329|www.roastmarket.nl/lucaffe-classic-250g-blik.html": [],
  "www.cremashop.dk/da/products/lucaffe/classic/329|www.roastmarket.nl/lucaffe-classic-gemalen-250g-blik.html": [],
  "www.cremashop.dk/da/products/lucaffe/classic/330|www.roastmarket.at/lucaffe-classic-1kg.html": [],
  "www.cremashop.dk/da/products/lucaffe/classic/330|www.roastmarket.at/lucaffe-classic-250g-dose.html": [],
  "www.cremashop.dk/da/products/lucaffe/classic/330|www.roastmarket.at/lucaffe-classic-gemahlen-250g-dose.html": [],
+ "www.cremashop.dk/da/products/lucaffe/classic/330|www.roastmarket.nl/lucaffe-classic-250g-blik.html": [],
  "www.cremashop.dk/da/products/lucaffe/classic/330|www.roastmarket.nl/lucaffe-classic-gemalen-250g-blik.html": [],
  "www.cremashop.dk/da/products/lucaffe/classic|www.roastmarket.at/lucaffe-classic-1kg.html": [],
  "www.cremashop.dk/da/products/lucaffe/classic|www.roastmarket.at/lucaffe-classic-250g-dose.html": [],
  "www.cremashop.dk/da/products/lucaffe/classic|www.roastmarket.at/lucaffe-classic-gemahlen-250g-dose.html": [],
+ "www.cremashop.dk/da/products/lucaffe/classic|www.roastmarket.nl/lucaffe-classic-250g-blik.html": [],
  "www.cremashop.dk/da/products/lucaffe/classic|www.roastmarket.nl/lucaffe-classic-gemalen-250g-blik.html": [],
  "www.cremashop.dk/da/products/passalacqua/cremador/158|www.roastmarket.at/passalacqua-cremador-1kg.html": [],
  "www.cremashop.dk/da/products/passalacqua/cremador/158|www.roastmarket.at/passalacqua-cremador-gemahlen-250g.html": [],
  "www.cremashop.dk/da/products/passalacqua/cremador/158|www.roastmarket.nl/passalacqua-cremador-1kg.html": [],
+ "www.cremashop.dk/da/products/passalacqua/cremador/158|www.roastmarket.nl/passalacqua-cremador-gemalen-250g.html": [],
  "www.cremashop.dk/da/products/passalacqua/harem/3536|www.roastmarket.at/passalacqua-harem-1kg.html": [],
  "www.cremashop.dk/da/products/passalacqua/harem/3536|www.roastmarket.at/passalacqua-harem-gemahlen-250g-dose.html": [],
  "www.cremashop.dk/da/products/passalacqua/harem/3536|www.roastmarket.nl/passalacqua-harem-1kg.html": [],
+ "www.cremashop.dk/da/products/passalacqua/harem/3536|www.roastmarket.nl/passalacqua-harem-gemalen-250g-blik.html": [],
  "www.cremashop.dk/da/products/passalacqua/mehari/490|www.roastmarket.at/passalacqua-mehari-1kg.html": [],
  "www.cremashop.dk/da/products/passalacqua/mehari/490|www.roastmarket.nl/passalacqua-mehari-1kg.html": [],
  "www.cremashop.dk/da/products/starbucks/nespresso-breakfast-blend/13309|www.komplett.no/product/1174732/hjem-fritid/kaffe/kaffekapsler/starbucks-house-blend": [],
@@ -206,6 +227,8 @@
  ],
  "www.komplett.no/product/1315287/hjem-fritid/kaffe/kaffekapsler/starbucks-by-nespresso-blonde-espresso|www.roastmarket.at/starbucksr-espresso-roast-10-kapseln-nespressor-kompatibel.html": [],
  "www.komplett.no/product/1335597/hjem-fritid/kaffe/kaffeboenner/espresso-house-organic-450g|www.roastmarket.at/vee-s-organic-espresso-crema-napoli.html": [],
+ "www.onlinekoffie.com/products/illy-classico-250g|www.roastmarket.nl/illy-espresso-mocha-classico-gemalen-250g.html": [],
+ "www.onlinekoffie.com/products/illy-classico-250g|www.roastmarket.nl/illy-filterkoffie-classico-gemalen-250g.html": [],
  "www.onlinekoffie.com/products/illy-classico-gemalen-250g|www.roastmarket.nl/illy-espresso-mocha-classico-gemalen-250g.html": [
   [
    "58755269394777",
@@ -219,7 +242,20 @@
   ]
  ],
  "www.onlinekoffie.com/products/illy-espresso-intenso|www.roastmarket.at/illy-espresso-intenso-gemahlen-250g.html": [],
+ "www.onlinekoffie.com/products/illy-espresso-intenso|www.roastmarket.nl/illy-espresso-intenso-250g.html": [
+  [
+   "56559109144921",
+   "single"
+  ]
+ ],
+ "www.onlinekoffie.com/products/illy-espresso-intenso|www.roastmarket.nl/illy-espresso-intenso-gemalen-250g.html": [],
  "www.onlinekoffie.com/products/lavazza-caffe-crema-classico-1kg|www.roastmarket.at/lavazza-caffe-crema-classico-1kg.html": [
+  [
+   "59199509528921",
+   "single"
+  ]
+ ],
+ "www.onlinekoffie.com/products/lavazza-caffe-crema-classico-1kg|www.roastmarket.nl/lavazza-caffe-crema-classico-1kg.html": [
   [
    "59199509528921",
    "single"
@@ -231,10 +267,26 @@
    "single"
   ]
  ],
+ "www.onlinekoffie.com/products/lavazza-qualita-oro-1kg|www.roastmarket.nl/lavazza-qualita-oro-1kg.html": [
+  [
+   "58644345782617",
+   "single"
+  ]
+ ],
  "www.onlinekoffie.com/products/lavazza-qualita-rossa-1kg|www.roastmarket.at/lavazza-qualita-rossa-1kg.html": [
   [
    "59199401656665",
    "single"
+  ]
+ ],
+ "www.roastmarket.at/berliner-kaffeeroesterei-guatemala-finca-ceylan-bio.html|www.roastmarket.nl/berliner-kaffeeroesterei-guatemala-finca-ceylan-bio.html": [
+  [
+   "3079250g",
+   "3079logisch-250g"
+  ],
+  [
+   "41321kg",
+   "41321kg"
   ]
  ],
  "www.roastmarket.at/blaek-organic-instant-coffee-no-2-medium-roast-bio-60g.html|www.roastmarket.nl/blaek-organic-instant-coffee-no-2-medium-roast-bio-60g.html": [
@@ -261,7 +313,31 @@
    "single"
   ]
  ],
+ "www.roastmarket.at/blaek-organic-instant-coffee-no-4-decaf-bio-60g.html|www.roastmarket.nl/blaek-organic-instant-coffee-no-4-decaf-bio-60g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/blaek-specialty-instant-coffee-no-1-blonde-roast-60g.html|www.roastmarket.nl/blaek-specialty-instant-coffee-no-1-blonde-roast-60g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/caffe-borbone-selection-crema-classica-1kg.html|www.roastmarket.nl/caffe-borbone-selection-crema-classica-1kg.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "www.roastmarket.at/caffe-borbone-selection-espresso-intenso-1kg.html|www.roastmarket.nl/caffe-borbone-selection-espresso-intenso-1kg.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/cellini-caffe-crema-dolce-1kg.html|www.roastmarket.nl/cellini-caffe-crema-dolce-1kg.html": [
   [
    "single",
    "single"
@@ -291,8 +367,99 @@
    "single"
   ]
  ],
+ "www.roastmarket.at/danesi-caffe-espresso-classic-1kg.html|www.roastmarket.nl/danesi-caffe-espresso-classic-1kg.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/danesi-caffe-espresso-decaffeinato-1kg.html|www.roastmarket.nl/danesi-caffe-espresso-decaffeinato-1kg.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/danesi-caffe-espresso-doppio-1kg.html|www.roastmarket.nl/danesi-caffe-espresso-doppio-1kg.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/danesi-caffe-espresso-emerald-1kg.html|www.roastmarket.nl/danesi-caffe-espresso-smaragd-1kg.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/drago-mocambo-aroma-bio-fairtrade-250g.html|www.roastmarket.nl/drago-mocambo-aroma-bio-fairtrade-250g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/drago-mocambo-brasilia-144-e-s-e-pads.html|www.roastmarket.nl/drago-mocambo-brasilia-144-e-s-e-pads.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/drago-mocambo-brasilia-1kg.html|www.roastmarket.nl/drago-mocambo-brasilia-1kg.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/drago-mocambo-brasilia-250g.html|www.roastmarket.nl/drago-mocambo-brasilia-250g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "www.roastmarket.at/drago-mocambo-brasilia-250g.html|www.roastmarket.nl/drago-mocambo-brasilia-gemalen-250g.html": [],
+ "www.roastmarket.at/drago-mocambo-brasilia-gemahlen-250g.html|www.roastmarket.nl/drago-mocambo-brasilia-250g.html": [],
+ "www.roastmarket.at/drago-mocambo-decaffeinato-144-e-s-e-pads.html|www.roastmarket.nl/drago-mocambo-decaffeinato-144-e-s-e-pads.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/drago-mocambo-decaffeinato-250g.html|www.roastmarket.nl/drago-mocambo-cafeinevrij-250g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/drago-mocambo-decaffeinato-250g.html|www.roastmarket.nl/drago-mocambo-decaffeinato-gemalen-250g.html": [],
+ "www.roastmarket.at/drago-mocambo-decaffeinato-gemahlen-250g.html|www.roastmarket.nl/drago-mocambo-cafeinevrij-250g.html": [],
+ "www.roastmarket.at/erste-tegernseer-kaffeeroesterei-felix-the-house-blend.html|www.roastmarket.nl/erste-tegernseer-kaffeeroesterei-felix-the-house-blend.html": [
+  [
+   "6636250g",
+   "6636Erste-Tegernseer-Kaffeerösterei-Felix-The-House-Blend-250g"
+  ],
+  [
+   "66371kg",
+   "6637Erste-Tegernseer-Kaffeerösterei-Felix-The-House-Blend-1kg"
+  ]
+ ],
+ "www.roastmarket.at/hanseatic-coffee-roasters-italian-bar-espresso-decaf-250g.html|www.roastmarket.nl/hanseatic-coffee-roasters-italian-bar-espresso-decaf-250g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "www.roastmarket.at/hoppenworth-ploch-sert-o-espresso-decaf-250g.html|www.roastmarket.nl/hoppenworth-ploch-sert-o-espresso-decaf-250g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/illy-arabica-selection-costa-rica-250g.html|www.roastmarket.nl/illy-arabica-selectie-costa-rica-250g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/kimbo-caffe-crema-dolce-100-arabica-1kg.html|www.roastmarket.nl/kimbo-caffe-crema-dolce-100-arabica-1kg.html": [
   [
    "single",
    "single"
@@ -304,7 +471,61 @@
    "single"
   ]
  ],
+ "www.roastmarket.at/lavazza-qualita-oro-1kg.html|www.roastmarket.nl/lavazza-qualita-oro-1kg.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/little-s-bold-italian-instant-coffee-50g.html|www.roastmarket.nl/little-s-bold-italian-instant-coffee-50g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/little-s-rich-hazelnut-instant-coffee-50g.html|www.roastmarket.nl/little-s-rich-hazelnut-instant-coffee-50g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/passalacqua-cremador-1kg.html|www.roastmarket.nl/passalacqua-cremador-1kg.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/passalacqua-mehari-1kg.html|www.roastmarket.nl/passalacqua-mehari-1kg.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "www.roastmarket.at/suedhang-el-carmen-decaf-250g.html|www.roastmarket.nl/suedhang-el-carmen-decaf-250g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.tchibo.at/products/217121552710/hermetic-cafe-del-futuro-filterkaffee-entkoffeiniert-250-g-ganze-bohne|www.tchibo.de/products/217121552710/hermetic-cafe-del-futuro-filterkaffee-entkoffeiniert-250-g-ganze-bohne": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.tchibo.at/products/228474131670/schvarz-dus-lungo-10er-kapseln|www.tchibo.de/products/228474131670/schvarz-dus-lungo-10er-kapseln": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.tchibo.at/products/232075024919/55-degrees-winterkaffee-omni-roast-250-g-ganze-bohne|www.tchibo.de/products/232075024919/55-degrees-winterkaffee-omni-roast-250-g-ganze-bohne": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.tchibo.at/products/266741986290/espresso-probierpaket-xmas-dolce-vita-3x-250-g-ganze-bohne|www.tchibo.de/products/266741986290/espresso-probierpaket-xmas-dolce-vita-3x-250-g-ganze-bohne": [
   [
    "single",
    "single"

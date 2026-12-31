@@ -80,6 +80,19 @@
  "clivecoffee.com/products/eureka-mignon-zero-65-espresso-grinder|espressooutlet.com/products/eureka-mignon-zero-55mm-coffee-grinder": [],
  "clivecoffee.com/products/eureka-mignon-zero-65-espresso-grinder|www.surlatable.com/product/eureka-mignon-zero-espresso-grinder/10302503": [],
  "clivecoffee.com/products/eureka-mignon-zero-65-espresso-grinder|www.wholelattelove.com/products/eureka-mignon-zero-65-all-purpose-grinder": [],
+ "clivecoffee.com/products/eureka-mignon-zero-65-espresso-grinder|www.wholelattelove.com/products/refurbished-eureka-mignon-zero-65-all-purpose-grinder": [],
+ "clivecoffee.com/products/fellow-ode-brew-grinder-gen2|www.cookswarehouse.com/products/fellow-ode-brew-grinder-gen-2-black": [],
+ "clivecoffee.com/products/fellow-ode-brew-grinder-gen2|www.cookswarehouse.com/products/fellow-ode-brew-grinder-gen-2-white": [],
+ "clivecoffee.com/products/fellow-ode-brew-grinder-gen2|www.wholelattelove.com/products/fellow-ode-brew-grinder-gen-2": [
+  [
+   "40184582406232",
+   "44620318474294"
+  ],
+  [
+   "40184582439000",
+   "44620318507062"
+  ]
+ ],
  "clivecoffee.com/products/lelit-bianca-dual-boiler-espresso-machine|espressooutlet.com/products/lelit-bianca-v3-espresso-machine": [
   [
    "40155394801752",
@@ -151,16 +164,25 @@
    "44272493101110"
   ]
  ],
+ "espressooutlet.com/products/the-oracle%C2%AE-dual-boiler-by-breville|www.cookswarehouse.com/products/breville-the-oracle-espresso-machine": [],
  "espressooutlet.com/products/the-oracle-jet-by-breville-brushed-stainless|pcrichard.com/breville-the-oracle-jet-espresso-machine-brushed-stainless-steel/BES985BSS1BN.html": [],
  "espressooutlet.com/products/the-oracle-jet-by-breville-brushed-stainless|www.cookswarehouse.com/products/breville-the-oracle-espresso-machine": [],
+ "espressooutlet.com/products/the-oracle-jet-by-breville-brushed-stainless|www.wholelattelove.com/products/breville-the-oracle-jet": [],
  "pcrichard.com/breville-barista-touch-espresso-machine--brushed-stainless-steel/BES881BSS.html|www.surlatable.com/product/breville-barista-touch-espresso-machine/3830072": [],
  "pcrichard.com/breville-barista-touch-espresso-machine--brushed-stainless-steel/BES881BSS.html|www.surlatable.com/product/breville-barista-touch-impress-espresso-machine/7691587": [],
  "pcrichard.com/breville-the-oracle-jet-espresso-machine-brushed-stainless-steel/BES985BSS1BN.html|www.cookswarehouse.com/products/breville-the-oracle-espresso-machine": [],
+ "pcrichard.com/breville-the-oracle-jet-espresso-machine-brushed-stainless-steel/BES985BSS1BN.html|www.wholelattelove.com/products/breville-the-oracle-jet": [
+  [
+   "single",
+   "43739225227318"
+  ]
+ ],
  "pcrichard.com/cafe-specialty-grind-and-brew-coffee-maker-with-thermal-carafe-matte-black/C7CGAAS3TD3.html|www.brayandscarff.com/appliances/cooking/small-appliances/coffee-makers-and-grinders/cafe/C7CGAAS2TS3": [],
  "pcrichard.com/cafe-specialty-grind-and-brew-coffee-maker-with-thermal-carafe-stainless-steel/C7CGAAS2TS3.html|www.brayandscarff.com/appliances/cooking/small-appliances/coffee-makers-and-grinders/cafe/C7CGAAS3TD3": [],
  "pcrichard.com/cuisinart-5-cup-coffee-maker-with-stainless-steel-carafe-black/DCC-5570NAS.html|www.cookswarehouse.com/products/cuisinart-5-cup-coffee-maker-with-stainless-steel-carafe": [],
  "pcrichard.com/cuisinart-convection-airfryer-toaster-oven-with-grill-and-8-cook-settings-stainless-steel/TOA-70.html|www.everythingkitchens.com/cuisinart-compact-airfryer-toaster-oven-stainless-steel-toa-26.html": [],
  "pcrichard.com/cuisinart-custom-14-cup-food-processor-brushed-stainless-steel/DFP-14BCNY.html|www.cookswarehouse.com/products/cuisinart-custom-14-cup-food-processor": [],
+ "pcrichard.com/de-longhi-la-specialista-maestro-espresso-machine-with-cold-brew-metal/EC9885M.html|www.delonghi.com/en-ca/p/la-specialista-touch-la-specialista-touch-espresso-machine-with-cold-brew/EC9455M.html": [],
  "pcrichard.com/de-longhi-la-specialista-maestro-espresso-machine-with-cold-brew-metal/EC9885M.html|www.everythingkitchens.com/de-longhi-la-specialista-maestro-espresso-machine-cold-brew.html": [],
  "pcrichard.com/de-longhi-la-specialista-opera-espresso-machine-with-cold-brew-metal/EC9555M.html|www.delonghi.com/en-ca/p/la-specialista-opera-la-specialista-opera-espresso-machine-with-cold-brew/EC9555M.html": [],
  "pcrichard.com/de-longhi-la-specialista-opera-espresso-machine-with-cold-brew-metal/EC9555M.html|www.everythingkitchens.com/la-specialista-opera-espresso-machine-with-cold-brew.html": [],
@@ -176,6 +198,7 @@
  "pcrichard.com/dyson-v15-detect-cordless-light-weight-pet-2-in-1-handheld-stick-vacuum-with-4-additional-tools/447261-01.html|www.dysoncanada.ca/en/vacuum-cleaners/cordless/v15/yellow-nickel": [],
  "pcrichard.com/dyson-v8-cordless-light-weight-pet-stick-vacuum-with-3-additional-tools/400473-01.html|www.dysoncanada.ca/en/vacuum-cleaners/cordless/v8-cyclone/motorbar": [],
  "pcrichard.com/dyson-v8-cordless-light-weight-pet-stick-vacuum-with-3-additional-tools/400473-01.html|www.leons.ca/products/dyson-cordless-stick-vacuum-v8": [],
+ "pcrichard.com/jennair-noir-24-in-built-in-coffee-system/JJB6424HM.html|www.brayandscarff.com/appliances/cooking/small-appliances/coffee-makers-and-grinders/jennair/JJB6424HL": [],
  "pcrichard.com/kitchenaid-3.5-cup-mini-food-processor-black/KFC3516BM.html|www.everythingkitchens.com/kitchenaid-3-5-cup-food-chopper-blue-velvet.html": [],
  "pcrichard.com/kitchenaid-3.5-cup-mini-food-processor-black/KFC3516BM.html|www.everythingkitchens.com/kitchenaid-3-5-cup-mini-food-processor-aqua-sky.html": [],
  "pcrichard.com/kitchenaid-3.5-cup-mini-food-processor-black/KFC3516BM.html|www.everythingkitchens.com/kitchenaid-3-5-cup-mini-food-processor-contour-silver-kfc3516cu.html": [],
@@ -188,13 +211,19 @@
  "pcrichard.com/kitchenaid-3.5-cup-mini-food-processor-cyan/KFC3516IC.html|www.everythingkitchens.com/kitchenaid-3-5-cup-food-chopper-blue-velvet.html": [],
  "pcrichard.com/kitchenaid-3.5-cup-mini-food-processor-cyan/KFC3516IC.html|www.everythingkitchens.com/kitchenaid-3-5-cup-mini-food-processor-white-kfc3516wh.html": [],
  "pcrichard.com/kitchenaid-3.5-cup-mini-food-processor-red/KFC3516ER.html|www.everythingkitchens.com/kitchenaid-3-5-cup-food-chopper-blue-velvet.html": [],
+ "pcrichard.com/kitchenaid-3.5-cup-mini-food-processor-red/KFC3516ER.html|www.everythingkitchens.com/kitchenaid-3-5-cup-mini-food-processor-aqua-sky.html": [],
+ "pcrichard.com/kitchenaid-3.5-cup-mini-food-processor-red/KFC3516ER.html|www.everythingkitchens.com/kitchenaid-3-5-cup-mini-food-processor-contour-silver-kfc3516cu.html": [],
  "pcrichard.com/kitchenaid-3.5-cup-mini-food-processor-red/KFC3516ER.html|www.everythingkitchens.com/kitchenaid-3-5-cup-mini-food-processor-empire-red-kfc3516er.html": [
   [
    "single",
    "single"
   ]
  ],
+ "pcrichard.com/kitchenaid-3.5-cup-mini-food-processor-red/KFC3516ER.html|www.everythingkitchens.com/kitchenaid-3-5-cup-mini-food-processor-ice-blue-sept-4th.html": [],
+ "pcrichard.com/kitchenaid-3.5-cup-mini-food-processor-red/KFC3516ER.html|www.everythingkitchens.com/kitchenaid-3-5-cup-mini-food-processor-onyx-black-kfc3516ob.html": [],
  "pcrichard.com/kitchenaid-3.5-cup-mini-food-processor-red/KFC3516ER.html|www.everythingkitchens.com/kitchenaid-3-5-cup-mini-food-processor-white-kfc3516wh.html": [],
+ "pcrichard.com/kitchenaid-3.5-cup-mini-food-processor-red/KFC3516ER.html|www.everythingkitchens.com/kitchenaid-3-5cup-mini-food-processor-pistachio-kfc3511pt.html": [],
+ "pcrichard.com/kitchenaid-3.5-cup-mini-food-processor-red/KFC3516ER.html|www.leons.ca/products/kitchenaid-contour-silver-35-cup-mini-food-processor-kfc3516cu": [],
  "pcrichard.com/kitchenaid-9-cup-food-processor-black/KFP0918BM.html|www.everythingkitchens.com/kitchenaid-3-5-cup-food-chopper-blue-velvet.html": [],
  "pcrichard.com/kitchenaid-artisan-10-speed-5-quart-tilt-head-electric-stand-mixer-contour-silver/KSM150PSCU.html|www.everythingkitchens.com/ka-5qt-artisan-tilt-head-stand-mixer-contour-silver-ultimate-bakers-bundle-ekb-ksm150pscu-baker.html": [],
  "pcrichard.com/kitchenaid-artisan-10-speed-5-quart-tilt-head-electric-stand-mixer-contour-silver/KSM150PSCU.html|www.everythingkitchens.com/kitchenaid-artisan-stand-mixer-5-quart-ksm150psic.html": [],
@@ -205,6 +234,8 @@
  "pcrichard.com/kitchenaid-artisan-series-10-speed-5-quart-tilt-head-electric-stand-mixer-empire-red/KSM150PSER.html|www.everythingkitchens.com/kitchenaid-artisan-stand-mixer-5-quart-ksm150psic.html": [],
  "pcrichard.com/kitchenaid-artisan-series-10-speed-5-quart-tilt-head-electric-stand-mixer-matte-black/KSM150PSBM.html|www.everythingkitchens.com/kitchenaid-artisan-series-5-qt-tilt-head-stand-mixer-matte-dried-rose-ksm150psdr.html": [],
  "pcrichard.com/kitchenaid-artisan-series-10-speed-5-quart-tilt-head-electric-stand-mixer-matte-black/KSM150PSBM.html|www.everythingkitchens.com/kitchenaid-artisan-stand-mixer-5-quart-ksm150psic.html": [],
+ "pcrichard.com/kitchenaid-blade-coffee-grinder-stainless-steel/BCG111OB.html|www.chefsupplies.ca/products/capresso-cool-grind-pro-stainless-steel-blade-coffee-grinder-506-05": [],
+ "pcrichard.com/kitchenaid-blade-coffee-grinder-stainless-steel/BCG111OB.html|www.chefsupplies.ca/products/capresso-infinity-plus-stainless-steel-conical-burr-blade-coffee-grinder-575-05": [],
  "pcrichard.com/kitchenaid-blade-coffee-grinder-stainless-steel/BCG111OB.html|www.cookswarehouse.com/products/capresso-cool-grind-pro-blade-grinder-stainless-steel": [],
  "pcrichard.com/kitchenaid-digital-countertop-oven-with-air-fryer-matte-black/KCO124BM.html|www.chefsupplies.ca/products/kitchenaid-digital-air-fry-countertop-oven-black-matte-kco124bm": [
   [
@@ -248,6 +279,7 @@
  "townappliance.com/products/miele-guardl1catdogob-canister-vacuum|www.bestvacuum.com/products/miele-guard-l1-allfloor-obsidian-black-canister-vacuum": [],
  "townappliance.com/products/miele-guardl1catdogob-canister-vacuum|www.bestvacuum.com/products/miele-guard-m1-cat-dog-obsidian-black-canister-vacuum": [],
  "townappliance.com/products/miele-guardm1catdogob-canister-vacuum|www.bestvacuum.com/products/miele-guard-l1-allfloor-obsidian-black-canister-vacuum": [],
+ "townappliance.com/products/miele-guardm1catdogob-canister-vacuum|www.bestvacuum.com/products/miele-guard-l1-cat-dog-obsidian-black-canister-vacuum": [],
  "townappliance.com/products/miele-triflexhx2catdogob-upright-vacuum|www.bestvacuum.com/products/triflex-hx3-cat-dog": [],
  "townappliance.com/products/smeg-ecf02pbus-coffee-makers-and-grinders|www.chefsupplies.ca/products/smeg-50s-retro-style-double-thermoblock-pastel-blue-espresso-machine-egf03pbus": [],
  "townappliance.com/products/smeg-ecf02pbus-coffee-makers-and-grinders|www.everythingkitchens.com/smeg-coffee-grinder-pastel-blue.html": [],
@@ -263,6 +295,7 @@
    "single"
   ]
  ],
+ "vacuumsplus.ca/dyson-big-ball-animal-canister-vacuum|www.leons.ca/products/dyson-cinetic-big-ball-animal-vacuum": [],
  "vacuumsplus.ca/dyson-oure-cool-dp04-hepa-air-purifier-fan|www.dysoncanada.ca/en/air-treatment/air-purifiers/pure-cool/dp04-iron-blue": [],
  "vacuumsplus.ca/dyson-pure-hot-cool-blue|www.dysoncanada.ca/en/air-treatment/air-purifiers/pure-hot-cool/hp04-iron-blue": [],
  "vacuumsplus.ca/dyson-v11-absolute|www.dysoncanada.ca/en/vacuum-cleaners/cordless/v11/blue": [],
@@ -274,6 +307,7 @@
    "single"
   ]
  ],
+ "vacuumsplus.ca/dyson/dyson-big-ball-animal-canister-vacuum|www.leons.ca/products/dyson-cinetic-big-ball-animal-vacuum": [],
  "vacuumsplus.ca/dyson/dyson-pure-hot-cool-blue|www.dysoncanada.ca/en/air-treatment/air-purifiers/pure-hot-cool/hp04-iron-blue": [],
  "vacuumsplus.ca/dyson/dyson-v11-absolute|www.dysoncanada.ca/en/vacuum-cleaners/cordless/v11/blue": [],
  "vacuumsplus.ca/dyson/dyson-v11-outsize|www.dysoncanada.ca/en/vacuum-cleaners/cordless/v11/blue": [],
@@ -305,6 +339,7 @@
  "vacuumsplus.ca/sebo/sebo-mechanical-300-upright-vacuum|www.starks.com/products/sebo-300-mechanical/": [],
  "vacuumsplus.ca/sebo/sebo-mechanical-350-upright-vacuum|www.bestvacuum.com/products/sebo-350-mechanical-dark-grey-upright-vacuum": [],
  "vacuumsplus.ca/sebo/sebo-mechanical-350-upright-vacuum|www.starks.com/products/sebo-350-mechanical/": [],
+ "vacuumsplus.ca/vacuums/canister-vacuums/dyson-big-ball-animal-canister-vacuum|www.leons.ca/products/dyson-cinetic-big-ball-animal-vacuum": [],
  "vacuumsplus.ca/vacuums/canister-vacuums/dyson-cinetic-big-ball-animal|www.leons.ca/products/dyson-cinetic-big-ball-animal-vacuum": [],
  "vacuumsplus.ca/vacuums/cordless-vacuums/dyson-v11-absolute|www.dysoncanada.ca/en/vacuum-cleaners/cordless/v11/blue": [],
  "vacuumsplus.ca/vacuums/cordless-vacuums/dyson-v11-outsize|www.dysoncanada.ca/en/vacuum-cleaners/cordless/v11/blue": [],
@@ -323,6 +358,7 @@
    "single"
   ]
  ],
+ "vacuumsplus.ca/vacuums/upright-vacuums/sebo-automatic-x7-premium-pet-upright-vacuum-black|www.bestvacuum.com/products/sebo-automatic-x7-premium-white": [],
  "vacuumsplus.ca/vacuums/upright-vacuums/sebo-felix-1-premium-onyx|www.bestvacuum.com/products/sebo-felix-1-premium-onyx-black-upright-vacuum": [
   [
    "single",
@@ -343,6 +379,7 @@
    "single"
   ]
  ],
+ "vacuumsplus.ca/vacuums/upright-vacuums/vacuums/upright-vacuums/sebo-automatic-x7-premium-pet-upright-vacuum-black|www.bestvacuum.com/products/sebo-automatic-x7-premium-white": [],
  "vacuumsplus.ca/vacuums/upright-vacuums/vacuums/upright-vacuums/sebo-felix-1-premium-onyx|www.bestvacuum.com/products/sebo-felix-1-premium-onyx-black-upright-vacuum": [
   [
    "single",
@@ -350,8 +387,17 @@
   ]
  ],
  "www.bestvacuum.com/products/miele-guard-l1-allfloor-obsidian-black-canister-vacuum|www.thebrick.com/products/miele-guard-l1-allfloor-canister-vacuum-with-bag-obsidian-black-41use038cdn": [],
+ "www.bestvacuum.com/products/sebo-automatic-x7-premium-pastel-blue-upright-vacuum|www.evacuumsandmore.com/products/sebo-automatic-x7-premium-bagged-upright-vacuum-with-brush-mode-button-and-headlight-blue": [],
  "www.bestvacuum.com/products/sebo-automatic-x7-premium-pastel-mint-upright-vacuum|www.evacuumsandmore.com/products/sebo-automatic-x7-premium-bagged-upright-vacuum-with-brush-mode-button-and-headlight-mint": [],
+ "www.bestvacuum.com/products/sebo-automatic-x7-premium-pastel-pink-upright-vacuum|www.evacuumsandmore.com/products/sebo-automatic-x7-premium-bagged-upright-vacuum-with-brush-mode-button-and-headlight-pink": [],
+ "www.bestvacuum.com/products/sebo-automatic-x7-premium-white|www.evacuumsandmore.com/products/sebo-automatic-x7-premium-bagged-upright-vacuum-with-brush-mode-button-and-headlight-blue": [],
+ "www.bestvacuum.com/products/sebo-automatic-x7-premium-white|www.evacuumsandmore.com/products/sebo-automatic-x7-premium-bagged-upright-vacuum-with-brush-mode-button-and-headlight-mint": [],
+ "www.bestvacuum.com/products/sebo-automatic-x7-premium-white|www.evacuumsandmore.com/products/sebo-automatic-x7-premium-bagged-upright-vacuum-with-brush-mode-button-and-headlight-pink": [],
+ "www.bestvacuum.com/products/sebo-balance-a1-blue-stick-cordless-vacuum|www.evacuumsandmore.com/products/sebo-balance-a1-cordless-vacuum-complete-set-with-battery-and-charger-gray": [],
+ "www.bestvacuum.com/products/sebo-balance-a1-blue-stick-cordless-vacuum|www.evacuumsandmore.com/products/sebo-balance-a1-cordless-vacuum-complete-set-with-battery-and-charger-magenta": [],
  "www.bestvacuum.com/products/sebo-balance-a1-blue-stick-cordless-vacuum|www.starks.com/products/sebo-balance-a1/": [],
+ "www.bestvacuum.com/products/sebo-balance-a1-grey-stick-cordless-vacuum|www.evacuumsandmore.com/products/sebo-balance-a1-cordless-vacuum-complete-set-with-battery-and-charger-blue": [],
+ "www.bestvacuum.com/products/sebo-balance-a1-magenta-stick-cordless-vacuum|www.evacuumsandmore.com/products/sebo-balance-a1-cordless-vacuum-complete-set-with-battery-and-charger-blue": [],
  "www.breville.com/en-ca/product/bdc465|www.wholelattelove.com/products/breville-the-luxe-brewer-glass": [],
  "www.breville.com/en-ca/product/bdc465|www.wholelattelove.com/products/breville-the-luxe-brewer-thermal": [],
  "www.breville.com/en-ca/product/bfp710|www.surlatable.com/product/breville-sous-chef-12-cup-food-processor-kit/10384261": [],
@@ -365,6 +411,7 @@
  "www.canadacomputers.com/en/vacuum-floor-care/240487/dyson-v15-detect-total-clean-cordless-stick-vacuum-368400-01.html|www.dysoncanada.ca/en/vacuum-cleaners/cordless/v15/yellow-nickel": [],
  "www.canadacomputers.com/qc/vacuum-floor-care/240487/aspirateur-balai-sans-fil-dyson-v15-detect-total-clean-368400-01.html|www.dysoncanada.ca/en/vacuum-cleaners/cordless/v15/detect-total-clean": [],
  "www.chefsupplies.ca/products/all-clad-3-5-l-ez-clean-pro-stainless-steel-deep-fryer-ej814|www.surlatable.com/product/all-clad-deep-fryer/4469292": [],
+ "www.chefsupplies.ca/products/bonavita-5-cup-coffee-brewer-with-stainless-steel-lined-thermal-carafe-bv1500ts|www.cookswarehouse.com/products/cuisinart-5-cup-coffee-maker-with-stainless-steel-carafe": [],
  "www.chefsupplies.ca/products/braun-easyprep-8-cup-black-food-processor-fp3101bk|www.everythingkitchens.com/braun-easy-prep-8-cup-food-processor-black.html": [
   [
    "46981891162402",
@@ -393,6 +440,13 @@
    "single"
   ]
  ],
+ "www.chefsupplies.ca/products/kitchenaid-artisan-plus-5-qt-porcelain-white-tilt-head-stand-mixer-with-accessories-ksm50pkvxpl|www.surlatable.com/product/kitchenaid-artisan-plus-5-quart-tilt-head-stand-mixer/10095313": [
+  [
+   "51500012601634",
+   "10095313KitchenAid-Artisan-Plus-5-Quart-Tilt-Head-Stand-Mixer,-PorcelainWhite"
+  ]
+ ],
+ "www.chefsupplies.ca/products/smeg-50-s-retro-style-hand-blender-black-hbf01blus|www.cookswarehouse.com/products/smeg-50s-retro-style-hand-mixer": [],
  "www.chefsupplies.ca/products/smeg-50s-retro-style-double-thermoblock-pastel-blue-espresso-machine-egf03pbus|www.cookswarehouse.com/products/smeg-50s-retro-style-coffee-grinders": [],
  "www.chefsupplies.ca/products/smeg-50s-retro-style-double-thermoblock-pastel-blue-espresso-machine-egf03pbus|www.everythingkitchens.com/smeg-coffee-grinder-pastel-blue.html": [],
  "www.chefsupplies.ca/products/technivorm-moccamaster-km5-burr-polished-silver-coffee-grinder-49520|www.everythingkitchens.com/moccamaster-burr-grinder-polished-silver.html": [
@@ -412,11 +466,18 @@
  "www.cookswarehouse.com/products/capresso-infinity-plus-white-conical-burr-grinder|www.everythingkitchens.com/capresso-infinity-plus-stainless-steel-conical-burr-coffee-grinder-575-05.html": [],
  "www.cookswarehouse.com/products/capresso-infinity-plus-white-conical-burr-grinder|www.wholelattelove.com/products/capresso-infinity-plus-conical-burr-coffee-grinder-in-silver": [],
  "www.cookswarehouse.com/products/cuisinart-core-custom-10-cup-food-processor-white|www.cuisinart.ca/en/cuisinart-core-custom-10-cup-food-processor/FP-110C.html": [],
+ "www.cookswarehouse.com/products/cuisinart-core-custom-13-cup-food-processor-white|www.cuisinart.ca/en/cuisinart-core-custom-10-cup-food-processor/FP-110C.html": [],
  "www.cookswarehouse.com/products/cuisinart-core-custom-13-cup-food-processor-white|www.cuisinart.ca/en/cuisinart-core-custom-13-cup-food-processor/FP-130C.html": [],
  "www.cookswarehouse.com/products/cuisinart-core-custom-13-cup-food-processor-white|www.everythingkitchens.com/kitchenaid-13-cup-food-processor-white-kfp1318wh.html": [],
  "www.cookswarehouse.com/products/deep-fryer-ez-clean-ac|www.surlatable.com/product/all-clad-deep-fryer/4469292": [],
  "www.cookswarehouse.com/products/smeg-50s-retro-style-coffee-grinders|www.everythingkitchens.com/smeg-new-50-s-retro-style-aesthetic-espresso-coffee-machine-black.html": [],
+ "www.cookswarehouse.com/products/smeg-50s-retro-style-hand-mixer|www.everythingkitchens.com/smeg-50-s-retro-style-hand-blender-w-accessories-in-black.html": [],
+ "www.cookswarehouse.com/products/smeg-50s-retro-style-hand-mixer|www.everythingkitchens.com/smeg-50-s-retro-style-hand-blender-w-accessories-in-cream.html": [],
+ "www.cookswarehouse.com/products/smeg-50s-retro-style-hand-mixer|www.everythingkitchens.com/smeg-50-s-retro-style-hand-blender-w-accessories-in-pastel-blue.html": [],
+ "www.cookswarehouse.com/products/smeg-50s-retro-style-hand-mixer|www.everythingkitchens.com/smeg-50-s-retro-style-hand-blender-w-accessories-in-red.html": [],
+ "www.cookswarehouse.com/products/smeg-50s-retro-style-hand-mixer|www.everythingkitchens.com/smeg-50-s-retro-style-hand-blender-w-accessories-in-white.html": [],
  "www.cookswarehouse.com/products/smeg-hand-blender-set-red|www.everythingkitchens.com/smeg-50-s-retro-style-hand-blender-w-accessories-in-red.html": [],
+ "www.cuisinart.ca/en/perfectemp-cordless-electric-programmable-kettle/CPK-17C.html|www.leons.ca/products/cuisinart-perfectemp-cordless-electric-programmable-kettle-cpk-17c": [],
  "www.delonghi.com/en-ca/p/la-specialista-opera-la-specialista-opera-espresso-machine-with-cold-brew/EC9555M.html|www.everythingkitchens.com/la-specialista-opera-espresso-machine-with-cold-brew.html": [
   [
    "single",
@@ -426,6 +487,7 @@
  "www.delonghi.com/en-ca/p/la-specialista-touch-la-specialista-touch-espresso-machine-with-cold-brew/EC9455M.html|www.surlatable.com/product/de-longhi-la-specialista-touch-espresso-machine-with-cold-brew-automatic-frothing/9958026": [],
  "www.delonghi.com/en-ca/p/nespresso-machines-nespresso-gran-lattissima--black/EN640B.html|www.wholelattelove.com/products/nespresso-gran-lattissima-espresso-machine-by-delonghi-black": [],
  "www.delonghi.com/en-ca/p/nespresso-machines-nespresso-gran-lattissima--black/EN640B.html|www.wholelattelove.com/products/nespresso-gran-lattissima-espresso-machine-by-delonghi-white": [],
+ "www.delonghi.com/en-ca/p/nespresso-machines-nespresso-gran-lattissima--white/EN640W.html|www.wholelattelove.com/products/nespresso-gran-lattissima-espresso-machine-by-delonghi-black": [],
  "www.delonghi.com/en-ca/p/nespresso-machines-nespresso-gran-lattissima--white/EN640W.html|www.wholelattelove.com/products/nespresso-gran-lattissima-espresso-machine-by-delonghi-white": [
   [
    "single",
@@ -445,6 +507,7 @@
   ]
  ],
  "www.evacuumsandmore.com/products/sebo-balance-a1-cordless-vacuum-complete-set-with-battery-and-charger-blue|www.starks.com/products/sebo-balance-a1/": [],
+ "www.evacuumsandmore.com/products/sebo-felix-premium-upright-vacuum-with-et-1-power-head-and-parquet-brush-white|www.starks.com/products/sebo-felix-premium-black/": [],
  "www.evacuumsandmore.com/products/sebo-felix-premium-upright-vacuum-with-et-1-power-head-and-parquet-brush-white|www.starks.com/products/sebo-felix-premium/": [
   [
    "50068803354874",
@@ -469,6 +532,7 @@
  "www.everythingkitchens.com/gaggia-cadorna-milk-espresso-machine.html|www.wholelattelove.com/products/gaggia-cadorna-milk": [],
  "www.everythingkitchens.com/gaggia-cadorna-milk-espresso-machine.html|www.wholelattelove.com/products/refurbished-gaggia-cadorna-milk-automatic-espresso-machine": [],
  "www.everythingkitchens.com/kitchenaid-13-cup-food-processor-contour-silver-kfp1318cu.html|www.leons.ca/products/kitchenaid-contour-silver-13-cup-food-processor-with-dicing-kit-kfp1319cu": [],
+ "www.everythingkitchens.com/kitchenaid-13-cup-food-processor-white-kfp1318wh.html|www.leons.ca/products/kitchenaid-contour-silver-13-cup-food-processor-with-dicing-kit-kfp1319cu": [],
  "www.everythingkitchens.com/kitchenaid-3-5-cup-mini-food-processor-contour-silver-kfc3516cu.html|www.leons.ca/products/kitchenaid-contour-silver-35-cup-mini-food-processor-kfc3516cu": [],
  "www.everythingkitchens.com/kitchenaid-3-5-cup-mini-food-processor-white-kfc3516wh.html|www.leons.ca/products/kitchenaid-contour-silver-35-cup-mini-food-processor-kfc3516cu": [],
  "www.everythingkitchens.com/kitchenaid-7-quart-bowl-lift-mixer-contour-silver.html|www.surlatable.com/product/kitchenaid-r-bowl-lift-stand-mixer-7-qt/7777444": [
@@ -483,6 +547,8 @@
    "7777451KitchenAid®-Bowl-Lift-Stand-Mixer,-7-Qt.,-White"
   ]
  ],
+ "www.everythingkitchens.com/kitchenaid-coffee-grinder-onyx-black-bcg111ob.html|www.wholelattelove.com/products/kitchenaid-burr-grinder-onyx-black": [],
+ "www.everythingkitchens.com/smeg-contemporary-aesthetic-semi-pro-espresso-machine-in-matte-black.html|www.surlatable.com/product/smeg-contemporary-aesthetic-semi-pro-espresso-machine/10651768": [],
  "www.everythingkitchens.com/smeg-contemporary-aesthetic-semi-pro-espresso-machine-in-matte-white.html|www.surlatable.com/product/smeg-contemporary-aesthetic-semi-pro-espresso-machine/10651768": [
   [
    "single",
@@ -505,5 +571,6 @@
   ]
  ],
  "www.surlatable.com/product/eureka-mignon-zero-espresso-grinder/10302503|www.wholelattelove.com/products/eureka-mignon-zero-55s-single-dose-grinder": [],
- "www.surlatable.com/product/eureka-mignon-zero-espresso-grinder/10302503|www.wholelattelove.com/products/eureka-mignon-zero-65-all-purpose-grinder": []
+ "www.surlatable.com/product/eureka-mignon-zero-espresso-grinder/10302503|www.wholelattelove.com/products/eureka-mignon-zero-65-all-purpose-grinder": [],
+ "www.surlatable.com/product/eureka-mignon-zero-espresso-grinder/10302503|www.wholelattelove.com/products/refurbished-eureka-mignon-zero-65-all-purpose-grinder": []
 }
