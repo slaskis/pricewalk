@@ -5,7 +5,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.decathlon.de",
@@ -22,7 +22,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.kl-angelsport.de",
@@ -30,8 +30,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-30",
-  "refusals": 1
+  "read": "2027-01-01"
  },
  {
   "host": "anglingdirect.co.uk",
@@ -39,16 +38,16 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "gerrysfishing.com",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-26",
   "read": "2026-12-29",
-  "refusals": 2
+  "refusals": 3
  },
  {
   "host": "tackleuk.co.uk",
@@ -92,7 +91,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "guidelineflyfish.com",
@@ -109,7 +108,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.total-fishing-tackle.com",
@@ -126,7 +125,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.sportfish.co.uk",
@@ -134,7 +133,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.fullingmill.co.uk",
@@ -142,7 +141,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "tacklebox.co.uk",
@@ -150,8 +149,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-30",
-  "refusals": 1
+  "read": "2027-01-01"
  },
  {
   "host": "www.sportfiskeprylar.se",
@@ -169,7 +167,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "fishline.se",
@@ -177,7 +175,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.sportfishtackle.com",
@@ -225,7 +223,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31",
+  "read": "2027-01-01",
   "query": "country=DK"
  },
  {
@@ -234,7 +232,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.jemogfix.dk",
@@ -252,7 +250,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "johnsonrosstackle.co.uk",
@@ -270,7 +268,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.tackle-up.co.uk",
@@ -278,7 +276,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.nootica.com",
@@ -286,17 +284,17 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31",
+  "read": "2027-01-01",
   "learned": "2026-12-27"
  },
  {
   "host": "petsplace.nl",
   "country": "NL",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-27",
   "read": "2026-12-30",
-  "refusals": 1
+  "refusals": 3
  },
  {
   "host": "www.flyfishnet.no",
@@ -304,7 +302,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "w86583.shop.textalk.se",
@@ -340,7 +338,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.leurredelapeche.fr",
@@ -348,7 +346,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "deconinck-fishing.com",
@@ -356,7 +354,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "duohook.ie",
@@ -364,7 +362,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "openseason.ie",
@@ -372,7 +370,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "wildhunter.ie",
@@ -380,7 +378,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-31",
+  "read": "2027-01-01",
   "query": "country=IE"
  },
  {
@@ -389,7 +387,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "myfish.ie",
@@ -406,16 +404,17 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2026-12-31",
+  "refusals": 2
  },
  {
   "host": "www.bauhaus.info",
   "country": "DE",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 2
+  "read": "2027-01-01",
+  "refusals": 3
  },
  {
   "host": "www.tradeinn.com",
@@ -423,19 +422,18 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 1,
-  "dry_runs": 1,
+  "read": "2027-01-01",
+  "dry_runs": 2,
   "learned": "2026-12-30"
  },
  {
   "host": "www.decathlon.nl",
   "country": "NL",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 2
+  "read": "2027-01-01",
+  "refusals": 3
  },
  {
   "host": "www.outnorth.com",
@@ -443,7 +441,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31",
+  "read": "2027-01-01",
   "learned": "2026-12-30"
  },
  {
@@ -452,8 +450,8 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2026-12-31",
-  "dry_runs": 1,
+  "read": "2027-01-01",
+  "dry_runs": 2,
   "learned": "2026-12-31"
  },
  {
@@ -462,6 +460,6 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  }
 ]

@@ -5,7 +5,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.quebecacoustic.com",
@@ -22,7 +22,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "vinylsound.ca",
@@ -30,7 +30,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31",
+  "read": "2027-01-01",
   "query": "country=CA"
  },
  {
@@ -39,7 +39,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "audioadvisor.com",
@@ -47,7 +47,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "houseofstereo.com",
@@ -55,7 +55,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31",
+  "read": "2027-01-01",
   "query": "country=US"
  },
  {
@@ -64,7 +64,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.turntablelab.com",
@@ -72,7 +72,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "upscaleaudio.com",
@@ -80,7 +80,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31",
+  "read": "2027-01-01",
   "query": "country=US"
  },
  {
@@ -98,7 +98,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31",
+  "read": "2027-01-01",
   "query": "country=US"
  },
  {
@@ -107,7 +107,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.electronicsforless.ca",
@@ -115,7 +115,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.canadacomputers.com",
@@ -123,7 +123,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.abt.com",
@@ -131,25 +131,25 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.crutchfield.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 2
+  "read": "2027-01-01",
+  "refusals": 3
  },
  {
   "host": "www.sweetwater.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 2
+  "read": "2027-01-01",
+  "refusals": 3
  },
  {
   "host": "www.musicdirect.com",
@@ -157,7 +157,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "skybygramophone.com",
@@ -165,16 +165,16 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.adorama.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 2
+  "read": "2027-01-01",
+  "refusals": 3
  },
  {
   "host": "pcrichard.com",
@@ -182,7 +182,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.brandsmartusa.com",
@@ -190,6 +190,6 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  }
 ]

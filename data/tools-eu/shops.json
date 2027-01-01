@@ -5,7 +5,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.bueromarkt-ag.de",
@@ -22,7 +22,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "shop-fgh.thies-co.de",
@@ -67,7 +67,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.dcs.dk",
@@ -84,7 +84,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "its.co.uk",
@@ -92,7 +92,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.dm-tools.co.uk",
@@ -100,7 +100,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.mpmoran.co.uk",
@@ -108,7 +108,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "machinemart.co.uk",
@@ -125,7 +125,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "bepltd.com",
@@ -133,7 +133,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31",
+  "read": "2027-01-01",
   "query": "country=GB"
  },
  {
@@ -142,7 +142,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "toolstoday.co.uk",
@@ -150,7 +150,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.toolnation.com",
@@ -167,7 +167,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.123accu.nl",
@@ -175,7 +175,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "godpris.no",
@@ -192,7 +192,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.bauhaus.se",
@@ -218,7 +218,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.jula.se",
@@ -235,7 +235,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.bygghemma.se",
@@ -243,7 +243,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.hornbach.at",
@@ -287,7 +287,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.keanscm.ie",
@@ -295,7 +295,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.ganlys.ie",
@@ -303,7 +303,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.mybuildingsupplies.ie",
@@ -320,7 +320,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.triace.ie",
@@ -328,7 +328,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.careytools.com",
@@ -336,7 +336,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.joemckenna.ie",
@@ -344,7 +344,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.heavins.ie",
@@ -352,7 +352,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.toolbrothers.de",
@@ -360,16 +360,16 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.voelkner.de",
   "country": "DE",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 2
+  "read": "2027-01-01",
+  "refusals": 3
  },
  {
   "host": "www.alternate.de",
@@ -377,7 +377,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.coolblue.de",
@@ -385,7 +385,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.avxperten.dk",
@@ -393,7 +393,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.toolstoreuk.co.uk",
@@ -401,7 +401,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "toolbritannia.co.uk",
@@ -409,8 +409,8 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "dry_runs": 1
+  "read": "2027-01-01",
+  "dry_runs": 2
  },
  {
   "host": "www.bmsteel.co.uk",
@@ -418,16 +418,16 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "howcroft-group1.odoo.com",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 2
+  "read": "2027-01-01",
+  "refusals": 3
  },
  {
   "host": "www.tradingdepot.co.uk",
@@ -435,7 +435,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.tradecounterdirect.com",
@@ -443,43 +443,43 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.cityplumbing.co.uk",
   "country": "GB",
   "currency": "GBP",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 2
+  "read": "2027-01-01",
+  "refusals": 3
  },
  {
   "host": "www.gamma.nl",
   "country": "NL",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 2
+  "read": "2027-01-01",
+  "refusals": 3
  },
  {
   "host": "www.hornbach.nl",
   "country": "NL",
   "currency": "EUR",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "dry_runs": 2
+  "read": "2027-01-01",
+  "dry_runs": 3
  },
  {
   "host": "www.praxis.nl",
   "country": "NL",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 2
+  "read": "2027-01-01",
+  "refusals": 3
  },
  {
   "host": "www.conrad.nl",
@@ -487,9 +487,8 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-30",
-  "net": true,
-  "refusals": 1
+  "read": "2027-01-01",
+  "net": true
  },
  {
   "host": "www.coolblue.nl",
@@ -497,34 +496,34 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.elkjop.no",
   "country": "NO",
   "currency": "NOK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 2
+  "read": "2027-01-01",
+  "refusals": 3
  },
  {
   "host": "www.elgiganten.se",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 2
+  "read": "2027-01-01",
+  "refusals": 3
  },
  {
   "host": "www.ahlsell.se",
   "country": "SE",
   "currency": "SEK",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "dry_runs": 2,
+  "read": "2027-01-01",
+  "dry_runs": 3,
   "learned": "2026-12-30"
  },
  {
@@ -533,7 +532,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.bricodepot.fr",
@@ -541,7 +540,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.bricomarche.com",
@@ -549,8 +548,8 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2026-12-31",
-  "refusals": 1
+  "read": "2027-01-01",
+  "refusals": 2
  },
  {
   "host": "www.leroymerlin.fr",
@@ -558,8 +557,8 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2026-12-31",
-  "refusals": 1
+  "read": "2027-01-01",
+  "refusals": 2
  },
  {
   "host": "www.mr-bricolage.fr",
@@ -567,8 +566,8 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2026-12-31",
-  "refusals": 1
+  "read": "2027-01-01",
+  "refusals": 2
  },
  {
   "host": "www.conrad.fr",
@@ -576,8 +575,8 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2026-12-31",
-  "refusals": 1
+  "read": "2027-01-01",
+  "net": true
  },
  {
   "host": "www.blackanddecker.fr",
@@ -585,8 +584,8 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2026-12-31",
-  "dry_runs": 1
+  "read": "2027-01-01",
+  "dry_runs": 2
  },
  {
   "host": "www.wholesaleweldingsupplies.ie",
@@ -594,7 +593,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2026-12-31",
-  "refusals": 1
+  "read": "2027-01-01",
+  "refusals": 2
  }
 ]

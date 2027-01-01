@@ -14,7 +14,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31",
+  "read": "2027-01-01",
   "query": "country=CA"
  },
  {
@@ -23,7 +23,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.thelittledollhousecompany.com",
@@ -45,7 +45,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.renaud-bray.com",
@@ -53,7 +53,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.mindgamesandtoys.com",
@@ -70,7 +70,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31",
+  "read": "2027-01-01",
   "query": "country=US"
  },
  {
@@ -79,7 +79,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.manhattantoy.com",
@@ -87,7 +87,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "shop.thebabypenguin.com",
@@ -104,7 +104,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.modelebt.com",
@@ -112,7 +112,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31",
+  "read": "2027-01-01",
   "query": "country=CA"
  },
  {
@@ -121,35 +121,35 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31",
+  "read": "2027-01-01",
   "query": "country=CA"
  },
  {
   "host": "www.imaginaire.com",
   "country": "CA",
   "currency": "CAD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 2
+  "read": "2027-01-01",
+  "refusals": 3
  },
  {
   "host": "www.seriouspuzzles.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 2
+  "read": "2027-01-01",
+  "refusals": 3
  },
  {
   "host": "www.masterpiecesinc.com",
   "country": "US",
   "currency": "USD",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-30",
-  "read": "2026-12-31",
-  "refusals": 2
+  "read": "2027-01-01",
+  "refusals": 3
  },
  {
   "host": "boardgamebliss.com",
@@ -157,7 +157,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "labyrinthdc.com",
@@ -165,7 +165,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "flipsidegaming.com",
@@ -173,7 +173,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "www.kaplanco.com",
@@ -181,7 +181,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "fantasyislandtoys.com",
@@ -189,7 +189,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  },
  {
   "host": "myrtle-beach-games.shoplightspeed.com",
@@ -197,6 +197,6 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2026-12-31"
+  "read": "2027-01-01"
  }
 ]

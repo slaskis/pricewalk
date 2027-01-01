@@ -62,6 +62,8 @@
  "johanochnystrom.se/products/fika|www.cremashop.dk/da/products/crema/bundle-crema-house-blend-and-gringo-daily-brew-and-johan-nystrom-fika/11934": [],
  "johanochnystrom.se/products/julkaffe|www.cremashop.dk/da/products/johan-nystrom/fika/4045": [],
  "johanochnystrom.se/products/la-bomba|www.cremashop.dk/da/products/johan-nystrom/espresso-la-bomba/430": [],
+ "koffiezone.nl/nl/caffe-borbone-selection-crema-classica-bonen-1kg.html|www.roastmarket.at/caffe-borbone-selection-crema-classica-1kg.html": [],
+ "koffiezone.nl/nl/caffe-borbone-selection-crema-classica-bonen-1kg.html|www.roastmarket.nl/caffe-borbone-selection-crema-classica-1kg.html": [],
  "koffiezone.nl/nl/caffe-borbone-selection-espresso-intenso-bonen-1kg.html|www.roastmarket.at/caffe-borbone-selection-espresso-intenso-1kg.html": [
   [
    "single",
@@ -235,6 +237,12 @@
    "single"
   ]
  ],
+ "www.onlinekoffie.com/products/illy-classico-gemalen-250g|www.roastmarket.nl/illy-filterkoffie-classico-gemalen-250g.html": [
+  [
+   "58755269394777",
+   "single"
+  ]
+ ],
  "www.onlinekoffie.com/products/illy-espresso-intenso|www.roastmarket.at/illy-espresso-intenso-250g.html": [
   [
    "56559109144921",
@@ -325,7 +333,37 @@
    "single"
   ]
  ],
+ "www.roastmarket.at/caffe-borbone-miscela-blu-50-e-s-e-pads.html|www.roastmarket.nl/caffe-borbone-miscela-blu-50-e-s-e-pods.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/caffe-borbone-miscela-deka-50-e-s-e-pads.html|www.roastmarket.nl/caffe-borbone-miscela-deka-50-e-s-e-pods.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/caffe-borbone-miscela-oro-50-e-s-e-pads.html|www.roastmarket.nl/caffe-borbone-miscela-oro-50-e-s-e-pods.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/caffe-borbone-miscela-rossa-50-e-s-e-pads.html|www.roastmarket.nl/caffe-borbone-miscela-rossa-50-e-s-e-pods.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "www.roastmarket.at/caffe-borbone-selection-crema-classica-1kg.html|www.roastmarket.nl/caffe-borbone-selection-crema-classica-1kg.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/caffe-borbone-selection-crema-superiore-1kg.html|www.roastmarket.nl/caffe-borbone-selection-crema-superiore-1kg.html": [
   [
    "single",
    "single"
@@ -431,6 +469,30 @@
  ],
  "www.roastmarket.at/drago-mocambo-decaffeinato-250g.html|www.roastmarket.nl/drago-mocambo-decaffeinato-gemalen-250g.html": [],
  "www.roastmarket.at/drago-mocambo-decaffeinato-gemahlen-250g.html|www.roastmarket.nl/drago-mocambo-cafeinevrij-250g.html": [],
+ "www.roastmarket.at/drago-mocambo-gran-bar-144-e-s-e-pads.html|www.roastmarket.nl/drago-mocambo-gran-bar-144-e-s-e-pads.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/drago-mocambo-gran-bar-250g.html|www.roastmarket.nl/drago-mocambo-gran-bar-250g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/drago-mocambo-gran-bar-250g.html|www.roastmarket.nl/drago-mocambo-gran-bar-gemalen-250g.html": [],
+ "www.roastmarket.at/drago-mocambo-gran-bar-gemahlen-250g.html|www.roastmarket.nl/drago-mocambo-gran-bar-250g.html": [],
+ "www.roastmarket.at/drago-mocambo-suprema-250g.html|www.roastmarket.nl/drago-mocambo-suprema-250g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/earlybird-coffee-espresso-bio-10-kapseln-nespressor-kompatibel.html|www.tchibo.at/products/216694839181/earlybird-bio-espresso-10-kapseln": [],
+ "www.roastmarket.at/earlybird-coffee-espresso-bio-10-kapseln-nespressor-kompatibel.html|www.tchibo.de/products/216694839181/earlybird-bio-espresso-10-kapseln": [],
+ "www.roastmarket.at/earlybird-coffee-lungo-bio-10-kapseln-nespressor-kompatibel.html|www.tchibo.at/products/223713197646/earlybird-bio-lungo-10-kapseln": [],
+ "www.roastmarket.at/earlybird-coffee-lungo-bio-10-kapseln-nespressor-kompatibel.html|www.tchibo.de/products/223713197646/earlybird-bio-lungo-10-kapseln": [],
  "www.roastmarket.at/erste-tegernseer-kaffeeroesterei-felix-the-house-blend.html|www.roastmarket.nl/erste-tegernseer-kaffeeroesterei-felix-the-house-blend.html": [
   [
    "6636250g",
@@ -441,13 +503,41 @@
    "6637Erste-Tegernseer-Kaffeerösterei-Felix-The-House-Blend-1kg"
   ]
  ],
+ "www.roastmarket.at/fortezza-cafe-crema-india-plantation.html|www.roastmarket.nl/fortezza-cafe-crema-india-plantation.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/hanseatic-coffee-roasters-coffee-house-crema.html|www.roastmarket.nl/hanseatic-coffee-roasters-coffee-house-crema.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "www.roastmarket.at/hanseatic-coffee-roasters-italian-bar-espresso-decaf-250g.html|www.roastmarket.nl/hanseatic-coffee-roasters-italian-bar-espresso-decaf-250g.html": [
   [
    "single",
    "single"
   ]
  ],
+ "www.roastmarket.at/hoppenworth-ploch-brasil-espresso-dunkel.html|www.roastmarket.nl/hoppenworth-and-ploch-brasil-espresso-donker.html": [
+  [
+   "3882250g",
+   "3882250g"
+  ],
+  [
+   "38831kg",
+   "38831kg"
+  ]
+ ],
  "www.roastmarket.at/hoppenworth-ploch-sert-o-espresso-decaf-250g.html|www.roastmarket.nl/hoppenworth-ploch-sert-o-espresso-decaf-250g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/hoppenworth-ploch-winterglow-espresso-250g.html|www.roastmarket.nl/hoppenworth-ploch-winterglow-espresso-250g.html": [
   [
    "single",
    "single"
@@ -471,6 +561,24 @@
    "single"
   ]
  ],
+ "www.roastmarket.at/lavazza-caffe-crema-classico-500g.html|www.roastmarket.nl/lavazza-caffe-crema-classico-500g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/lavazza-caffe-crema-gustoso-1kg.html|www.roastmarket.nl/lavazza-caffe-crema-gustoso-1kg.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/lavazza-crema-e-gusto-classico-1kg.html|www.roastmarket.nl/lavazza-crema-e-gusto-classico-1kg.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "www.roastmarket.at/lavazza-qualita-oro-1kg.html|www.roastmarket.nl/lavazza-qualita-oro-1kg.html": [
   [
    "single",
@@ -483,7 +591,45 @@
    "single"
   ]
  ],
+ "www.roastmarket.at/little-s-ethiopian-premium-instant-coffee-50g.html|www.roastmarket.nl/little-s-ethiopian-premium-instant-coffee-50g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "www.roastmarket.at/little-s-rich-hazelnut-instant-coffee-50g.html|www.roastmarket.nl/little-s-rich-hazelnut-instant-coffee-50g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/lucaffe-decaffeinato-700g.html|www.roastmarket.nl/lucaffe-cafeinevrij-700g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/miscela-d-oro-espresso-18-e-s-e-pads.html|www.roastmarket.nl/miscela-d-oro-bio-espresso-natura-18-e-s-e-pods.html": [],
+ "www.roastmarket.at/miscela-d-oro-espresso-18-e-s-e-pads.html|www.roastmarket.nl/miscela-d-oro-espresso-18-e-s-e-pods.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/miscela-d-oro-espresso-decaf-18-e-s-e-pads.html|www.roastmarket.nl/miscela-d-oro-espresso-decaf-18-e-s-e-pads.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/miscela-d-oro-espresso-natura-bio-18-e-s-e-pads.html|www.roastmarket.nl/miscela-d-oro-bio-espresso-natura-18-e-s-e-pods.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/miscela-d-oro-espresso-natura-bio-18-e-s-e-pads.html|www.roastmarket.nl/miscela-d-oro-espresso-18-e-s-e-pods.html": [],
+ "www.roastmarket.at/mount-hagen-instant-espresso-glas-50g-bio-fairtrade.html|www.roastmarket.nl/mount-hagen-instant-espresso-glass-50g-bio-fairtrade.html": [
   [
    "single",
    "single"
@@ -501,13 +647,110 @@
    "single"
   ]
  ],
+ "www.roastmarket.at/public-coffee-roasters-black-pearl-espresso.html|www.roastmarket.nl/public-coffee-roasters-black-pearl-espresso.html": [
+  [
+   "2656250g",
+   "2656250g"
+  ],
+  [
+   "80501kg",
+   "80501kg"
+  ]
+ ],
+ "www.roastmarket.at/roesttrommel-signature-no-1-espresso.html|www.roastmarket.nl/roesttrommel-signature-nr-1-espresso.html": [
+  [
+   "6980250g",
+   "6980250g"
+  ],
+  [
+   "69811kg",
+   "69811kg"
+  ]
+ ],
+ "www.roastmarket.at/starbucks-by-nescafe-dolce-gusto-vanilla-macchiato-12x11g.html|www.roastmarket.nl/starbucks-by-nescafe-dolce-gusto-vanilla-macchiato-12x11g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "www.roastmarket.at/suedhang-el-carmen-decaf-250g.html|www.roastmarket.nl/suedhang-el-carmen-decaf-250g.html": [
   [
    "single",
    "single"
   ]
  ],
+ "www.roastmarket.at/the-barn-decaf-balanced-250g.html|www.roastmarket.nl/the-barn-decaf-balanced-250g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/the-barn-decaf-funky-250g.html|www.roastmarket.nl/the-barn-decaf-funky-250g.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.roastmarket.at/vee-s-organic-espresso-crema-napoli.html|www.roastmarket.nl/vee-s-organic-espresso-crema-napoli.html": [
+  [
+   "4344250g",
+   "4344250g"
+  ],
+  [
+   "43451kg",
+   "43451kg"
+  ]
+ ],
+ "www.tchibo.at/products/202220478016/5-senses-brazil-bio-espresso|www.tchibo.de/products/202220478016/5-senses-brazil-bio-espresso": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.tchibo.at/products/203538102116/best-of-cafissimo-30-kapseln|www.tchibo.de/products/203538102116/cafissimo-best-of-cafissimo-30-kapseln": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.tchibo.at/products/210892689563/19grams-decaf-espresso-entkoffeiniert-250-g-ganze-bohne|www.tchibo.de/products/210892689563/19grams-decaf-espresso-entkoffeiniert-250-g-ganze-bohne": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.tchibo.at/products/213005708892/bohnenkartell-mount-meru-espresso|www.tchibo.de/products/213005708892/bohnenkartell-mount-meru-espresso": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.tchibo.at/products/213025397420/schvarz-flr-espresso-lungo-kapseln-10er|www.tchibo.de/products/213025397420/schvarz-flr-espresso-lungo-kapseln-10er": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.tchibo.at/products/216409784463/entkoffeiniertes-espresso-probierpaket-stille-nacht-decaf-2x-250-g-ganze-bohne|www.tchibo.de/products/216409784463/entkoffeiniertes-espresso-probierpaket-stille-nacht-decaf-2x-250-g-ganze-bohne": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.tchibo.at/products/216694839181/earlybird-bio-espresso-10-kapseln|www.tchibo.de/products/216694839181/earlybird-bio-espresso-10-kapseln": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "www.tchibo.at/products/217121552710/hermetic-cafe-del-futuro-filterkaffee-entkoffeiniert-250-g-ganze-bohne|www.tchibo.de/products/217121552710/hermetic-cafe-del-futuro-filterkaffee-entkoffeiniert-250-g-ganze-bohne": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.tchibo.at/products/220075913220/hanseatic-italian-bar-espresso-entkoffeiniert|www.tchibo.de/products/220075913220/hanseatic-italian-bar-espresso-entkoffeiniert": [],
+ "www.tchibo.at/products/223713197646/earlybird-bio-lungo-10-kapseln|www.tchibo.de/products/223713197646/earlybird-bio-lungo-10-kapseln": [
   [
    "single",
    "single"
@@ -520,6 +763,12 @@
   ]
  ],
  "www.tchibo.at/products/232075024919/55-degrees-winterkaffee-omni-roast-250-g-ganze-bohne|www.tchibo.de/products/232075024919/55-degrees-winterkaffee-omni-roast-250-g-ganze-bohne": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.tchibo.at/products/263666556039/hoppenworth-ploch-smil-light-roast-omni-roast-250-g-ganze-bohne|www.tchibo.de/products/263666556039/hoppenworth-ploch-smil-light-roast-omni-roast-250-g-ganze-bohne": [
   [
    "single",
    "single"

@@ -14,6 +14,7 @@
  "agrifeedpetsupply.com/products/copy-of-orijen-original-grain-free-dry-dog-food|www.pet-shop-online.co.uk/products/orijen-adult-six-fish": [],
  "agrifeedpetsupply.com/products/copy-of-orijen-original-grain-free-dry-dog-food|www.zoo.no/hund/produkter/dog-senior-grain-free-dry-dog-food": [],
  "agrifeedpetsupply.com/products/copy-of-orijen-regional-red-grain-free-dry-dog-food|petworld.ie/products/orijen-puppy-dry-dog-food-premium-nutrition-for-puppies": [],
+ "agrifeedpetsupply.com/products/copy-of-orijen-regional-red-grain-free-dry-dog-food|petworld.ie/products/orijen-puppy-large-11-4kg": [],
  "agrifeedpetsupply.com/products/copy-of-orijen-regional-red-grain-free-dry-dog-food|www.pet-supermarket.co.uk/products/burns-grain-free-sensitive-adult-senior-dry-dog-food-turkey-potato": [],
  "agrifeedpetsupply.com/products/copy-of-orijen-regional-red-grain-free-dry-dog-food|www.zoo.no/hund/produkter/dog-senior-grain-free-dry-dog-food": [],
  "agrifeedpetsupply.com/products/copy-of-orijen-regional-red-grain-free-dry-dog-food|www.zoo.se/hund/produkter/orijen-torrfoder-puppy-large-grain-free": [],
@@ -46,9 +47,37 @@
   ]
  ],
  "agrifeedpetsupply.com/products/copy-of-orijen-tundra-grain-free-dry-dog-food|petworld.ie/products/orijen-puppy-dry-dog-food-premium-nutrition-for-puppies": [],
+ "agrifeedpetsupply.com/products/copy-of-orijen-tundra-grain-free-dry-dog-food|www.zoo.no/hund/produkter/dog-senior-grain-free-dry-dog-food": [],
+ "agrifeedpetsupply.com/products/nat-pea-husk-litter-multi-cat|petworld.ie/products/catit-pea-husk-cat-litter-lavender-5-6kg": [],
+ "agrifeedpetsupply.com/products/nat-pea-husk-litter-multi-cat|petworld.ie/products/catit-pea-husk-cat-litter-vanilla-5-6kg": [],
+ "agrifeedpetsupply.com/products/nat-pea-husk-litter-multi-cat|www.pet-supermarket.co.uk/products/catit-go-natural-lavender-pea-husk-clumping-cat-litter": [],
+ "agrifeedpetsupply.com/products/nat-pea-husk-litter-multi-cat|www.petstop.ie/products/catit-go-natural-bamboo-clumping-cat-litter-vanilla": [],
+ "agrifeedpetsupply.com/products/nat-pea-husk-litter-multi-cat|www.petstop.ie/products/catit-go-natural-pea-husk-clumping-cat-litter-lavender": [],
+ "agrifeedpetsupply.com/products/nat-pea-husk-litter-multi-cat|www.petstop.ie/products/catit-go-natural-pea-husk-clumping-cat-litter-unscented": [],
+ "agrifeedpetsupply.com/products/nat-pea-husk-litter-multi-cat|www.petstop.ie/products/catit-go-natural-pea-husk-clumping-cat-litter-vanilla": [],
  "agrifeedpetsupply.com/products/orijen-original-grain-free-dry-dog-food|petworld.ie/products/orijen-puppy-dry-dog-food-premium-nutrition-for-puppies": [],
  "agrifeedpetsupply.com/products/orijen-original-grain-free-dry-dog-food|www.zoo.no/hund/produkter/dog-senior-grain-free-dry-dog-food": [],
  "agrifeedpetsupply.com/products/orijen-original-grain-free-dry-dog-food|www.zoo.se/hund/produkter/orijen-torrfoder-puppy-large-grain-free": [],
+ "agrifeedpetsupply.com/products/orijen-six-fish-grain-free-dry-cat-food|www.zoo.no/katt/produkter/orijen-torrfor-six-fish-grain-free": [
+  [
+   "1642412376093",
+   "205623001000649922811821,8-kg"
+  ],
+  [
+   "1642412408861",
+   "205622001000649922815405,4-kg"
+  ]
+ ],
+ "agrifeedpetsupply.com/products/orijen-six-fish-grain-free-dry-cat-food|www.zoo.se/katt/produkter/orijen-torrfoder-six-fish-grain-free": [
+  [
+   "1642412376093",
+   "205623001000649922811821,8-kg"
+  ],
+  [
+   "1642412408861",
+   "205622001000649922815405,4-kg"
+  ]
+ ],
  "agrifeedpetsupply.com/products/yeowww-banana|pdsapetstore.org.uk/products/yeowww-banana-single": [],
  "ashariopets.ca/products/adult-canned-cat-food-in-gravy-3-oz|pdsapetstore.org.uk/products/royal-canin%C2%AE-renal-with-chicken-thin-slices-in-gravy-85g-x-12-x4": [],
  "ashariopets.ca/products/adult-canned-cat-food-in-gravy-3-oz|www.pet-supermarket.co.uk/products/royal-canin-feline-satiety-adult-wet-cat-food": [],
@@ -82,10 +111,13 @@
  "ashariopets.ca/products/premium-cat-food-for-digestion|www.pet-supermarket.co.uk/products/royal-canin-dental-care-adult-dry-cat-food": [],
  "ashariopets.ca/products/royal-canin-breed-health-nutrition-boxer-adult-dry-dog-food-30-lb|www.petstop.ie/products/royal-canin-boxer-adult": [],
  "ashariopets.ca/products/royal-canin-breed-health-nutrition-boxer-adult-dry-dog-food-30-lb|www.zooplus.dk/shop/hund/hundefoder_toerfoder/royal_canin_breed/boxer/180883": [],
+ "ashariopets.ca/products/royal-canin-breed-health-nutrition-boxer-adult-dry-dog-food-30-lb|www.zooplus.dk/shop/hund/hundefoder_toerfoder/royal_canin_breed/boxer/218053": [],
  "ashariopets.ca/products/royal-canin-breed-health-nutrition-rottweiler-adult-dry-dog-food-30-lb|www.petstop.ie/products/royal-canin-rottweiler-adult": [],
  "ashariopets.ca/products/royal-canin-breed-health-nutrition-rottweiler-adult-dry-dog-food-30-lb|www.zooplus.co.uk/shop/dogs/dry_dog_food/royal_canin_breed/rottweiler/217260": [],
  "ashariopets.ca/products/royal-canin-breed-health-nutrition-rottweiler-adult-dry-dog-food-30-lb|www.zooplus.de/shop/hunde/hundefutter_trockenfutter/royal_canin_breed/breed_rottweiler/197326": [],
  "ashariopets.ca/products/royal-canin-breed-health-nutrition-rottweiler-adult-dry-dog-food-30-lb|www.zooplus.dk/shop/hund/hundefoder_toerfoder/royal_canin_breed/rottweiler/217963": [],
+ "ashariopets.ca/products/royal-canin-breed-health-nutrition-rottweiler-adult-dry-dog-food-30-lb|www.zooplus.dk/shop/hund/hundefoder_toerfoder/royal_canin_breed/rottweiler/218057": [],
+ "ashariopets.ca/products/royal-canin-breed-health-nutrition-rottweiler-adult-dry-dog-food-30-lb|www.zooplus.se/shop/hund/hundmat_torrfoder/royal_canin_breed/royal_rottweiler/249048": [],
  "ashariopets.ca/products/urinary-health-dry-cat-food-royal-canin|millbryhill.co.uk/products/royal-canin-feline-urinary-care": [],
  "ashariopets.ca/products/urinary-health-dry-cat-food-royal-canin|pdsapetstore.org.uk/products/royal-canin%C2%AE-feline-urinary-s-o-adult-dry-cat-food-1": [],
  "ashariopets.ca/products/urinary-health-dry-cat-food-royal-canin|petworld.ie/products/royal-canin-urinary-care-dry-cat-food": [],
@@ -195,8 +227,29 @@
  ],
  "exoticwings.ca/products/orijen-six-fish-grain-free-dog-food|www.pet-shop-online.co.uk/products/orijen-adult-six-fish": [],
  "exoticwings.ca/products/orijen-six-fish-grain-free-dog-food|www.zoo.se/hund/produkter/orijen-torrfoder-six-fish-adult-grain-free": [],
+ "exoticwings.ca/products/worlds-best-cat-litter-low-tracking-dust-control-formula-28-lbs|www.zooplus.dk/shop/kat/kattegrus/worlds_best_cat_litter/worlds_best_cat_litter/1347838": [],
  "exoticwings.ca/products/worlds-best-cat-litter-multi-cat-formula-28-lbs|www.petstop.ie/products/world-s-best-multiple-cat-unscented-cat-litter-12-7kg": [],
  "exoticwings.ca/products/worlds-best-cat-litter-multi-cat-formula-28-lbs|www.petstop.ie/products/worlds-best-cat-litter-original": [],
+ "houstonrawpetfood.com/products/grain-free-six-fish-dry-cat-food|www.zoo.no/katt/produkter/orijen-torrfor-six-fish-grain-free": [
+  [
+   "43606440411363",
+   "205623001000649922811821,8-kg"
+  ],
+  [
+   "43606440444131",
+   "205622001000649922815405,4-kg"
+  ]
+ ],
+ "houstonrawpetfood.com/products/grain-free-six-fish-dry-cat-food|www.zoo.se/katt/produkter/orijen-torrfoder-six-fish-grain-free": [
+  [
+   "43606440411363",
+   "205623001000649922811821,8-kg"
+  ],
+  [
+   "43606440444131",
+   "205622001000649922815405,4-kg"
+  ]
+ ],
  "houstonrawpetfood.com/products/worlds-best-cat-litter%E2%84%A2-lavender-scented-multiple-cat-clumping-formula-cat-litter-28-lbs|www.zooplus.co.uk/shop/cats/cat_litter/worlds_best_cat_litter/464074": [
   [
    "43639781982435",
@@ -244,6 +297,7 @@
  "pdsapetstore.org.uk/products/royal-canin%C2%AE-gastrointestinal-puppy-dry-dog-food|www.petsmart.com/dog/food/dry-food/royal-canin-puppy-dry-dog-food-size-health-nutrition---x-small-puppy-5173175.html": [],
  "pdsapetstore.org.uk/products/royal-canin%C2%AE-gastrointestinal-puppy-dry-dog-food|www.petsmart.com/dog/food/dry-food/royal-canin-size-health-nutrition-small-indoor-puppy-dog-dry-food---25-lb-5230991.html": [],
  "pdsapetstore.org.uk/products/worlds-best-cat-litter-original-comfort-care-unscented-12-7kg|www.onlynaturalpet.com/products/worlds-best-cat-litter": [],
+ "pdsapetstore.org.uk/products/worlds-best-cat-litter-original-multiple-care-unscented|www.onlynaturalpet.com/products/worlds-best-cat-litter": [],
  "pdsapetstore.org.uk/products/worlds-best-cat-litter-original-multiple-care-unscented|www.onlynaturalpet.com/products/worlds-best-cat-litter-extra-strength": [],
  "petscorner.co.uk/cat/orijen-regional-red-cat/|www.brindlepets.ca/products/orijen-regional-red-cat": [],
  "petscorner.co.uk/cat/orijen-regional-red-cat/|www.petmax.ca/products/orijen-regional-red-dry-cat-food-recipe": [],
@@ -269,8 +323,10 @@
  "petworld.ie/products/catit-pea-husk-cat-litter-vanilla-5-6kg|well.ca/products/catit-go-natural-pea-husk-clumping_303749.html": [],
  "petworld.ie/products/catit-pea-husk-cat-litter-vanilla-5-6kg|www.petmax.ca/products/catit-go-natural-pea-husk-litter-unscented-5-6-kg": [],
  "petworld.ie/products/eukanuba-large-breed-adult-chicken-dog-food|www.petsmart.com/dog/food/dry-food/eukanuba-large-breed-adult-dry-dog-food---chicken-5380771.html": [],
+ "petworld.ie/products/furminator-dog-tool-for-short-hair-small-dog|www.brindlepets.ca/products/short-hair-deshedding-tool-for-medium-dogs": [],
  "petworld.ie/products/mini-dental-care-dog-food|www.petmax.ca/products/royal-canin-dog-food-dental-care-large": [],
  "petworld.ie/products/mini-dental-care-dog-food|www.petmax.ca/products/royal-canin-dog-food-dental-care-small": [],
+ "petworld.ie/products/mini-dental-care-dog-food|www.petmax.ca/products/royal-canin-medium-dental-care-dry-dog-food": [],
  "petworld.ie/products/orijen-puppy-dry-dog-food-premium-nutrition-for-puppies|www.onlynaturalpet.com/products/orijen-grain-free-dry-dog-food": [],
  "petworld.ie/products/orijen-puppy-dry-dog-food-premium-nutrition-for-puppies|www.onlynaturalpet.com/products/orijen-grain-free-senior-dry-dog-food": [],
  "petworld.ie/products/orijen-puppy-large-11-4kg|www.brindlepets.ca/products/orijen-puppy-large-breed": [
@@ -280,8 +336,11 @@
   ]
  ],
  "petworld.ie/products/orijen-puppy-large-11-4kg|www.onlynaturalpet.com/products/orijen-grain-free-dry-dog-food": [],
+ "petworld.ie/products/orijen-puppy-large-11-4kg|www.onlynaturalpet.com/products/orijen-grain-free-senior-dry-dog-food": [],
  "petworld.ie/products/orijen-puppy-large-11-4kg|www.petmax.ca/products/orijen-dog-adult-large-breed": [],
  "petworld.ie/products/royal-canin-hair-and-skin-care-cat-food|www.petmax.ca/products/royal-canin-canned-cat-food-adult-hair-skin-care-thin-slices-in-gravy": [],
+ "petworld.ie/products/royal-canin-light-weight-care-dry-cat-food-400g|www.brindlepets.ca/products/indoor-weight-care-adult-dry-cat-food": [],
+ "petworld.ie/products/royal-canin-light-weight-care-dry-cat-food-400g|www.petsmart.com/cat/food-and-treats/dry-food/royal-canin-feline-adult-dry-cat-food-care-nutrition-weight-care-5237063.html": [],
  "petworld.ie/products/royal-canin-mini-8-mature-dog-food|www.petsmart.com/dog/food/dry-food/royal-canin-small-breed-adult-8-senior-dry-dog-food-5343836.html": [],
  "petworld.ie/products/royal-canin-sterilised-appetite-control-dry-cat-food|www.petmax.ca/products/royal-canin-feline-care-nutrition-appetite-control-care-spayedneutered-adult-dry-cat-food": [],
  "petworld.ie/products/royal-canin-sterilised-appetite-control-dry-cat-food|www.petsmart.com/cat/food-and-treats/dry-food/royal-canin-feline-adult-dry-cat-food-care-nutrition-appetite-control-care-5337824.html": [],
@@ -324,6 +383,7 @@
  ],
  "well.ca/products/catit-go-natural-pea-husk-clumping_303748.html|www.petstop.ie/products/catit-go-natural-pea-husk-with-bentonite-clay-cat-litter-vanilla": [],
  "well.ca/products/catit-go-natural-pea-husk-clumping_303749.html|www.keanscm.ie/products/catit-go-natural-pea-husk-litter-lavender-5-6kg": [],
+ "well.ca/products/catit-go-natural-pea-husk-clumping_303749.html|www.pet-shop-online.co.uk/products/catit-go-natural-cat-litter-lavender-scented": [],
  "well.ca/products/catit-go-natural-pea-husk-clumping_303749.html|www.pet-supermarket.co.uk/products/catit-go-natural-lavender-pea-husk-clumping-cat-litter": [],
  "well.ca/products/catit-go-natural-pea-husk-clumping_303749.html|www.petstop.ie/products/catit-go-natural-pea-husk-clumping-cat-litter-lavender": [
   [
@@ -333,6 +393,7 @@
  ],
  "well.ca/products/catit-go-natural-pea-husk-clumping_303749.html|www.petstop.ie/products/catit-go-natural-pea-husk-clumping-cat-litter-unscented": [],
  "well.ca/products/catit-go-natural-pea-husk-clumping_303749.html|www.petstop.ie/products/catit-go-natural-pea-husk-clumping-cat-litter-vanilla": [],
+ "www.brindlepets.ca/products/almo-nature-cat-litter-10-lbs|www.zooplus.dk/shop/kat/kattegrus/almo_nature_kattegrus/1874255": [],
  "www.brindlepets.ca/products/catit-go-natural-bamboo-clumping-cat-litter-vanilla-7-8-lbs|www.petstop.ie/products/catit-go-natural-bamboo-clumping-cat-litter-vanilla": [],
  "www.brindlepets.ca/products/catit-go-natural-pea-husk-clumping-cat-litter-12-3-lbs|www.petstop.ie/products/catit-go-natural-pea-husk-clumping-cat-litter-lavender": [],
  "www.brindlepets.ca/products/catit-go-natural-pea-husk-clumping-cat-litter-12-3-lbs|www.petstop.ie/products/catit-go-natural-pea-husk-clumping-cat-litter-unscented": [],
@@ -344,6 +405,7 @@
  "www.brindlepets.ca/products/orijen-adult-dog-original|www.plein.nl/orijen-whole-prey-hondenvoer-original-dog-340-gr": [],
  "www.brindlepets.ca/products/orijen-adult-dog-original|www.welkoop.nl/orijen-original-dog-whole-prey-hondenvoer-kip-11-4kg_1343381": [],
  "www.brindlepets.ca/products/orijen-adult-dog-original|www.welkoop.nl/orijen-original-dog-whole-prey-hondenvoer-kip-6kg_1343382": [],
+ "www.brindlepets.ca/products/orijen-fit-trim-cat|www.welkoop.nl/orijen-whole-prey-fit-trim-cat-kattenvoer_P1027632": [],
  "www.brindlepets.ca/products/orijen-puppy-large-breed|www.fressnapf.de/p/orijen-puppy-large-breed-2x114-kg-1294784/": [],
  "www.brindlepets.ca/products/orijen-puppy-large-breed|www.fressnapf.de/p/orijen-puppy-large-breed-2x6-kg-2141986/": [],
  "www.brindlepets.ca/products/orijen-puppy-large-breed|www.petstop.ie/products/orijen-puppy-large-breed-new": [
@@ -377,6 +439,7 @@
  "www.brindlepets.ca/products/royal-canin-dental-care-cat-food|www.pet-supermarket.co.uk/products/royal-canin-dental-care-adult-dry-cat-food": [],
  "www.brindlepets.ca/products/royal-canin-digestive-care-cat-food|www.petmania.ie/product/royal-canin-feline-adult-digestive-care-wet-food-in-gravy-pouches-48x85g/": [],
  "www.brindlepets.ca/products/royal-canin-urinary-care-dry-cat-food-3-lbs|www.pet-supermarket.co.uk/products/royal-canin-urinary-care-dry-cat-food": [],
+ "www.brindlepets.ca/products/short-hair-deshedding-tool-for-medium-dogs|www.petmania.ie/product/furminator-short-hair-deshedding-tool-large-dog/": [],
  "www.brindlepets.ca/products/short-hair-deshedding-tool-for-medium-dogs|www.petmania.ie/product/furminator-short-hair-deshedding-tool-medium-dog/": [
   [
    "42783167086728",
@@ -386,6 +449,9 @@
  "www.brindlepets.ca/products/short-hair-deshedding-tool-for-medium-dogs|www.petmania.ie/product/furminator-short-hair-deshedding-tool-small-cat/": [],
  "www.brindlepets.ca/products/short-hair-deshedding-tool-for-medium-dogs|www.petmania.ie/product/furminator-short-hair-deshedding-tool-small-dog/": [],
  "www.keanscm.ie/products/catit-go-natural-pea-husk-litter-lavender-5-6kg|www.petmax.ca/products/catit-go-natural-pea-husk-litter-unscented-5-6-kg": [],
+ "www.keanscm.ie/products/rc-appetite-control-care-cat-food-2kg|www.petmax.ca/products/royal-canin-feline-care-nutrition-appetite-control-care-spayedneutered-adult-dry-cat-food": [],
+ "www.keanscm.ie/products/rc-appetite-control-care-cat-food-2kg|www.petsmart.com/cat/food-and-treats/dry-food/royal-canin-feline-adult-dry-cat-food-care-nutrition-appetite-control-care-5337824.html": [],
+ "www.onlynaturalpet.com/products/catit-go-natural-clumping-litter|www.petstop.ie/products/catit-go-natural-bamboo-clumping-cat-litter-vanilla": [],
  "www.onlynaturalpet.com/products/kong-classic-natural-rubber-treat-stuffer-dog-chew-toy|www.pet-shop-online.co.uk/products/kong-classic": [
   [
    "28994989654080",
@@ -434,8 +500,10 @@
  "www.onlynaturalpet.com/products/worlds-best-cat-litter-extra-strength|www.plein.nl/worlds-best-cat-litter-multiple-cat-unscented-6-8-kg": [],
  "www.onlynaturalpet.com/products/worlds-best-cat-litter-low-tracking-dust-control|www.plein.nl/worlds-best-cat-litter-low-tracking-en-dust-control-12-7-kg": [],
  "www.onlynaturalpet.com/products/worlds-best-cat-litter-low-tracking-dust-control|www.plein.nl/worlds-best-cat-litter-low-tracking-en-dust-control-6-8-kg": [],
+ "www.onlynaturalpet.com/products/worlds-best-cat-litter-low-tracking-dust-control|www.zooplus.dk/shop/kat/kattegrus/worlds_best_cat_litter/worlds_best_cat_litter/1347838": [],
  "www.onlynaturalpet.com/products/worlds-best-cat-litter|www.plein.nl/worlds-best-cat-litter-comfort-care-unscented-6-8-kg": [],
  "www.onlynaturalpet.com/products/worlds-best-good-habits-herbal-attractant-multi-cat-litter|www.petstop.ie/products/worlds-best-cat-litter-original": [],
+ "www.pet-shop-online.co.uk/products/catit-go-natural-cat-litter-lavender-scented|www.petmax.ca/products/catit-go-natural-pea-husk-multi-cat-clumping-litter-vanilla-scented-6-4-kg": [],
  "www.pet-shop-online.co.uk/products/kong-classic|www.petmax.ca/products/kong-wubba-classic-dog-toy-colour-varies": [],
  "www.pet-shop-online.co.uk/products/orijen-adult-six-fish|www.petmax.ca/products/orijen-six-fish-dry-dog-food-recipe": [],
  "www.pet-shop-online.co.uk/products/orijen-regional-red-cat-food|www.petmax.ca/products/orijen-regional-red-dry-cat-food-recipe": [
@@ -473,6 +541,7 @@
  "www.pet-supermarket.co.uk/products/royal-canin-medium-dental-care-adult-dry-dog-food|www.petsmart.com/dog/food/dry-food/royal-canin-canine-care-nutrition-digestive-care-medium-breed-adult-dog-dry-food-5336260.html": [],
  "www.pet-supermarket.co.uk/products/royal-canin-mini-dental-care-adult-dry-dog-food|www.petmax.ca/products/royal-canin-dog-food-dental-care-large": [],
  "www.pet-supermarket.co.uk/products/royal-canin-mini-dental-care-adult-dry-dog-food|www.petmax.ca/products/royal-canin-dog-food-dental-care-small": [],
+ "www.pet-supermarket.co.uk/products/royal-canin-mini-dental-care-adult-dry-dog-food|www.petmax.ca/products/royal-canin-medium-dental-care-dry-dog-food": [],
  "www.pet-supermarket.co.uk/products/royal-canin-mini-puppy-dry-dog-food|www.petmax.ca/products/royal-canin-size-health-nutritiontm-large-puppy-dry-dog-food": [],
  "www.pet-supermarket.co.uk/products/royal-canin-mini-puppy-dry-dog-food|www.petsmart.com/dog/food/dry-food/royal-canin-giant-puppy-dry-dog-food-size-health-nutrition-5199388.html": [],
  "www.pet-supermarket.co.uk/products/royal-canin-mini-puppy-dry-dog-food|www.petsmart.com/dog/food/dry-food/royal-canin-large-puppy-dry-dog-food-size-health-nutrition-5337879.html": [],
@@ -480,6 +549,8 @@
  "www.pet-supermarket.co.uk/products/royal-canin-mini-puppy-dry-dog-food|www.petsmart.com/dog/food/dry-food/royal-canin-puppy-dry-dog-food-size-health-nutrition---x-small-puppy-5173175.html": [],
  "www.pet-supermarket.co.uk/products/royal-canin-mini-puppy-dry-dog-food|www.petsmart.com/dog/food/dry-food/royal-canin-size-health-nutrition-small-indoor-puppy-dog-dry-food---25-lb-5230991.html": [],
  "www.pet-supermarket.co.uk/products/royal-canin-urinary-care-dry-cat-food|www.petmax.ca/products/royal-canin-feline-care-nutritiontm-urinary-care-dry-cat-food": [],
+ "www.petmania.ie/product/kong-classic/|www.petmax.ca/products/kong-wubba-classic-dog-toy-colour-varies": [],
+ "www.petmax.ca/products/catit-go-natural-pea-husk-litter-lavender-scented-56kg|www.petstop.ie/products/catit-go-natural-pea-husk-clumping-cat-litter-lavender": [],
  "www.petmax.ca/products/catit-go-natural-pea-husk-litter-unscented-5-6-kg|www.petstop.ie/products/catit-go-natural-pea-husk-clumping-cat-litter-lavender": [],
  "www.petmax.ca/products/catit-go-natural-pea-husk-litter-unscented-5-6-kg|www.petstop.ie/products/catit-go-natural-pea-husk-clumping-cat-litter-unscented": [],
  "www.petmax.ca/products/catit-go-natural-pea-husk-litter-unscented-5-6-kg|www.petstop.ie/products/catit-go-natural-pea-husk-clumping-cat-litter-vanilla": [],
@@ -501,11 +572,18 @@
  "www.petmax.ca/products/orijen-pate-wet-dog-regional-red-with-liver|www.petstop.ie/products/orijen-dog-regional-red": [],
  "www.petmax.ca/products/orijen-wet-dog-regional-red-stew-recipe|www.petstop.ie/products/orijen-dog-regional-red": [],
  "www.petmax.ca/products/royal-canin-breed-health-nutrition-chihuahua-adult-dry-dog-food|www.petstop.ie/products/royal-canin-chihuahua-adult": [],
+ "www.petmax.ca/products/royal-canin-breed-health-nutrition-chihuahua-adult-dry-dog-food|www.zooplus.dk/shop/hund/hundefoder_toerfoder/royal_canin_breed/chihuahua/217946": [],
+ "www.petmax.ca/products/royal-canin-breed-health-nutrition-labrador-retriever-adult-dry-dog-food|www.zooplus.dk/shop/hund/hundefoder_toerfoder/royal_canin_breed/labrador_retriever/180882": [],
+ "www.petmax.ca/products/royal-canin-breed-health-nutrition-yorkshire-terrier-adult-dry-dog-food|www.zoo.no/hund/produkter/royal-canin-torrfor-yorkshire-terrier-adult": [],
  "www.petmax.ca/products/royal-canin-canned-cat-food-adult-hair-skin-care-thin-slices-in-gravy|www.petstop.ie/products/royal-canin-hair-skin": [],
+ "www.petmax.ca/products/royal-canin-canned-cat-food-adult-hair-skin-care-thin-slices-in-gravy|www.zoo.no/katt/produkter/royal-canin-torrfor-hair-skin-care-adult": [],
+ "www.petmax.ca/products/royal-canin-canned-cat-food-adult-hair-skin-care-thin-slices-in-gravy|www.zoo.se/katt/produkter/royal-canin-torrfoder-hair-skin-care-adult": [],
  "www.petmax.ca/products/royal-canin-canned-cat-food-adult-hair-skin-care-thin-slices-in-gravy|www.zooplus.co.uk/shop/cats/dry_cat_food/royal_canin/care_nutrition/14485": [],
  "www.petmax.ca/products/royal-canin-dog-food-dental-care-large|www.petstop.ie/products/royal-canin-dental-care": [],
  "www.petmax.ca/products/royal-canin-dog-food-dental-care-small|www.petstop.ie/products/royal-canin-dental-care": [],
  "www.petmax.ca/products/royal-canin-feline-care-nutrition-appetite-control-care-spayedneutered-adult-dry-cat-food|www.petstop.ie/products/royal-canin-appetite-control-care-cat-food": [],
+ "www.petmax.ca/products/royal-canin-feline-care-nutrition-appetite-control-care-spayedneutered-adult-dry-cat-food|www.zoo.no/katt/produkter/royal-canin-torrfor-appetite-control-care-adult": [],
+ "www.petmax.ca/products/royal-canin-feline-care-nutrition-appetite-control-care-spayedneutered-adult-dry-cat-food|www.zoo.se/katt/produkter/royal-canin-torrfoder-appetite-control-care-adult": [],
  "www.petmax.ca/products/royal-canin-feline-care-nutrition-appetite-control-care-spayedneutered-adult-dry-cat-food|www.zooplus.co.uk/shop/cats/dry_cat_food/royal_canin/care_nutrition/984199": [],
  "www.petmax.ca/products/royal-canin-feline-care-nutrition-appetite-control-care-spayedneutered-adult-dry-cat-food|www.zooplus.dk/shop/kat/kattefoder_toerfoder/royal_canin/royal_canin_sterilised/987393": [],
  "www.petmax.ca/products/royal-canin-medium-dental-care-dry-dog-food|www.petstop.ie/products/royal-canin-dental-care": [],
@@ -515,13 +593,19 @@
  "www.petmax.ca/products/worlds-best-multiple-cat-litter|www.petstop.ie/products/world-s-best-multiple-cat-unscented-cat-litter-12-7kg": [],
  "www.petmax.ca/products/worlds-best-multiple-cat-litter|www.petstop.ie/products/worlds-best-cat-litter-original": [],
  "www.petsmart.com/cat/food-and-treats/dry-food/royal-canin-feline-adult-dry-cat-food-care-nutrition-appetite-control-care-5337824.html|www.petstop.ie/products/royal-canin-appetite-control-care-cat-food": [],
+ "www.petsmart.com/cat/food-and-treats/dry-food/royal-canin-feline-adult-dry-cat-food-care-nutrition-appetite-control-care-5337824.html|www.zoo.no/katt/produkter/royal-canin-torrfor-appetite-control-care-adult": [],
+ "www.petsmart.com/cat/food-and-treats/dry-food/royal-canin-feline-adult-dry-cat-food-care-nutrition-appetite-control-care-5337824.html|www.zoo.se/katt/produkter/royal-canin-torrfoder-appetite-control-care-adult": [],
  "www.petsmart.com/cat/food-and-treats/dry-food/royal-canin-feline-adult-dry-cat-food-care-nutrition-appetite-control-care-5337824.html|www.zooplus.co.uk/shop/cats/dry_cat_food/royal_canin/care_nutrition/984199": [],
  "www.petsmart.com/cat/food-and-treats/dry-food/royal-canin-feline-adult-dry-cat-food-care-nutrition-appetite-control-care-5337824.html|www.zooplus.dk/shop/kat/kattefoder_toerfoder/royal_canin/royal_canin_sterilised/987393": [],
  "www.petsmart.com/dog/food/dry-food/royal-canin-breed-health-nutrition-rottweiler-breed-specific-adult-dog-dry-food---30-lb-5336242.html|www.petstop.ie/products/royal-canin-rottweiler-adult": [],
  "www.petsmart.com/dog/food/dry-food/royal-canin-breed-health-nutrition-rottweiler-breed-specific-adult-dog-dry-food---30-lb-5336242.html|www.zooplus.co.uk/shop/dogs/dry_dog_food/royal_canin_breed/rottweiler/217260": [],
  "www.petsmart.com/dog/food/dry-food/royal-canin-breed-health-nutrition-rottweiler-breed-specific-adult-dog-dry-food---30-lb-5336242.html|www.zooplus.de/shop/hunde/hundefutter_trockenfutter/royal_canin_breed/breed_rottweiler/197326": [],
  "www.petsmart.com/dog/food/dry-food/royal-canin-breed-health-nutrition-rottweiler-breed-specific-adult-dog-dry-food---30-lb-5336242.html|www.zooplus.dk/shop/hund/hundefoder_toerfoder/royal_canin_breed/rottweiler/217963": [],
+ "www.petsmart.com/dog/food/dry-food/royal-canin-breed-health-nutrition-rottweiler-breed-specific-adult-dog-dry-food---30-lb-5336242.html|www.zooplus.dk/shop/hund/hundefoder_toerfoder/royal_canin_breed/rottweiler/218057": [],
+ "www.petsmart.com/dog/food/dry-food/royal-canin-breed-health-nutrition-rottweiler-breed-specific-adult-dog-dry-food---30-lb-5336242.html|www.zooplus.se/shop/hund/hundmat_torrfoder/royal_canin_breed/royal_rottweiler/249048": [],
  "www.petsmart.com/dog/food/dry-food/royal-canin-canine-care-nutrition-digestive-care-medium-breed-adult-dog-dry-food-5336260.html|www.petstop.ie/products/royal-canin-medium-digestive-care": [],
+ "www.petsmart.com/dog/food/dry-food/royal-canin-canine-care-nutrition-digestive-care-medium-breed-adult-dog-dry-food-5336260.html|www.zoo.no/hund/produkter/royal-canin-torrfor-digestive-care-adult-medium": [],
+ "www.petsmart.com/dog/food/dry-food/royal-canin-canine-care-nutrition-digestive-care-medium-breed-adult-dog-dry-food-5336260.html|www.zoo.se/hund/produkter/royal-canin-torrfoder-digestive-care-adult-medium": [],
  "www.petsmart.com/dog/food/dry-food/royal-canin-giant-puppy-dry-dog-food-size-health-nutrition-5199388.html|www.petstop.ie/products/royal-canin-giant-puppy": [
   [
    "single",
