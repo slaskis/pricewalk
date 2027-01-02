@@ -1143,6 +1143,23 @@ func TestAmbiguousPrices(t *testing.T) {
 	if p == nil || !p.Offers[0].from {
 		t.Errorf("999 to 1.299: %+v", p)
 	}
+	// JSON numbers with 3 fractional digits (e.g. FX-converted 237.7590 -> 237.759)
+	// stay decimals unless the visible page confirms a dotted-thousands price.
+	for _, c := range []struct {
+		raw, cur, shown string
+		want            float64
+	}{
+		{"237.759", "EUR", "", 237.759},
+		{"10.578", "EUR", "€10.58", 10.578},
+		{"1.299", "SEK", "1.299 kr", 1299},
+		{"1.299", "EUR", "", 1.299},
+	} {
+		ld := fmt.Sprintf(`<script type="application/ld+json">{"@type":"Product","name":"Drill","offers":{"price":%s,"priceCurrency":"%s"}}</script><p>%s</p>`, c.raw, c.cur, c.shown)
+		p := extract(ld, "/p/drill", nil)
+		if p == nil || p.Offers[0].Price != c.want {
+			t.Errorf("json number %s %s shown as %q: %+v, want %v", c.raw, c.cur, c.shown, p, c.want)
+		}
+	}
 }
 
 func TestThin(t *testing.T) {
