@@ -86,6 +86,12 @@
  "audioadvisor.com/products/focal-bathys-wireless-noise-cancelling-headphones|www.audioadvice.com/products/focal-open-box-bathys-mg-wireless-over-ear-active-noise-cancelling-headphones-graphen-grey-a-grade": [],
  "audioadvisor.com/products/focal-clear-mg-open-back-headphones-brown|houseofstereo.com/products/focal-clear-mg-headphones": [],
  "audioadvisor.com/products/focal-clear-mg-open-back-headphones-brown|upscaleaudio.com/products/focal-clear-mg-headphones": [],
+ "audioadvisor.com/products/focal-clear-mg-open-back-headphones-brown|www.baybloorradio.com/focal-clear-mg-headphones/": [
+  [
+   "45982173429933",
+   "single"
+  ]
+ ],
  "audioadvisor.com/products/focal-stellia-audiophile-headphones|houseofstereo.com/products/focal-stellia-headphones": [],
  "audioadvisor.com/products/focal-stellia-audiophile-headphones|upscaleaudio.com/products/focal-stellia-headphones": [],
  "audioadvisor.com/products/focal-stellia-audiophile-headphones|www.audioadvice.com/products/stellia-audiophile-closed-back-headphones-open-box-exc": [
@@ -230,6 +236,8 @@
   ]
  ],
  "audioadvisor.com/products/rega-planar-78-turntable|houseofstereo.com/products/rega-planar-78-turntable": [],
+ "audioadvisor.com/products/rega-planar-78-turntable|www.audioadvice.com/products/rega-open-box-planar-78-turntable-a-grade": [],
+ "audioadvisor.com/products/rega-planar-78-turntable|www.audioadvice.com/products/rega-planar-78-turntable": [],
  "audioadvisor.com/products/rega-planar-8-turntable-with-neo-psu-power-supply-ania-pro|houseofstereo.com/products/rega-planar-8-turntable": [],
  "audioadvisor.com/products/rega-planar-8-turntable-with-neo-psu-power-supply-ania-pro|upscaleaudio.com/products/rega-planar-8-turntable-w-neo-psu": [
   [
@@ -307,6 +315,16 @@
   ]
  ],
  "bloomaudio.com/products/dan-clark-aeon-2-noire|www.audioexcellence.ca/products/aeon-2-closed-back-planar-magnetic-headphones": [],
+ "bloomaudio.com/products/dan-clark-aeon-2-noire|www.audioexcellence.ca/products/aeon-2-noire-closed-planar-magnetic-headphones": [
+  [
+   "39597831684171",
+   "46137363104002"
+  ],
+  [
+   "39597831716939",
+   "46137363136770"
+  ]
+ ],
  "bloomaudio.com/products/dan-clark-audio-mrspeakers-aeon-2-closed-closed-back-planar-magnetic-headphones|www.audioexcellence.ca/products/aeon-2-closed-back-planar-magnetic-headphones": [],
  "bloomaudio.com/products/dan-clark-expanse|upscaleaudio.com/products/dan-clark-audio-expanse-planar-open-back-headphones": [
   [
@@ -447,8 +465,26 @@
   ]
  ],
  "elusivedisc.com/grado-signature-s350-headphones/|www.audioadvice.com/products/grado-signature-s350-wired-on-ear-headphones": [],
+ "elusivedisc.com/grado-signature-s550-headphones/|vinylsound.ca/products/grado-signature-s550-headphones": [],
+ "elusivedisc.com/grado-signature-s550-headphones/|www.audioadvice.com/products/grado-signature-s550-over-ear-headphones": [],
+ "elusivedisc.com/grado-signature-s550-headphones/|www.musicdirect.com/headphones/grado-signature-s550-headphones/": [],
+ "elusivedisc.com/grado-signature-s750-headphones/|vinylsound.ca/products/grado-signature-s750-headphones": [],
+ "elusivedisc.com/grado-signature-s750-headphones/|www.musicdirect.com/headphones/grado-signature-s750-headphones/": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "elusivedisc.com/grado-signature-s750-headphones/|www.turntablelab.com/products/grado-signature-s750-headphones": [
+  [
+   "single",
+   "42482642387034"
+  ]
+ ],
  "elusivedisc.com/pro-ject-t1-evo-hi-fi-turntable-piano-black/|www.audioadvice.com/products/pro-ject-t1-evo-hi-fi-turntable": [],
  "elusivedisc.com/pro-ject-t1-evo-hi-fi-turntable-piano-black/|www.audioadvice.com/products/pro-ject-t1-turntable-gloss-black": [],
+ "elusivedisc.com/pro-ject-t1-evo-hi-fi-turntable-satin-walnut/|www.audioadvice.com/products/pro-ject-t1-evo-hi-fi-turntable": [],
+ "elusivedisc.com/pro-ject-t1-evo-phono-turntable-with-phono-preamp-piano-black/|www.audioadvice.com/products/pro-ject-t1-evo-phono-turntable": [],
  "elusivedisc.com/vpi-avenger-turntable-jmw-12-3d-tonearm/|vinylsound.ca/products/vpi-avenger-reference-turntable-uni-pivot-or-gimbal": [],
  "houseofstereo.com/products/audeze-lcd-5s-flagship-planar-headphones|www.simcoeav.ca/products/audeze-lcd-5s-over-ear-headphones-planar-magnetic-flagship": [
   [
@@ -496,6 +532,18 @@
  "houseofstereo.com/products/audio-technica-at-lp60x-automatic-stereo-turntable|www.canadacomputers.com/en/turntables/140860/audio-technica-at-lp60x-bk-fully-automatic-belt-drive-stereo-turntable-at-lp60x-bk.html": [
   [
    "45592065441941",
+   "single"
+  ]
+ ],
+ "houseofstereo.com/products/audio-technica-at-lp60xbt-rd-automatic-stereo-turntable|www.canadacomputers.com/en/dj-turntables/140869/audio-technica-at-lp60xbt-bk-fully-automatic-bt-stereo-turntable-at-lp60xbt-bk.html": [
+  [
+   "47218537529493",
+   "single"
+  ]
+ ],
+ "houseofstereo.com/products/audio-technica-at-lp60xbt-rd-automatic-stereo-turntable|www.canadacomputers.com/en/dj-turntables/140871/audio-technica-at-lp60xbt-rd-fully-automatic-bt-stereo-turntable-at-lp60xbt-rd.html": [
+  [
+   "43123976175765",
    "single"
   ]
  ],
@@ -588,6 +636,12 @@
   ]
  ],
  "houseofstereo.com/products/audio-technica-at-lpa2-fully-manual-belt-drive-turntable|www.electronicsforless.ca/turntables-29/audio-technica-at-lpa2-fully-manual-hi-fi-belt-drive-turntable-acrylic-15412.html": [],
+ "houseofstereo.com/products/audio-technica-ath-adx3000-open-air-dynamic-headphones|vinylsound.ca/products/audio-technica-ath-adx3000-open-air-dynamic-headphones": [
+  [
+   "46044471034005",
+   "48727878893820"
+  ]
+ ],
  "houseofstereo.com/products/audio-technica-ath-awkg-audiophile-closed-back-dynamic-wooden-headphones|vinylsound.ca/products/audio-technica-ath-awkg-headphones": [
   [
    "46044502884501",
@@ -712,6 +766,8 @@
    "single"
   ]
  ],
+ "houseofstereo.com/products/grado-signature-s550|www.musicdirect.com/headphones/grado-signature-s550-headphones/": [],
+ "houseofstereo.com/products/grado-signature-s750|www.musicdirect.com/headphones/grado-signature-s750-headphones/": [],
  "houseofstereo.com/products/harbeth-p3esr-xd2|vinylsound.ca/products/harbeth-p3esr-xd-speakers": [
   [
    "46453281325205",
@@ -730,6 +786,8 @@
    "35390722572456"
   ]
  ],
+ "houseofstereo.com/products/monitor-audio-platinum-100-3g|www.audioadvice.com/products/monitor-audio-platinum-100-3g-bookshelf-loudspeaker-pair": [],
+ "houseofstereo.com/products/pro-ject-turntables-t1-phono-sb|www.audioadvice.com/products/pro-ject-t2-hi-fi-turntable-piano-black": [],
  "houseofstereo.com/products/rega-planar-3-turntable|upscaleaudio.com/products/rega-planar-3-rs-edtion-turntable": [],
  "houseofstereo.com/products/rega-planar-3-turntable|upscaleaudio.com/products/rega-planar-3-turntable": [],
  "houseofstereo.com/products/rega-planar-3-turntable|vinylsound.ca/products/rega-planar-3-rs-edition-turntable": [],
@@ -772,6 +830,13 @@
   ]
  ],
  "houseofstereo.com/products/rega-planar-3-turntable|www.turntablelab.com/products/rega-planar-3-turntable-ortofon-2m-blue-bundle": [],
+ "houseofstereo.com/products/rega-planar-78-turntable|www.audioadvice.com/products/rega-open-box-planar-78-turntable-a-grade": [],
+ "houseofstereo.com/products/rega-planar-78-turntable|www.audioadvice.com/products/rega-planar-78-turntable": [
+  [
+   "43263614681237",
+   "41289416179796"
+  ]
+ ],
  "houseofstereo.com/products/vpi-avenger-plus|vinylsound.ca/products/vpi-avenger-plus-turntable": [
   [
    "41496889393301",
@@ -793,6 +858,7 @@
  ],
  "pcrichard.com/bose-quietcomfort-ultra-headphones-2nd-gen-wireless-noise-cancelling-headphones-in-white-smoke/QCULT2HEDSWT.html|www.brandsmartusa.com/products/audio-headphones-headphones-wireless-headphones-qcuh2wht": [],
  "pcrichard.com/jbl-clip-5-ultra-portable-rechargeable-waterproof-bluetooth-speaker-blue/JBLCLIP5BLU.html|www.canadacomputers.com/en/portable-bluetooth-speakers/261040/jbl-clip-5-ultra-portable-waterproof-speaker-blue-jblclip5bluam.html": [],
+ "pcrichard.com/jbl-clip-5-ultra-portable-rechargeable-waterproof-bluetooth-speaker-purple/JBLCLIP5PUR.html|www.canadacomputers.com/en/portable-bluetooth-speakers/261043/jbl-clip-5-ultra-portable-waterproof-speaker-purple-jblclip5puram.html": [],
  "pcrichard.com/jbl-flip-7-portable-rechargeable-waterproof-bluetooth-speaker-black/JBLFLIP7BLK.html|www.audioadvice.com/products/jbl-flip-7-waterproof-bluetooth-speaker": [],
  "pcrichard.com/jbl-flip-7-portable-rechargeable-waterproof-bluetooth-speaker-black/JBLFLIP7BLK.html|www.simcoeav.ca/products/jbl-flip-7-waterproof-bluetooth-speaker": [
   [
@@ -835,6 +901,7 @@
    "46473709945053"
   ]
  ],
+ "pcrichard.com/jbl-soundgear-clips-true-wireless-open-ear-headphones-copper/JBLSNDGRCLCO.html|www.electronicsforless.ca/wireless-in-ear-headphones-91/jbl-soundgear-clips-true-wireless-open-ear-headphones-copper-16176.html": [],
  "pcrichard.com/jbl-tune-buds-2-true-wireless-noise-cancelling-earbuds-black/JBLTBUDS2BLK.html|www.audioadvice.com/products/jbl-tune-buds-2-true-wireless-noise-cancelling-earbuds": [
   [
    "single",
@@ -876,6 +943,12 @@
   [
    "single",
    "45233391698141"
+  ]
+ ],
+ "pcrichard.com/sony-the-best-true-wireless-noise-cancelling-earbuds-platinum-silver/WF1000XM6-S.html|www.avu.ca/product/sony-the-best-truly-wireless-noise-cancelling-earbuds-platinum-silver-wf1000xm6/": [
+  [
+   "single",
+   "single"
   ]
  ],
  "pcrichard.com/wiim-sound-lite-speaker/SPK002-BLACK.html|www.abt.com/WiiM-Sound-Lite-Smart-Speaker-in-Black-WIIMSOUNDLITE002/p/244727.html": [
@@ -1123,6 +1196,32 @@
  "vinylsound.ca/products/focal-bathys-headphone|www.audioadvice.com/products/focal-open-box-bathys-mg-wireless-over-ear-active-noise-cancelling-headphones-graphen-grey-a-grade": [],
  "vinylsound.ca/products/focal-bathys-mg-wireless-noise-cancelling-headphones|www.audioadvice.com/products/focal-bathys-mg-wireless-over-ear-active-noise-cancelling-headphones": [],
  "vinylsound.ca/products/focal-bathys-mg-wireless-noise-cancelling-headphones|www.audioadvice.com/products/focal-open-box-bathys-mg-wireless-over-ear-active-noise-cancelling-headphones-graphen-grey-a-grade": [],
+ "vinylsound.ca/products/grado-signature-s550-headphones|www.audioadvice.com/products/grado-signature-s550-over-ear-headphones": [],
+ "vinylsound.ca/products/grado-signature-s550-headphones|www.musicdirect.com/headphones/grado-signature-s550-headphones/": [
+  [
+   "50969816367356",
+   "single"
+  ]
+ ],
+ "vinylsound.ca/products/grado-signature-s750-headphones|www.musicdirect.com/headphones/grado-signature-s750-headphones/": [
+  [
+   "50969815646460",
+   "single"
+  ]
+ ],
+ "vinylsound.ca/products/grado-signature-s750-headphones|www.turntablelab.com/products/grado-signature-s750-headphones": [
+  [
+   "50969815646460",
+   "42482642387034"
+  ]
+ ],
+ "vinylsound.ca/products/klipsch-rp-8263fa-reference-premiere-dolby-atmos-floorstanding-speaker-each|www.abt.com/Klipsch-RP-8263FA-Reference-Premiere-Series-III-Dolby-Atmos-Floorstanding-Speaker-in-Walnut-Each-1080626/p/253170.html": [],
+ "vinylsound.ca/products/meze-99-classics-2nd-gen-closed-back-headphones|www.audioexcellence.ca/products/meze-99-classics-2nd-gen-closed-back-headphones": [
+  [
+   "67617239007484",
+   "47057824973058"
+  ]
+ ],
  "vinylsound.ca/products/meze-audio-105-aer|www.audioexcellence.ca/products/meze-105-aer-headphones": [
   [
    "48252630434044",
@@ -1133,6 +1232,22 @@
   [
    "48252480454908",
    "41587097862228"
+  ]
+ ],
+ "vinylsound.ca/products/meze-audio-elite-tungsten|www.audioadvice.com/products/meze-audio-elite-tungsten-open-back-over-ear-headphone": [
+  [
+   "48251910160636",
+   "48618219110484"
+  ]
+ ],
+ "vinylsound.ca/products/pro-ject-t2-super-phono-rainier-turntable|www.audioexcellence.ca/products/pro-ject-t2-super-phono-turntable-rainier": [
+  [
+   "46951511687420",
+   "47388526838018"
+  ],
+  [
+   "46951511720188",
+   "47388526870786"
   ]
  ],
  "vinylsound.ca/products/rega-planar-1-plus-turntable|www.audioadvice.com/products/rega-planar-1-plus-turntable-matte-black": [],
@@ -1160,7 +1275,49 @@
    "single"
   ]
  ],
+ "vinylsound.ca/products/wiim-sound-lite-smart-speaker|www.audioadvice.com/products/wiim-sound-smart-speaker": [],
+ "vinylsound.ca/products/wiim-sound-smart-speaker|www.abt.com/WiiM-Sound-Lite-Smart-Speaker-in-Black-WIIMSOUNDLITE002/p/244727.html": [],
+ "vinylsound.ca/products/wiim-sound-smart-speaker|www.abt.com/WiiM-Sound-Lite-Smart-Speaker-in-White-WIIMSOUNDLITE012/p/244728.html": [],
+ "vinylsound.ca/products/wiim-sound-smart-speaker|www.abt.com/WiiM-Sound-Smart-Speaker-in-Black-WIIMSPK002/p/244729.html": [
+  [
+   "49041183310076",
+   "single"
+  ]
+ ],
+ "vinylsound.ca/products/wiim-sound-smart-speaker|www.abt.com/WiiM-Sound-Smart-Speaker-in-White-WIIMSPK012/p/244730.html": [
+  [
+   "49041183342844",
+   "single"
+  ]
+ ],
+ "vinylsound.ca/products/wiim-sound-smart-speaker|www.audioadvice.com/products/wiim-sound-lite-smart-speaker": [],
+ "vinylsound.ca/products/wiim-sound-smart-speaker|www.audioadvice.com/products/wiim-sound-smart-speaker": [
+  [
+   "49041183310076",
+   "46936650973268"
+  ],
+  [
+   "49041183342844",
+   "46936651006036"
+  ]
+ ],
+ "vinylsound.ca/products/wiim-sound-smart-speaker|www.electronicsforless.ca/network-smart-speakers-142/wiim-sound-lite-hi-res-smart-wireless-speaker-black-16664.html": [],
+ "vinylsound.ca/products/wiim-sound-smart-speaker|www.electronicsforless.ca/network-smart-speakers-142/wiim-sound-lite-hi-res-smart-wireless-speaker-white-16665.html": [],
+ "vinylsound.ca/products/wiim-sound-smart-speaker|www.simcoeav.ca/products/wiim-sound-lite-wireless-smart-speaker": [],
+ "vinylsound.ca/products/wiim-sound-smart-speaker|www.simcoeav.ca/products/wiim-sound-wireless-smart-speaker-with-hi-res-audio": [
+  [
+   "49041183310076",
+   "47309055525085"
+  ],
+  [
+   "49041183342844",
+   "47309055557853"
+  ]
+ ],
  "www.abt.com/Razer-BlackShark-V3-Pro-Wireless-ANC-Esports-Gaming-Headset-for-PlayStation-in-White-RZ0405400600R3UA/p/248749.html|www.canadacomputers.com/en/gaming-headsets/287064/razer-blackshark-v3-pro-wireless-anc-gaming-headset-white-rz04-05400200-r3u1.html": [],
+ "www.abt.com/SVS-SB-2000-Piano-Gloss-Black-Pro-Subwoofer-SB2000PROPG/p/141955.html|www.musicdirect.com/equipment/speakers/svs-sb-2000-pro-subwoofer/": [],
+ "www.abt.com/SVS-SB-2000-Premium-Black-Ash-Pro-Subwoofer-SB2000PROBA/p/141954.html|www.musicdirect.com/equipment/speakers/svs-sb-2000-pro-subwoofer/": [],
+ "www.abt.com/Sonos-Ace-Ultra-Over-Ear-Wireless-Noise-Canceling-Headphones-in-Agave-ACEULUS1AGAV/p/247749.html|www.audioadvice.com/products/sonos-ace-ultra-wireless-over-ear-headphones": [],
  "www.abt.com/Sonos-Ace-Ultra-Over-Ear-Wireless-Noise-Canceling-Headphones-in-Black-ACEULUS1BLK/p/247750.html|www.avu.ca/product/sonos-ace-ultra-noise-canceling-headphones-black-aceulus1blk/": [
   [
    "single",
@@ -1186,6 +1343,18 @@
   ]
  ],
  "www.abt.com/Sony-LinkBuds-Fit-Truly-Wireless-Noise-Canceling-Earbuds-in-Black-WFLS910NB/p/213965.html|www.simcoeav.ca/products/sony-linkbuds-s-truly-wireless-noise-canceling-earbuds": [],
+ "www.abt.com/Sony-ULT-FIELD-3-Portable-Speaker-Wireless-in-Forest-Gray-SRSULT30H/p/221694.html|www.avu.ca/product/sony-ult-field-3-wireless-portable-speaker-forest-gray-srsult30h/": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "www.abt.com/Sony-ULT-POWER-SOUND-Series-ULT-FIELD-1-Wireless-Portable-Bluetooth-Speaker-in-Black-SRSULT10B/p/206999.html|www.avu.ca/product/sony-ult-field-1-wireless-portable-speaker-black-srsult10b/": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "www.abt.com/videos/p/247750/Sonos-Ace-Ultra-Over-Ear-Wireless-Noise-Canceling-Headphones-in-Black|www.avu.ca/product/sonos-ace-ultra-noise-canceling-headphones-black-aceulus1blk/": [
   [
    "single",

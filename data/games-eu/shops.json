@@ -5,7 +5,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.office-partner.de",
@@ -13,7 +13,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.proshop.de",
@@ -100,7 +100,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.proshop.se",
@@ -126,7 +126,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "box.co.uk",
@@ -134,7 +134,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "hmv.com",
@@ -151,7 +151,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.elgiganten.se",
@@ -168,7 +168,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01",
+  "read": "2027-01-02",
   "rule": {
    "price_re": "\u003cspan class=\"product-price-now\"\u003e\\s*([0-9][^\u003c]*?)\\s*\u003c/span\u003e",
    "url_re": "^/product/[0-9]+(?:/[^/?#]+)+$"
@@ -190,7 +190,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.proshop.dk",
@@ -207,7 +207,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "playshop.dk",
@@ -215,7 +215,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.elgiganten.dk",
@@ -268,7 +268,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.bcc.nl",
@@ -276,7 +276,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.proshop.nl",
@@ -328,7 +328,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.mediamarkt.at",
@@ -345,7 +345,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.kaufland.at",
@@ -390,7 +390,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.gamerpass.fr",
@@ -398,7 +398,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2027-01-01",
+  "read": "2027-01-02",
   "rule": {
    "price_re": "class=\"toparticle\"\u003e\\s*\u003cdiv[^\u003e]*\u003e\\s*\u003cspan[^\u003e]*font-size: calc\\(15px \\+ 4vw\\);font-weight:bold;[^\u003e]*\u003e\\s*([0-9]+(?:[\\s\\x{a0}.][0-9]{3})*(?:,[0-9]{2})?)\\s*€\u003c/span\u003e",
    "url_re": "^/console/[a-z0-9_]+_xbox_series_2026$"
@@ -420,7 +420,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.otto.de",
@@ -428,16 +428,16 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "learn.microsoft.com",
   "country": "DE",
   "currency": "EUR",
-  "status": "active",
+  "status": "rejected",
   "added": "2026-12-30",
-  "read": "2027-01-01",
-  "dry_runs": 2,
+  "read": "2027-01-02",
+  "dry_runs": 3,
   "learned": "2026-12-30"
  },
  {
@@ -446,7 +446,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "hit.co.uk",
@@ -454,7 +454,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.smarthomesounds.co.uk",
@@ -498,7 +498,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "gamingsjappa.no",
@@ -506,7 +506,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "retrospillkongen.no",
@@ -514,16 +514,16 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.boulanger.com",
   "country": "FR",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-31",
-  "read": "2027-01-01",
-  "refusals": 2
+  "read": "2027-01-02",
+  "refusals": 3
  },
  {
   "host": "www.ldlc.com",
@@ -531,7 +531,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.electrodepot.fr",
@@ -539,7 +539,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "euronics.ie",
@@ -547,6 +547,86 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
+ },
+ {
+  "host": "www.microsoft.com",
+  "country": "DE",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "dry_runs": 1,
+  "learned": "2027-01-02"
+ },
+ {
+  "host": "lennies.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "query": "country=GB"
+ },
+ {
+  "host": "www.ebuyer.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "www.thetoyshop.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "refusals": 1
+ },
+ {
+  "host": "www.selfridges.com",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "ee.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "refusals": 1
+ },
+ {
+  "host": "nintendo.co.uk",
+  "country": "GB",
+  "currency": "GBP",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "refusals": 1
+ },
+ {
+  "host": "www.gameland-groningen.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "www.webhallen.com",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "dry_runs": 1,
+  "learned": "2027-01-02"
  }
 ]

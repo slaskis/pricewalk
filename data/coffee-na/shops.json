@@ -5,7 +5,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "eightouncecoffee.ca",
@@ -13,7 +13,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "coffeeaddicts.ca",
@@ -21,7 +21,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "whosbrewshop.com",
@@ -29,7 +29,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "coffeebros.com",
@@ -37,7 +37,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "wholelattelove.com",
@@ -45,7 +45,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "terrakaffe.com",
@@ -53,7 +53,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "thewaytocoffee.com",
@@ -71,7 +71,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "well.ca",
@@ -79,7 +79,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.mec.ca",
@@ -106,7 +106,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "sfbaycoffee.com",
@@ -114,7 +114,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.freshroastedcoffee.com",
@@ -122,7 +122,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "storyville.com",
@@ -130,7 +130,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "shop.justlovecoffee.com",
@@ -138,6 +138,108 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
+ },
+ {
+  "host": "voila.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "refusals": 1
+ },
+ {
+  "host": "www.shopatstop.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "query": "country=CA"
+ },
+ {
+  "host": "justuscoffee.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "www.canadiantire.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "refusals": 1
+ },
+ {
+  "host": "ethicalbean.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "keurig.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "refusals": 1
+ },
+ {
+  "host": "joecoffeecompany.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "kcupsforsale.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "refusals": 1
+ },
+ {
+  "host": "colipsecoffee.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "www.blackwhiteroasters.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "tvicr.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "refusals": 1
+ },
+ {
+  "host": "www.gourmesso.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
  }
 ]

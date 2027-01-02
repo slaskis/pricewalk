@@ -5,7 +5,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.alternate.de",
@@ -21,7 +21,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.rossmann.de",
@@ -38,7 +38,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.dunelm.com",
@@ -46,7 +46,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.ao.com",
@@ -81,7 +81,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01",
+  "read": "2027-01-02",
   "query": "country=GB"
  },
  {
@@ -90,7 +90,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.clasohlson.com",
@@ -98,7 +98,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.elgiganten.se",
@@ -115,7 +115,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.breuninger.com",
@@ -133,7 +133,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.miele.de",
@@ -177,7 +177,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "markselectrical.co.uk",
@@ -185,7 +185,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.tradingdepot.co.uk",
@@ -193,7 +193,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "petertyson.co.uk",
@@ -246,7 +246,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.kitchentime.dk",
@@ -254,7 +254,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.avxperten.dk",
@@ -262,7 +262,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.jemogfix.dk",
@@ -280,7 +280,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.proshop.dk",
@@ -297,7 +297,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "theespressoshop.com",
@@ -305,7 +305,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01",
+  "read": "2027-01-02",
   "query": "country=GB"
  },
  {
@@ -314,7 +314,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01",
+  "read": "2027-01-02",
   "query": "country=GB"
  },
  {
@@ -323,7 +323,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "shop.smeguk.com",
@@ -331,7 +331,7 @@
   "currency": "GBP",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.currys.co.uk",
@@ -384,7 +384,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.ep.nl",
@@ -392,7 +392,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.ah.nl",
@@ -436,7 +436,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01",
+  "read": "2027-01-02",
   "rule": {
    "price_re": "(?s)id=\"cash-price-container\".*?\u003cspan class=\"product-price-now\"\u003e([0-9]+(?:(?:\u0026#(?:x[aA]0|160);|\\x{A0}| )[0-9]{3})*,-)\u003c/span\u003e",
    "url_re": "^/product/[0-9]+/[^?#]+$"
@@ -449,7 +449,7 @@
   "currency": "SEK",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.mediamarkt.at",
@@ -475,7 +475,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.natureetdecouvertes.com",
@@ -483,7 +483,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.castorama.fr",
@@ -518,7 +518,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.rueducommerce.fr",
@@ -526,7 +526,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.seanhennessy.ie",
@@ -548,7 +548,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.expert.ie",
@@ -556,7 +556,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.did.ie",
@@ -580,7 +580,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-28",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.lidl.de",
@@ -588,7 +588,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.kaufland.de",
@@ -605,7 +605,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.bueromarkt-ag.de",
@@ -631,7 +631,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "europe.singer.com",
@@ -639,7 +639,7 @@
   "currency": "DKK",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01",
+  "read": "2027-01-02",
   "query": "country=DK"
  },
  {
@@ -648,7 +648,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.keukenloods.nl",
@@ -656,7 +656,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.piest.nl",
@@ -664,7 +664,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.123inkt.nl",
@@ -672,7 +672,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.mediamarkt.nl",
@@ -707,7 +707,7 @@
   "currency": "NOK",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.jula.se",
@@ -731,10 +731,10 @@
   "host": "lamaisondesaspirateurs.com",
   "country": "FR",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-31",
-  "read": "2027-01-01",
-  "refusals": 2
+  "read": "2027-01-02",
+  "refusals": 3
  },
  {
   "host": "www.nexaer-vacuum.fr",
@@ -742,7 +742,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "eziclean.com",
@@ -750,7 +750,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2027-01-01",
+  "read": "2027-01-02",
   "rule": {
    "price_re": "\u003cdiv class=\"price\" data-v-38db3b4c\u003e\u003cspan data-v-38db3b4c\u003e\\s*([0-9][0-9\\s.,\\x{a0}\\x{202f}]*\\x{20ac})\\s*\u003c/span\u003e",
    "url_re": "^/product/[a-z0-9-]+/?$"
@@ -763,7 +763,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "fr.eureka.com",
@@ -771,7 +771,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.bissell.fr",
@@ -779,25 +779,25 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.boulanger.com",
   "country": "FR",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-31",
-  "read": "2027-01-01",
-  "refusals": 2
+  "read": "2027-01-02",
+  "refusals": 3
  },
  {
   "host": "www.darty.com",
   "country": "FR",
   "currency": "EUR",
-  "status": "active",
+  "status": "refused",
   "added": "2026-12-31",
-  "read": "2027-01-01",
-  "refusals": 2
+  "read": "2027-01-02",
+  "refusals": 3
  },
  {
   "host": "www.tommiekelly.ie",
@@ -805,7 +805,7 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.tjomahony.ie",
@@ -813,6 +813,51 @@
   "currency": "EUR",
   "status": "active",
   "added": "2026-12-31",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
+ },
+ {
+  "host": "www.elgiganten.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "refusals": 1
+ },
+ {
+  "host": "www.dcs.dk",
+  "country": "DK",
+  "currency": "DKK",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "dry_runs": 1,
+  "learned": "2027-01-02"
+ },
+ {
+  "host": "www.bemmelenkroon.nl",
+  "country": "NL",
+  "currency": "EUR",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "dry_runs": 1,
+  "learned": "2027-01-02"
+ },
+ {
+  "host": "www.ahlens.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "www.magasin.se",
+  "country": "SE",
+  "currency": "SEK",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
  }
 ]

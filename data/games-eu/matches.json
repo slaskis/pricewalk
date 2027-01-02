@@ -180,6 +180,10 @@
  "box.co.uk/rz04-05410300-r3g1-razer-blackshark-v3-headset|www.alternate.de/Razer/BlackShark-V2-X-Gaming-Headset/html/product/1821859": [],
  "box.co.uk/rz04-05410300-r3g1-razer-blackshark-v3-headset|www.did.ie/products/razer-blackshark-v3-wireless-gaming-headset-black-36-rz04-05410100-r3m": [],
  "box.co.uk/rz06-05200100-r3m1-razer-wolverine-v3-pro-wireles|www.coolblue.nl/product/962251/razer-wolverine-v3-pro-wireless-controller.html": [],
+ "box.co.uk/rz06-05210100-r3m1-razer-wolverine-v3-tournament|www.coolblue.nl/product/962257/razer-wolverine-v3-tournament-edition-controller.html": [],
+ "box.co.uk/rz06-05210100-r3m1-razer-wolverine-v3-tournament|www.komplett.se/product/1335467/gaming/konsoler/tillbehor-till-spelkonsoler/razer-wolverine-v3-te-traadbunden-kontroll-for-xbox-xs-och-pc-vit": [],
+ "box.co.uk/rz06-05210200-r3m1-razer-wolverine-v3-controller|www.coolblue.nl/product/962257/razer-wolverine-v3-tournament-edition-controller.html": [],
+ "box.co.uk/rz06-05210200-r3m1-razer-wolverine-v3-controller|www.komplett.se/product/1335467/gaming/konsoler/tillbehor-till-spelkonsoler/razer-wolverine-v3-te-traadbunden-kontroll-for-xbox-xs-och-pc-vit": [],
  "box.co.uk/rz06-05470100-r3m1-razer-kishi-v3-pro-controller|www.komplett.se/product/1335462/gaming/konsoler/tillbehor-till-spelkonsoler/razer-kishi-v3-pro-xl": [],
  "box.co.uk/rz06-05580200-r3g1-razer-raiju-v3-pro-controller|www.komplett.se/product/1335460/gaming/konsoler/tillbehor-till-spelkonsoler/razer-raiju-v3-pro-traadlos-handkontroll-for-ps5-och-pc-svart": [],
  "box.co.uk/rz06-05580200-r3g1-razer-raiju-v3-pro-controller|www.komplett.se/product/1335466/gaming/konsoler/tillbehor-till-spelkonsoler/razer-raiju-v3-pro-traadlos-kontroll-for-ps5-och-pc-vit": [],
@@ -189,6 +193,7 @@
  "box.co.uk/tbs-6003-02-turtle-beach-earforce-recon-50-headset|www.sportsdirect.com/turtle-beach-recon-50-pc-xbox-ps5-ps4-gaming-headset-black-811564": [],
  "box.co.uk/tbs-6003-02-turtle-beach-earforce-recon-50-headset|www.sportsdirect.com/turtle-beach-recon-70-ps5-ps4-xbox-and-pc-gaming-headset-black-857967": [],
  "box.co.uk/tbs-6003-02-turtle-beach-earforce-recon-50-headset|www.thegamecollection.net/products/turtle-beach-recon-controller-black-xbox-series-x": [],
+ "ee.co.uk/products/nintendo-switch-2-joy-con-2-pair|playshop.dk/joy-con-2-pair-light-blue-light-red-nintendo-switch-2": [],
  "euronics.ie/products/corsair-hs80-max-wireless-gaming-headset-steel-grey-106-ca-9011295-eu|www.alternate.de/Corsair/HS80-Max-Wireless-Gaming-Headset/html/product/100008491": [],
  "euronics.ie/products/hyperx-cloud-iii-black-red-gaming-headset-259-727a9aa|www.kjell.com/se/outlet/ljud-bild/horlurar-headset/datorheadset/hyperx-cloud-iii-gaming-headset-p65431": [],
  "euronics.ie/products/hyperx-cloud-iii-black-red-gaming-headset-259-727a9aa|www.kjell.com/se/produkter/ljud-bild/horlurar-headset/datorheadset/hyperx-cloud-iii-gaming-headset-p65431": [],
@@ -220,6 +225,7 @@
  "euronics.ie/products/razer-blackshark-v2-x-wired-gaming-headset-black-rz04-03240100-r3m1|www.sportsdirect.com/razer-blackshark-v2-x-gaming-headset-384680": [],
  "euronics.ie/products/razer-blackshark-v3-pro-wireless-gaming-headset-for-playstation-black-rz04-05400500-r3g1|www.alternate.de/Razer/BlackShark-V3-Pro-Gaming-Headset/html/product/100145937": [],
  "euronics.ie/products/razer-blackshark-v3-pro-wireless-gaming-headset-for-xbox-black-rz04-05400300-r3m1|www.alternate.de/Razer/BlackShark-V3-Pro-Gaming-Headset/html/product/100145937": [],
+ "euronics.ie/products/razer-wolverine-v3-pro-wireless-gaming-controller-for-xbox-pc-black-rz06-05200100-r3m1|www.coolblue.nl/product/962251/razer-wolverine-v3-pro-wireless-controller.html": [],
  "euronics.ie/products/sony-dualsense-wireless-controller-for-playstation-5-midnight-black|sportsworld.nl/playstation-dualsense-wireless-controller-midnight-black-384553": [],
  "euronics.ie/products/sony-dualsense-wireless-controller-for-playstation-5-midnight-black|www.bcc.nl/product/sony-dualsense-wireless-controller-midnight-black-playstation-5": [
   [
@@ -266,7 +272,29 @@
    "single"
   ]
  ],
+ "euronics.ie/products/sony-dualsense-wireless-controller-for-playstation-5-starlight-blue-9023104|www.gamezone.no/playstation-5/150476/dualsense-controller-starlight-blue-ps5-h%C3%A5ndkontroll-til-playstation-5": [
+  [
+   "56015622570311",
+   "single"
+  ]
+ ],
+ "euronics.ie/products/sony-inzone-h3-wired-gaming-headset-white-mdrg300wce7|www.did.ie/products/sony-inzone-h3-over-ear-wired-gaming-headset-white-mdrg300wce7": [
+  [
+   "55287733551431",
+   "54971297530202"
+  ]
+ ],
+ "euronics.ie/products/sony-inzone-h5-wireless-gaming-headset-white-whg500wce7|www.did.ie/products/sony-inzone-h5-over-ear-wireless-gaming-headset-white-whg500wce7": [
+  [
+   "55287737975111",
+   "54971297628506"
+  ]
+ ],
  "euronics.ie/products/sony-pulse-elite-wireless-gaming-headset-for-playstation-5-white|www.smarthomesounds.co.uk/sony-playstation-5-pulse-elite-wireless-headset": [],
+ "gamingsjappa.no/products/switch-luigis-mansion-2-hd|lennies.com/products/luigis-mansion-2-hd-nintendo-switch": [],
+ "gamingsjappa.no/products/switch-luigis-mansion-2-hd|www.cdon.dk/produkt/nintendo-luigi-s-mansion-2-hd-switch-standard-flersproget-nintendo-switch-c276274ff13858b4/": [],
+ "gamingsjappa.no/products/switch-luigis-mansion-2-hd|www.kjell.com/se/produkter/tv-spel-gaming/nintendo-switch-spel/nintendo-luigis-mansion-2-hd-p65976": [],
+ "gamingsjappa.no/products/switch-luigis-mansion-2-hd|www.smarthomesounds.co.uk/luigi-s-mansion-2-hd-nintendo-switch": [],
  "gamingsjappa.no/products/switch-super-mario-rpg|www.gamezone.no/nintendo-switch/156754/super-mario-rpg-switch": [
   [
    "44215963517166",
@@ -309,6 +337,22 @@
  ],
  "hit.co.uk/products/metroid-ravenous-nintendo-switch-2|www.gamezone.no/nintendo-switch-2/172433/metroid-ravenous-special-ed-switch-2-special-edition": [],
  "hit.co.uk/products/metroid-ravenous-nintendo-switch-2|www.thegamecollection.net/products/metroid-ravenous-special-edition-switch-2": [],
+ "hit.co.uk/products/slay-the-princess-the-pristine-cut-ps5|www.shop-justforgames.com/products/slay-the-princess-the-pristine-cut-special-edition-ps5": [],
+ "hit.co.uk/products/tony-hawk-s-pro-skater-3-4-xbox-series-x-one|www.alternate.de/PLAION/Tony-Hawks-Pro-Skater-3-plus-4-Xbox-Series-XS-Spiel/html/product/100190524": [],
+ "hit.co.uk/products/tony-hawk-s-pro-skater-3-4-xbox-series-x-one|www.thegamecollection.net/products/tony-hawks-pro-skater-3-4-collectors-edition-xbox-series-x-s": [],
+ "lennies.com/products/luigis-mansion-2-hd-nintendo-switch|playshop.dk/luigi-s-mansion-2-hd-nintendo-switch": [],
+ "lennies.com/products/luigis-mansion-2-hd-nintendo-switch|www.kjell.com/se/produkter/tv-spel-gaming/nintendo-switch-spel/nintendo-luigis-mansion-2-hd-p65976": [],
+ "lennies.com/products/luigis-mansion-2-hd-nintendo-switch|www.smarthomesounds.co.uk/luigi-s-mansion-2-hd-nintendo-switch": [],
+ "lennies.com/products/mario-tennis-fever-nintendo-switch-2|playshop.dk/mario-tennis-fever-nintendo-switch-2": [],
+ "lennies.com/products/mario-tennis-fever-nintendo-switch-2|www.gamezone.no/nintendo-switch-2/167093/mario-tennis-fever-switch-2": [],
+ "lennies.com/products/mario-tennis-fever-nintendo-switch-2|www.kjell.com/se/produkter/tv-spel-gaming/nintendo-switch-spel/nintendo-mario-tennis-fever-p13043": [],
+ "lennies.com/products/mario-tennis-fever-nintendo-switch-2|www.komplett.se/product/1329774/gaming/spel/spill-till-nintendo-switch-2/mario-tennis-fever": [],
+ "lennies.com/products/metal-gear-solid-master-collection-vol-2-day-one-edition-for-xbox-series-x-disc|www.gamerpass.fr/console/metal_gear_solid_master_collection_vol_2_xbox_series_2026": [],
+ "lennies.com/products/nintendo-joy-con-charging-stand-2way|playshop.dk/joy-con-charging-stand-two-way-nintendo-switch": [],
+ "lennies.com/products/resident-evil-village-gold-edition-ps4|retrospillkongen.no/products/resident-evil-village-ps5-spill": [],
+ "lennies.com/products/resident-evil-village-gold-edition-ps4|www.bcc.nl/product/resident-evil-village-ps4": [],
+ "lennies.com/products/resident-evil-village-gold-edition-ps5|retrospillkongen.no/products/resident-evil-village-ps5-spill": [],
+ "lennies.com/products/resident-evil-village-gold-edition-ps5|www.bcc.nl/product/resident-evil-village-ps4": [],
  "playshop.dk/1-2-switch-nintendo-switch|www.alternate.de/Nintendo/Street-Fighter-6-Years-1-2-Fighters-Edition-Spiel/html/product/100126642": [],
  "playshop.dk/ac-adapter-nintendo-switch-2|www.gamezone.no/nintendo-switch-2/164516/nintendo-switch-2-ac-adapter": [],
  "playshop.dk/animal-crossing-new-horizons-nintendo-switch-2-edition|sportsworld.nl/nintendo-animal-crossing-new-horizons-switch-2-edition-756799": [
@@ -369,6 +413,12 @@
    "single"
   ]
  ],
+ "playshop.dk/donkey-kong-country-tropical-freeze-nintendo-switch|www.gamezone.no/nintendo-switch/134599/donkey-kong-tropical-freeze-switch": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "playshop.dk/donkey-kong-country-tropical-freeze-nintendo-switch|www.thegamecollection.net/products/donkey-kong-country-tropical-freeze-switch": [
   [
    "single",
@@ -380,6 +430,12 @@
   [
    "single",
    "single"
+  ]
+ ],
+ "playshop.dk/game-watch-the-legend-of-zelda|www.thegamecollection.net/products/game-watch-the-legend-of-zelda-2": [
+  [
+   "single",
+   "56082905235780"
   ]
  ],
  "playshop.dk/joy-con-2-charging-grip-nintendo-switch-2|www.bcc.nl/product/nintendo-switch-2-joy-con-charging-grip": [
@@ -395,6 +451,12 @@
   ]
  ],
  "playshop.dk/joy-con-2-charging-grip-nintendo-switch-2|www.komplett.se/product/1323207/gaming/konsoler/tillbehor-till-spelkonsoler/joy-con-2-charging-grip": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "playshop.dk/joy-con-2-pair-light-blue-light-red-nintendo-switch-2|www.smarthomesounds.co.uk/nintendo-switch-2-joy-con-controller-pair-light-blue-light-red": [
   [
    "single",
    "single"
@@ -426,6 +488,14 @@
  ],
  "playshop.dk/kirby-air-riders-nintendo-switch-2|www.alternate.de/Nintendo/Kirby-Air-Riders-Spiel/html/product/100153303": [],
  "playshop.dk/kirby-air-riders-nintendo-switch-2|www.komplett.se/product/1331361/gaming/spel/spill-till-nintendo-switch-2/kirby-air-riders": [],
+ "playshop.dk/luigi-s-mansion-2-hd-nintendo-switch|www.cdon.dk/produkt/nintendo-luigi-s-mansion-2-hd-switch-standard-flersproget-nintendo-switch-c276274ff13858b4/": [],
+ "playshop.dk/luigi-s-mansion-2-hd-nintendo-switch|www.kjell.com/se/produkter/tv-spel-gaming/nintendo-switch-spel/nintendo-luigis-mansion-2-hd-p65976": [],
+ "playshop.dk/luigi-s-mansion-2-hd-nintendo-switch|www.smarthomesounds.co.uk/luigi-s-mansion-2-hd-nintendo-switch": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "playshop.dk/luigis-mansion-3-nintendo-switch|www.coolblue.nl/product/833614/luigi-s-mansion-3-nintendo-switch.html": [
   [
    "single",
@@ -489,8 +559,21 @@
    "single"
   ]
  ],
+ "playshop.dk/mario-strikers-battle-league-football-nintendo-switch|www.smarthomesounds.co.uk/mario-strikers-battle-league-football-nintendo-switch": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "playshop.dk/mario-tennis-fever-nintendo-switch-2|www.gamezone.no/nintendo-switch-2/167093/mario-tennis-fever-switch-2": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "playshop.dk/mario-tennis-fever-nintendo-switch-2|www.kjell.com/se/produkter/tv-spel-gaming/nintendo-switch-spel/nintendo-mario-tennis-fever-p13043": [],
  "playshop.dk/mario-tennis-fever-nintendo-switch-2|www.komplett.se/product/1329774/gaming/spel/spill-till-nintendo-switch-2/mario-tennis-fever": [],
+ "playshop.dk/mario-tennis-fever-nintendo-switch-2|www.thegamecollection.net/products/mario-tennis-fever-switch-2": [],
  "playshop.dk/mario-vs-donkey-kong-nintendo-switch|www.alternate.de/Nintendo/Mario-vs-Donkey-Kong-Nintendo-Switch-Spiel/html/product/100211608": [
   [
    "single",
@@ -512,6 +595,12 @@
   ]
  ],
  "playshop.dk/metroid-prime-4-beyond-nintendo-switch-2-edition|www.alternate.de/Nintendo/Metroid-Prime-4-Beyond-Nintendo-Switch-2-Edition-Spiel/html/product/100158265": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "playshop.dk/metroid-prime-4-beyond-nintendo-switch-2-edition|www.coolblue.de/produkt/969935/metroid-prime-4-nintendo-switch-2-edition.html": [
   [
    "single",
    "single"
@@ -584,10 +673,17 @@
   ]
  ],
  "playshop.dk/nintendo-switch-2-mario-kart-world|www.thegamecollection.net/products/nintendo-switch-2-mario-kart-world-bundle-with-taxi-chaos-windswept-256gb-micro-sd-card": [],
+ "playshop.dk/nintendo-switch-carrying-case-legend-of-zelda-tears-of-the-kingdom-edition|www.thegamecollection.net/products/the-legend-of-zelda-tears-kingdom-switch-case-switch": [],
  "playshop.dk/nintendo-switch-joy-con-controller-pair-neon-green-neon-pink-l-r|www.thegamecollection.net/products/nintendo-switch-joy-con-controller-pair-neon-green-neon-pink-switch": [
   [
    "single",
    "55281742217540"
+  ]
+ ],
+ "playshop.dk/nintendo-switch-joy-con-controller-pair-neon-red-neon-blue|www.smarthomesounds.co.uk/nintendo-switch-joy-con-controller-neon-red-neon-blue-pair": [
+  [
+   "single",
+   "single"
   ]
  ],
  "playshop.dk/nintendo-switch-joy-con-controller-pair-neon-red-neon-blue|www.thegamecollection.net/products/nintendo-switch-joy-con-controller-pair-neon-red-neon-blue-switch": [
@@ -662,6 +758,7 @@
  "playshop.dk/super-mario-party-jamboree-nintendo-switch-2-edition-jamboree-tv|www.coolblue.de/produkt/965059/super-mario-party-jamboree-nintendo-switch-2-edition.html": [],
  "playshop.dk/super-mario-party-jamboree-nintendo-switch-2-edition-jamboree-tv|www.coolblue.nl/product/951165/super-mario-party-jamboree-nintendo-switch.html": [],
  "playshop.dk/super-mario-party-jamboree-nintendo-switch-2-edition-jamboree-tv|www.coolblue.nl/product/963357/super-mario-party-jamboree-nintendo-switch-2-edition.html": [],
+ "playshop.dk/super-mario-party-jamboree-nintendo-switch-2-edition-jamboree-tv|www.gamezone.no/nintendo-switch-2/164525/super-mario-party-jamboree-switch-2-incl-jamboree-tv": [],
  "playshop.dk/super-mario-party-jamboree-nintendo-switch-2-edition-jamboree-tv|www.kjell.com/se/produkter/tv-spel-gaming/nintendo-switch-spel/nintendo-super-mario-party-jamboree-nintendo-switch-2-edition-jamboree-tv-p13032": [
   [
    "single",
@@ -730,6 +827,32 @@
  "playshop.dk/super-mario-party-jamboree-nintendo-switch|www.kjell.com/se/produkter/tv-spel-gaming/nintendo-switch-spel/nintendo-super-mario-party-jamboree-nintendo-switch-2-edition-jamboree-tv-p13032": [],
  "playshop.dk/super-mario-party-jamboree-nintendo-switch|www.kjell.com/se/produkter/tv-spel-gaming/nintendo-switch-spel/nintendo-super-mario-party-jamboree-p65822": [],
  "playshop.dk/super-mario-party-jamboree-nintendo-switch|www.thegamecollection.net/products/super-mario-party-jamboree-nintendo-switch-2-edition-jamboree-tv-switch-2": [],
+ "playshop.dk/the-legend-of-zelda-breath-of-the-wild-nintendo-switch-2-edition|retrospillkongen.no/products/the-legend-of-zelda-breath-of-the-wild-switch-2-spill": [],
+ "playshop.dk/the-legend-of-zelda-breath-of-the-wild-nintendo-switch-2-edition|sportsworld.nl/nintendo-ns2-the-legend-of-zelda-breath-of-the-wild-nintendo-switch-2-edition-719945": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "playshop.dk/the-legend-of-zelda-breath-of-the-wild-nintendo-switch-2-edition|www.coolblue.de/produkt/963353/the-legend-of-zelda-breath-of-the-wild-nintendo-switch-2-edition.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "playshop.dk/the-legend-of-zelda-breath-of-the-wild-nintendo-switch-2-edition|www.coolblue.nl/product/762446/the-legend-of-zelda-breath-of-the-wild-nintendo-switch.html": [],
+ "playshop.dk/the-legend-of-zelda-breath-of-the-wild-nintendo-switch-2-edition|www.coolblue.nl/product/963352/the-legend-of-zelda-breath-of-the-wild-nintendo-switch-2-edition.html": [
+  [
+   "single",
+   "single"
+  ]
+ ],
+ "playshop.dk/the-legend-of-zelda-breath-of-the-wild-nintendo-switch-2-edition|www.ebuyer.com/nintendo-ns2-the-legend-of-zelda-breath-of-the-wild-nintendo-switch-2-edition-719945": [
+  [
+   "single",
+   "single"
+  ]
+ ],
  "playshop.dk/the-legend-of-zelda-ocarina-of-time-nintendo-switch-2|www.alternate.de/Nintendo/The-Legend-of-Zelda-Ocarina-of-Time-Spiel/html/product/100220916": [],
  "playshop.dk/the-legend-of-zelda-ocarina-of-time-nintendo-switch-2|www.coolblue.de/produkt/986051/the-legend-of-zelda-ocarina-of-time-nintendo-switch-2.html": [
   [

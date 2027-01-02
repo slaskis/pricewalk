@@ -14,7 +14,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01",
+  "read": "2027-01-02",
   "query": "country=CA"
  },
  {
@@ -23,7 +23,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.thelittledollhousecompany.com",
@@ -45,7 +45,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.renaud-bray.com",
@@ -53,7 +53,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.mindgamesandtoys.com",
@@ -70,7 +70,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01",
+  "read": "2027-01-02",
   "query": "country=US"
  },
  {
@@ -79,7 +79,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.manhattantoy.com",
@@ -87,7 +87,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "shop.thebabypenguin.com",
@@ -104,7 +104,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.modelebt.com",
@@ -112,7 +112,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01",
+  "read": "2027-01-02",
   "query": "country=CA"
  },
  {
@@ -121,7 +121,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01",
+  "read": "2027-01-02",
   "query": "country=CA"
  },
  {
@@ -157,7 +157,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "labyrinthdc.com",
@@ -165,7 +165,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "flipsidegaming.com",
@@ -173,7 +173,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.kaplanco.com",
@@ -181,7 +181,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "fantasyislandtoys.com",
@@ -189,7 +189,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "myrtle-beach-games.shoplightspeed.com",
@@ -197,6 +197,88 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-30",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
+ },
+ {
+  "host": "www.grenierdespetits.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "www.spectrumed.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "www.well.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "www.canadiantire.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "refusals": 1
+ },
+ {
+  "host": "www.mec.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "refusals": 1
+ },
+ {
+  "host": "shop.rom.on.ca",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "toytooth.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "www.autoworldstore.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "birdinhand.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
+ },
+ {
+  "host": "gimmethegoodstuff.org",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02"
  }
 ]

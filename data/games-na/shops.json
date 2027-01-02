@@ -30,7 +30,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.jnlgame.com",
@@ -38,7 +38,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.videogamesplus.ca",
@@ -46,7 +46,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01",
+  "read": "2027-01-02",
   "query": "country=CA"
  },
  {
@@ -55,8 +55,8 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01",
-  "refusals": 1
+  "read": "2027-01-02",
+  "refusals": 2
  },
  {
   "host": "www.bestbuy.com",
@@ -83,7 +83,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.costco.ca",
@@ -91,7 +91,7 @@
   "currency": "CAD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01",
+  "read": "2027-01-02",
   "learned": "2026-12-26"
  },
  {
@@ -119,8 +119,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-26",
-  "read": "2027-01-01",
-  "dry_runs": 1
+  "read": "2027-01-02"
  },
  {
   "host": "gameforceboulder.com",
@@ -155,7 +154,7 @@
   "currency": "USD",
   "status": "active",
   "added": "2026-12-27",
-  "read": "2027-01-01"
+  "read": "2027-01-02"
  },
  {
   "host": "www.microcenter.com",
@@ -174,5 +173,24 @@
   "added": "2026-12-30",
   "read": "2027-01-01",
   "refusals": 3
+ },
+ {
+  "host": "azure.microsoft.com",
+  "country": "CA",
+  "currency": "CAD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "learned": "2027-01-02"
+ },
+ {
+  "host": "www.electronicexpress.com",
+  "country": "US",
+  "currency": "USD",
+  "status": "active",
+  "added": "2027-01-02",
+  "read": "2027-01-02",
+  "dry_runs": 1,
+  "learned": "2027-01-02"
  }
 ]
