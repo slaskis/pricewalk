@@ -195,7 +195,7 @@ type Store struct {
 	Matches  map[string][][2]string // "page|page" to variant pairs a model found equal
 	FX       FX
 	obsKeys  map[string]bool
-	last     map[string][2]Obs // the two newest live prices by variant
+	last     map[string][2]Obs // previous in-stock price (live or cc) and newest live price by variant
 	newObs   []Obs
 }
 
@@ -451,8 +451,20 @@ func (s *Store) addShop(cfg *Config, host, country, today string) bool {
 
 func (s *Store) note(o Obs) {
 	s.obsKeys[o.Date+o.ID] = true
+	p := s.last[o.ID]
 	if o.Src == "" {
-		s.last[o.ID] = [2]Obs{s.last[o.ID][1], o}
+		if p[1].ID != "" && !p[1].Out {
+			p[0] = p[1]
+		}
+		p[1] = o
+		s.last[o.ID] = p
+		return
+	}
+	// Remember the latest archived in-stock price before the first live one so
+	// observe confirms a >3x jump from Common Crawl on the next live crawl.
+	if !o.Out && (p[1].ID == "" || o.Date < p[1].Date) && o.Date >= p[0].Date {
+		p[0] = o
+		s.last[o.ID] = p
 	}
 }
 
@@ -466,7 +478,15 @@ func (s *Store) observe(o Obs) {
 	if prev, l := s.last[o.ID][0], s.last[o.ID][1]; o.Src == "" && l.ID != "" {
 		same := o
 		same.Date = l.Date
-		unconfirmed := prev.ID != "" && isJump(unitPrice(l)/unitPrice(prev))
+		carry := liveCarry
+		if prev.Src == "cc" {
+			carry = histCarry
+		}
+		unconfirmed := prev.ID != "" && !prev.Out && !l.Out &&
+			daysSince(prev.Date, l.Date) <= carry &&
+			prev.Currency == l.Currency && prev.Unit == l.Unit &&
+			prev.Price > 0 && l.Price > 0 &&
+			isJump(unitPrice(l)/unitPrice(prev)) && isJump(l.Price/prev.Price)
 		if same == l && !unconfirmed && daysSince(l.Date, o.Date) < 30 {
 			return
 		}
