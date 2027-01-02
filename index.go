@@ -49,9 +49,10 @@ type Output struct {
 }
 
 const (
-	liveCarry = 45  // days a live price stays in the panel unseen
-	histCarry = 400 // the same for sparse Common Crawl prices
-	jump      = 3.0 // bigger moves must be seen twice
+	liveCarry = 45   // days a live price stays in the panel unseen
+	histCarry = 400  // the same for sparse Common Crawl prices
+	jump      = 3.0  // bigger moves must be seen twice
+	misread   = 50.0 // no price moves this much: one of the two was read wrong
 )
 
 // tracker follows one product and yields the log change of its unit price.
@@ -98,6 +99,11 @@ func (t *tracker) step(o Obs) (float64, bool) {
 		if t.pending == nil || !near(unitPrice(*t.pending), unitPrice(o)) {
 			t.pending = &o // could be a parse error: hold it
 			return 0, true
+		}
+		if r > misread || r < 1/misread {
+			// Seen twice, so this one is right and the last one wasn't. Start over.
+			t.last, t.pending = o, nil
+			return 0, false
 		}
 	}
 	t.last, t.pending = o, nil
