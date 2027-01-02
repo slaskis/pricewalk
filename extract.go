@@ -585,9 +585,9 @@ func addOffers(p *Page, v any, base Variant) {
 		if u := variant.FindStringSubmatch(text(m["url"])); u != nil {
 			o.Key = u[1]
 		}
-		price := text(first(m["price"], m["lowPrice"]))
-		o.Price, o.alt = priceIn(price, o.Currency), otherwise(price, o.Currency)
-		o.from = text(m["price"]) == "" && priceIn(text(m["highPrice"]), o.Currency) > o.Price
+		o.Price, o.alt = jsonPrice(first(m["price"], m["lowPrice"]), o.Currency)
+		hi, _ := jsonPrice(m["highPrice"], o.Currency)
+		o.from = text(m["price"]) == "" && hi > o.Price
 		if o.Price == 0 {
 			for _, s := range list(m["priceSpecification"]) {
 				sm, _ := s.(map[string]any)
@@ -663,6 +663,24 @@ func fromRule(body, path string, r *Rule) *Page {
 		return nil
 	}
 	return &Page{Name: name, Offers: []Offer{{Variant: Variant{Key: "single"}, Price: v}}}
+}
+
+// jsonPrice reads a JSON-LD price field. JSON numbers are already floats (such
+// as 237.759 from an FX conversion), so keep them as decimals unless the visible
+// page shows a dotted-thousands price (e.g. unquoted 1.299 shown as 1.299 kr).
+func jsonPrice(v any, currency string) (float64, float64) {
+	if n, ok := v.(float64); ok {
+		if n <= 0 || n > 1e6 {
+			return 0, 0
+		}
+		var alt float64
+		if s := strconv.FormatFloat(n, 'f', -1, 64); dottedCurrency(currency) && dotted.MatchString(s) && strings.Count(s, ".") == 1 {
+			alt = parsePrice(strings.ReplaceAll(s, ".", ""))
+		}
+		return n, alt
+	}
+	s := text(v)
+	return priceIn(s, currency), otherwise(s, currency)
 }
 
 // priceIn reads a price meant for machines, where a dot should be the decimal
